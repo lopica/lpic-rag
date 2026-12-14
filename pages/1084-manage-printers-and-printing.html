@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="./theme/css/elegant.prod.9e9d5ce754.css" media="screen">
+        <link rel="stylesheet" type="text/css" href="./theme/css/custom.css" media="screen">
+
+        <link rel="dns-prefetch" href="//fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+
+        <meta name="author" content="Jadi" />
+
+        <meta property="og:type" content="article" />
+        <meta name="twitter:card" content="summary">
+
+<meta name="keywords" content="LPIC1, 102, LPIC1-102-500, LPIC1, " />
+
+<meta property="og:title" content="108.4 Manage printers and printing "/>
+<meta property="og:url" content="./1084-manage-printers-and-printing.html" />
+<meta property="og:description" content="" />
+<meta property="og:site_name" content="lpic1book" />
+<meta property="og:article:author" content="Jadi" />
+<meta property="og:article:published_time" content="2010-12-03T10:20:00+01:00" />
+<meta name="twitter:title" content="108.4 Manage printers and printing ">
+<meta name="twitter:description" content="">
+
+        <title>108.4 Manage printers and printing  · lpic1book
+</title>
+
+
+
+        
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-4CZV14VZXW"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-4CZV14VZXW');
+        </script>
+        
+    </head>
+    <body>
+        <div id="content">
+            <div class="navbar navbar-static-top">
+                <div class="navbar-inner">
+                    <div class="container-fluid">
+                        <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </a>
+                        <a class="brand" href="./"><span class=site-name>lpic1book</span></a>
+                        <div class="nav-collapse collapse">
+                            <ul class="nav pull-right top-menu">
+                                <li >
+                                </li>
+                                <li ><a href="./">LPIC1 Book</a></li>
+                                <li ><a href="./">Home</a></li>
+                                <li ><a href="./support">Support/Donate</a></li>
+                                <li ><a href="./archives.html">Chapters</a></li>
+                                <li ><a href="./tags.html">Tags</a></li>
+                                <li><form action="https://www.google.com/search" method="get" target="_blank" class="navbar-search"> <input type="hidden" name="sitesearch" value="https://linux1st.com/"/><input type="text" class="search-query" placeholder="Search" name="q" id="tipue_search_input"></form></li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container-fluid">
+                <div class="row-fluid">
+                    <div class="span1"></div>
+                    <div class="span10">
+<article itemscope>
+<div class="row-fluid">
+    <header class="page-header span10 offset2">
+        <h1>
+            <a href="./1084-manage-printers-and-printing.html">
+                108.4 Manage printers and printing
+            </a>
+        </h1>
+    </header>
+</div>
+
+<div class="row-fluid">
+        <div class="span8 offset2 article-content">
+            
+            <p><em>Weight: 2</em></p>
+<p>Candidates should be able to manage print queues and user print jobs using CUPS and the LPD compatibility interface.</p>
+<h3>Key Knowledge Areas</h3>
+<ul>
+<li>Basic CUPS configuration (for local and remote printers).</li>
+<li>Manage user print queues.</li>
+<li>Troubleshoot general printing problems.</li>
+<li>Add and remove jobs from configured printer queues.</li>
+</ul>
+<h3>Terms and Utilities</h3>
+<ul>
+<li>CUPS configuration files, tools and utilities</li>
+<li><code>/etc/cups/</code></li>
+<li>lpd legacy interface (lpr, lprm, lpq)</li>
+</ul>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/8I9J0gsLe-U" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+<h2>CUPS</h2>
+<p>Most Linux distributions use the CUPS package for printing. You may need to install it via your package manager and start its service using the systemd or the init system your system use.</p>
+<div class="highlight"><pre><span></span><code><span class="err">$</span><span class="w"> </span><span class="n">sudo</span><span class="w"> </span><span class="n">apt</span><span class="w"> </span><span class="n">install</span><span class="w"> </span><span class="n">cups</span>
+<span class="o">[</span><span class="n">sudo</span><span class="o">]</span><span class="w"> </span><span class="n">password</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nl">jadi</span><span class="p">:</span>
+<span class="n">Reading</span><span class="w"> </span><span class="n">package</span><span class="w"> </span><span class="n">lists</span><span class="p">...</span><span class="w"> </span><span class="n">Done</span>
+<span class="n">Building</span><span class="w"> </span><span class="n">dependency</span><span class="w"> </span><span class="n">tree</span><span class="p">...</span><span class="w"> </span><span class="n">Done</span>
+<span class="n">Reading</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="n">information</span><span class="p">...</span><span class="w"> </span><span class="n">Done</span>
+<span class="n">The</span><span class="w"> </span><span class="n">following</span><span class="w"> </span><span class="n">additional</span><span class="w"> </span><span class="n">packages</span><span class="w"> </span><span class="n">will</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="nl">installed</span><span class="p">:</span>
+<span class="w">  </span><span class="n">acl</span><span class="w"> </span><span class="n">avahi</span><span class="o">-</span><span class="n">daemon</span><span class="w"> </span><span class="n">colord</span><span class="w"> </span><span class="n">colord</span><span class="o">-</span><span class="k">data</span><span class="w"> </span><span class="n">cups</span><span class="o">-</span><span class="n">browsed</span><span class="w"> </span><span class="n">cups</span><span class="o">-</span><span class="n">client</span><span class="w"> </span><span class="n">cups</span><span class="o">-</span><span class="n">common</span><span class="w"> </span><span class="n">cups</span><span class="o">-</span><span class="n">core</span><span class="o">-</span><span class="n">drivers</span>
+<span class="w">  </span><span class="n">cups</span><span class="o">-</span><span class="n">daemon</span><span class="w"> </span><span class="n">cups</span><span class="o">-</span><span class="n">filters</span><span class="w"> </span><span class="n">cups</span><span class="o">-</span><span class="n">filters</span><span class="o">-</span><span class="n">core</span><span class="o">-</span><span class="n">drivers</span><span class="w"> </span><span class="n">cups</span><span class="o">-</span><span class="n">ipp</span><span class="o">-</span><span class="n">utils</span><span class="w"> </span><span class="n">cups</span><span class="o">-</span><span class="n">ppdc</span>
+<span class="w">  </span><span class="n">cups</span><span class="o">-</span><span class="n">server</span><span class="o">-</span><span class="n">common</span><span class="w"> </span><span class="n">fonts</span><span class="o">-</span><span class="n">droid</span><span class="o">-</span><span class="n">fallback</span><span class="w"> </span><span class="n">fonts</span><span class="o">-</span><span class="n">noto</span><span class="o">-</span><span class="n">mono</span><span class="w"> </span><span class="n">fonts</span><span class="o">-</span><span class="n">urw</span><span class="o">-</span><span class="n">base35</span><span class="w"> </span><span class="n">ghostscript</span>
+<span class="w">  </span><span class="n">ipp</span><span class="o">-</span><span class="n">usb</span><span class="w"> </span><span class="n">libavahi</span><span class="o">-</span><span class="n">core7</span><span class="w"> </span><span class="n">libavahi</span><span class="o">-</span><span class="n">glib1</span><span class="w"> </span><span class="n">libcolorhug2</span><span class="w"> </span><span class="n">libcupsfilters1</span><span class="w"> </span><span class="n">libdaemon0</span><span class="w"> </span><span class="n">libexif12</span>
+<span class="w">  </span><span class="n">libfontembed1</span><span class="w"> </span><span class="n">libgphoto2</span><span class="o">-</span><span class="mi">6</span><span class="w"> </span><span class="n">libgphoto2</span><span class="o">-</span><span class="n">l10n</span><span class="w"> </span><span class="n">libgphoto2</span><span class="o">-</span><span class="n">port12</span><span class="w"> </span><span class="n">libgs</span><span class="o">-</span><span class="n">common</span><span class="w"> </span><span class="n">libgs10</span>
+<span class="w">  </span><span class="n">libgs10</span><span class="o">-</span><span class="n">common</span><span class="w"> </span><span class="n">libgusb2</span><span class="w"> </span><span class="n">libidn12</span><span class="w"> </span><span class="n">libieee1284</span><span class="o">-</span><span class="mi">3</span><span class="w"> </span><span class="n">libijs</span><span class="o">-</span><span class="mf">0.35</span><span class="w"> </span><span class="n">libjbig2dec0</span><span class="w"> </span><span class="n">libjson</span><span class="o">-</span><span class="n">glib</span><span class="o">-</span><span class="mf">1.0</span><span class="o">-</span><span class="mi">0</span>
+<span class="w">  </span><span class="n">libjson</span><span class="o">-</span><span class="n">glib</span><span class="o">-</span><span class="mf">1.0</span><span class="o">-</span><span class="n">common</span><span class="w"> </span><span class="n">liblouis</span><span class="o">-</span><span class="k">data</span><span class="w"> </span><span class="n">liblouis20</span><span class="w"> </span><span class="n">liblouisutdml</span><span class="o">-</span><span class="n">bin</span><span class="w"> </span><span class="n">liblouisutdml</span><span class="o">-</span><span class="k">data</span>
+<span class="w">  </span><span class="n">liblouisutdml9</span><span class="w"> </span><span class="n">libltdl7</span><span class="w"> </span><span class="n">libnss</span><span class="o">-</span><span class="n">mdns</span><span class="w"> </span><span class="n">libpaper</span><span class="o">-</span><span class="n">utils</span><span class="w"> </span><span class="n">libpaper1</span><span class="w"> </span><span class="n">libpoppler</span><span class="o">-</span><span class="n">cpp0v5</span>
+<span class="w">  </span><span class="n">libpoppler</span><span class="o">-</span><span class="n">glib8</span><span class="w"> </span><span class="n">libpoppler126</span><span class="w"> </span><span class="n">libqpdf29</span><span class="w"> </span><span class="n">libsane</span><span class="o">-</span><span class="n">common</span><span class="w"> </span><span class="n">libsane1</span><span class="w"> </span><span class="n">libsnmp</span><span class="o">-</span><span class="n">base</span><span class="w"> </span><span class="n">libsnmp40</span>
+<span class="w">  </span><span class="n">lynx</span><span class="w"> </span><span class="n">lynx</span><span class="o">-</span><span class="n">common</span><span class="w"> </span><span class="n">mailcap</span><span class="w"> </span><span class="n">poppler</span><span class="o">-</span><span class="k">data</span><span class="w"> </span><span class="n">poppler</span><span class="o">-</span><span class="n">utils</span><span class="w"> </span><span class="n">sane</span><span class="o">-</span><span class="n">airscan</span><span class="w"> </span><span class="n">sane</span><span class="o">-</span><span class="n">utils</span><span class="w"> </span><span class="k">update</span><span class="o">-</span><span class="n">inetd</span>
+<span class="w">  </span><span class="n">usb</span><span class="p">.</span><span class="n">ids</span>
+<span class="n">Suggested</span><span class="w"> </span><span class="nl">packages</span><span class="p">:</span>
+<span class="w">  </span><span class="n">avahi</span><span class="o">-</span><span class="n">autoipd</span><span class="w"> </span><span class="n">colord</span><span class="o">-</span><span class="n">sensor</span><span class="o">-</span><span class="n">argyll</span><span class="w"> </span><span class="n">cups</span><span class="o">-</span><span class="n">bsd</span><span class="w"> </span><span class="n">cups</span><span class="o">-</span><span class="n">pdf</span><span class="w"> </span><span class="n">foomatic</span><span class="o">-</span><span class="n">db</span><span class="o">-</span><span class="n">compressed</span><span class="o">-</span><span class="n">ppds</span>
+<span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="n">foomatic</span><span class="o">-</span><span class="n">db</span><span class="w"> </span><span class="n">smbclient</span><span class="w"> </span><span class="n">antiword</span><span class="w"> </span><span class="n">docx2txt</span><span class="w"> </span><span class="n">imagemagick</span><span class="w"> </span><span class="n">fonts</span><span class="o">-</span><span class="n">noto</span><span class="w"> </span><span class="n">fonts</span><span class="o">-</span><span class="n">freefont</span><span class="o">-</span><span class="n">otf</span>
+<span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="n">fonts</span><span class="o">-</span><span class="n">freefont</span><span class="o">-</span><span class="n">ttf</span><span class="w"> </span><span class="n">fonts</span><span class="o">-</span><span class="n">texgyre</span><span class="w"> </span><span class="n">gphoto2</span><span class="w"> </span><span class="n">ooo2dbk</span><span class="w"> </span><span class="n">rtf2xml</span><span class="w"> </span><span class="n">avahi</span><span class="o">-</span><span class="n">autoipd</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">zeroconf</span><span class="w"> </span><span class="n">hplip</span>
+<span class="w">  </span><span class="n">snmp</span><span class="o">-</span><span class="n">mibs</span><span class="o">-</span><span class="n">downloader</span><span class="w"> </span><span class="n">fonts</span><span class="o">-</span><span class="n">japanese</span><span class="o">-</span><span class="n">mincho</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">fonts</span><span class="o">-</span><span class="n">ipafont</span><span class="o">-</span><span class="n">mincho</span><span class="w"> </span><span class="n">fonts</span><span class="o">-</span><span class="n">arphic</span><span class="o">-</span><span class="n">ukai</span>
+<span class="w">  </span><span class="n">fonts</span><span class="o">-</span><span class="n">arphic</span><span class="o">-</span><span class="n">uming</span><span class="w"> </span><span class="n">fonts</span><span class="o">-</span><span class="n">nanum</span><span class="w"> </span><span class="n">unpaper</span>
+<span class="n">The</span><span class="w"> </span><span class="n">following</span><span class="w"> </span><span class="k">NEW</span><span class="w"> </span><span class="n">packages</span><span class="w"> </span><span class="n">will</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="nl">installed</span><span class="p">:</span>
+<span class="w">  </span><span class="n">acl</span><span class="w"> </span><span class="n">avahi</span><span class="o">-</span><span class="n">daemon</span><span class="w"> </span><span class="n">colord</span><span class="w"> </span><span class="n">colord</span><span class="o">-</span><span class="k">data</span><span class="w"> </span><span class="n">cups</span><span class="w"> </span><span class="n">cups</span><span class="o">-</span><span class="n">browsed</span><span class="w"> </span><span class="n">cups</span><span class="o">-</span><span class="n">client</span><span class="w"> </span><span class="n">cups</span><span class="o">-</span><span class="n">common</span>
+<span class="w">  </span><span class="n">cups</span><span class="o">-</span><span class="n">core</span><span class="o">-</span><span class="n">drivers</span><span class="w"> </span><span class="n">cups</span><span class="o">-</span><span class="n">daemon</span><span class="w"> </span><span class="n">cups</span><span class="o">-</span><span class="n">filters</span><span class="w"> </span><span class="n">cups</span><span class="o">-</span><span class="n">filters</span><span class="o">-</span><span class="n">core</span><span class="o">-</span><span class="n">drivers</span><span class="w"> </span><span class="n">cups</span><span class="o">-</span><span class="n">ipp</span><span class="o">-</span><span class="n">utils</span>
+<span class="w">  </span><span class="n">cups</span><span class="o">-</span><span class="n">ppdc</span><span class="w"> </span><span class="n">cups</span><span class="o">-</span><span class="n">server</span><span class="o">-</span><span class="n">common</span><span class="w"> </span><span class="n">fonts</span><span class="o">-</span><span class="n">droid</span><span class="o">-</span><span class="n">fallback</span><span class="w"> </span><span class="n">fonts</span><span class="o">-</span><span class="n">noto</span><span class="o">-</span><span class="n">mono</span><span class="w"> </span><span class="n">fonts</span><span class="o">-</span><span class="n">urw</span><span class="o">-</span><span class="n">base35</span>
+<span class="w">  </span><span class="n">ghostscript</span><span class="w"> </span><span class="n">ipp</span><span class="o">-</span><span class="n">usb</span><span class="w"> </span><span class="n">libavahi</span><span class="o">-</span><span class="n">core7</span><span class="w"> </span><span class="n">libavahi</span><span class="o">-</span><span class="n">glib1</span><span class="w"> </span><span class="n">libcolorhug2</span><span class="w"> </span><span class="n">libcupsfilters1</span><span class="w"> </span><span class="n">libdaemon0</span>
+<span class="w">  </span><span class="n">libexif12</span><span class="w"> </span><span class="n">libfontembed1</span><span class="w"> </span><span class="n">libgphoto2</span><span class="o">-</span><span class="mi">6</span><span class="w"> </span><span class="n">libgphoto2</span><span class="o">-</span><span class="n">l10n</span><span class="w"> </span><span class="n">libgphoto2</span><span class="o">-</span><span class="n">port12</span><span class="w"> </span><span class="n">libgs</span><span class="o">-</span><span class="n">common</span>
+<span class="w">  </span><span class="n">libgs10</span><span class="w"> </span><span class="n">libgs10</span><span class="o">-</span><span class="n">common</span><span class="w"> </span><span class="n">libgusb2</span><span class="w"> </span><span class="n">libidn12</span><span class="w"> </span><span class="n">libieee1284</span><span class="o">-</span><span class="mi">3</span><span class="w"> </span><span class="n">libijs</span><span class="o">-</span><span class="mf">0.35</span><span class="w"> </span><span class="n">libjbig2dec0</span>
+<span class="w">  </span><span class="n">libjson</span><span class="o">-</span><span class="n">glib</span><span class="o">-</span><span class="mf">1.0</span><span class="o">-</span><span class="mi">0</span><span class="w"> </span><span class="n">libjson</span><span class="o">-</span><span class="n">glib</span><span class="o">-</span><span class="mf">1.0</span><span class="o">-</span><span class="n">common</span><span class="w"> </span><span class="n">liblouis</span><span class="o">-</span><span class="k">data</span><span class="w"> </span><span class="n">liblouis20</span><span class="w"> </span><span class="n">liblouisutdml</span><span class="o">-</span><span class="n">bin</span>
+<span class="w">  </span><span class="n">liblouisutdml</span><span class="o">-</span><span class="k">data</span><span class="w"> </span><span class="n">liblouisutdml9</span><span class="w"> </span><span class="n">libltdl7</span><span class="w"> </span><span class="n">libnss</span><span class="o">-</span><span class="n">mdns</span><span class="w"> </span><span class="n">libpaper</span><span class="o">-</span><span class="n">utils</span><span class="w"> </span><span class="n">libpaper1</span>
+<span class="w">  </span><span class="n">libpoppler</span><span class="o">-</span><span class="n">cpp0v5</span><span class="w"> </span><span class="n">libpoppler</span><span class="o">-</span><span class="n">glib8</span><span class="w"> </span><span class="n">libpoppler126</span><span class="w"> </span><span class="n">libqpdf29</span><span class="w"> </span><span class="n">libsane</span><span class="o">-</span><span class="n">common</span><span class="w"> </span><span class="n">libsane1</span>
+<span class="w">  </span><span class="n">libsnmp</span><span class="o">-</span><span class="n">base</span><span class="w"> </span><span class="n">libsnmp40</span><span class="w"> </span><span class="n">lynx</span><span class="w"> </span><span class="n">lynx</span><span class="o">-</span><span class="n">common</span><span class="w"> </span><span class="n">mailcap</span><span class="w"> </span><span class="n">poppler</span><span class="o">-</span><span class="k">data</span><span class="w"> </span><span class="n">poppler</span><span class="o">-</span><span class="n">utils</span><span class="w"> </span><span class="n">sane</span><span class="o">-</span><span class="n">airscan</span>
+<span class="w">  </span><span class="n">sane</span><span class="o">-</span><span class="n">utils</span><span class="w"> </span><span class="k">update</span><span class="o">-</span><span class="n">inetd</span><span class="w"> </span><span class="n">usb</span><span class="p">.</span><span class="n">ids</span>
+<span class="mi">0</span><span class="w"> </span><span class="n">upgraded</span><span class="p">,</span><span class="w"> </span><span class="mi">66</span><span class="w"> </span><span class="n">newly</span><span class="w"> </span><span class="n">installed</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="n">remove</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="n">upgraded</span><span class="p">.</span>
+<span class="n">Need</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="k">get</span><span class="w"> </span><span class="mf">40.7</span><span class="w"> </span><span class="n">MB</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="n">archives</span><span class="p">.</span>
+<span class="k">After</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="k">operation</span><span class="p">,</span><span class="w"> </span><span class="mi">163</span><span class="w"> </span><span class="n">MB</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="n">additional</span><span class="w"> </span><span class="k">disk</span><span class="w"> </span><span class="nf">space</span><span class="w"> </span><span class="n">will</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">used</span><span class="p">.</span>
+<span class="n">Do</span><span class="w"> </span><span class="n">you</span><span class="w"> </span><span class="n">want</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="k">continue</span><span class="vm">?</span><span class="w"> </span><span class="o">[</span><span class="n">Y/n</span><span class="o">]</span>
+<span class="p">...</span>
+<span class="p">...</span>
+</code></pre></div>
+
+<p>CUPS stands for Common Unix Printing System and as you can see, it installs many related packages and even suggests some more. This is because CUPS need lots of information about different printers and uses many tools to print. When installed, you need to start the service:</p>
+<div class="highlight"><pre><span></span><code><span class="o">$</span><span class="w"> </span><span class="n">sudo</span><span class="w"> </span><span class="n">systemctl</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="n">cups</span><span class="o">.</span><span class="n">service</span>
+<span class="o">$</span><span class="w"> </span><span class="n">sudo</span><span class="w"> </span><span class="n">systemctl</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="n">cups</span><span class="o">.</span><span class="n">service</span>
+<span class="err">●</span><span class="w"> </span><span class="n">cups</span><span class="o">.</span><span class="n">service</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">CUPS</span><span class="w"> </span><span class="n">Scheduler</span>
+<span class="w">     </span><span class="n">Loaded</span><span class="p">:</span><span class="w"> </span><span class="n">loaded</span><span class="w"> </span><span class="p">(</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">systemd</span><span class="o">/</span><span class="n">system</span><span class="o">/</span><span class="n">cups</span><span class="o">.</span><span class="n">service</span><span class="p">;</span><span class="w"> </span><span class="n">enabled</span><span class="p">;</span><span class="w"> </span><span class="n">preset</span><span class="p">:</span><span class="w"> </span><span class="n">enabled</span><span class="p">)</span>
+<span class="w">     </span><span class="n">Active</span><span class="p">:</span><span class="w"> </span><span class="n">active</span><span class="w"> </span><span class="p">(</span><span class="n">running</span><span class="p">)</span><span class="w"> </span><span class="n">since</span><span class="w"> </span><span class="n">Sun</span><span class="w"> </span><span class="mi">2023</span><span class="o">-</span><span class="mi">07</span><span class="o">-</span><span class="mi">16</span><span class="w"> </span><span class="mi">13</span><span class="p">:</span><span class="mi">50</span><span class="p">:</span><span class="mi">20</span><span class="w"> </span><span class="n">EDT</span><span class="p">;</span><span class="w"> </span><span class="mi">27</span><span class="n">s</span><span class="w"> </span><span class="n">ago</span>
+<span class="n">TriggeredBy</span><span class="p">:</span><span class="w"> </span><span class="err">●</span><span class="w"> </span><span class="n">cups</span><span class="o">.</span><span class="n">path</span>
+<span class="w">             </span><span class="err">●</span><span class="w"> </span><span class="n">cups</span><span class="o">.</span><span class="n">socket</span>
+<span class="w">       </span><span class="n">Docs</span><span class="p">:</span><span class="w"> </span><span class="n">man</span><span class="p">:</span><span class="n">cupsd</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+<span class="w">   </span><span class="n">Main</span><span class="w"> </span><span class="n">PID</span><span class="p">:</span><span class="w"> </span><span class="mi">2366</span><span class="w"> </span><span class="p">(</span><span class="n">cupsd</span><span class="p">)</span>
+<span class="w">     </span><span class="n">Status</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Scheduler is running...&quot;</span>
+<span class="w">      </span><span class="n">Tasks</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">(</span><span class="n">limit</span><span class="p">:</span><span class="w"> </span><span class="mi">4583</span><span class="p">)</span>
+<span class="w">     </span><span class="n">Memory</span><span class="p">:</span><span class="w"> </span><span class="mf">2.8</span><span class="n">M</span>
+<span class="w">        </span><span class="n">CPU</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="n">ms</span>
+<span class="w">     </span><span class="n">CGroup</span><span class="p">:</span><span class="w"> </span><span class="o">/</span><span class="n">system</span><span class="o">.</span><span class="n">slice</span><span class="o">/</span><span class="n">cups</span><span class="o">.</span><span class="n">service</span>
+<span class="w">             </span><span class="err">└─</span><span class="mi">2366</span><span class="w"> </span><span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">sbin</span><span class="o">/</span><span class="n">cupsd</span><span class="w"> </span><span class="o">-</span><span class="n">l</span>
+
+<span class="n">Jul</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="mi">13</span><span class="p">:</span><span class="mi">50</span><span class="p">:</span><span class="mi">20</span><span class="w"> </span><span class="n">debian</span><span class="w"> </span><span class="n">systemd</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span><span class="w"> </span><span class="n">Starting</span><span class="w"> </span><span class="n">cups</span><span class="o">.</span><span class="n">service</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">CUPS</span><span class="w"> </span><span class="n">Scheduler</span><span class="o">...</span>
+<span class="n">Jul</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="mi">13</span><span class="p">:</span><span class="mi">50</span><span class="p">:</span><span class="mi">20</span><span class="w"> </span><span class="n">debian</span><span class="w"> </span><span class="n">systemd</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span><span class="w"> </span><span class="n">Started</span><span class="w"> </span><span class="n">cups</span><span class="o">.</span><span class="n">service</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">CUPS</span><span class="w"> </span><span class="n">Scheduler</span><span class="o">.</span>
+</code></pre></div>
+
+<p>To access the CUPS services, there are different ways, including a web based interface, GUI programs on the graphical modes and even command line tools. CUPS is designed to be simple and able to use different printers from various vendors.</p>
+<h3>configuration files</h3>
+<p>As most other linux program, CUPS saves its configuration at <code>/etc</code> directory.</p>
+<div class="highlight"><pre><span></span><code><span class="err">#</span><span class="w"> </span><span class="nx">ls</span><span class="w"> </span><span class="o">/</span><span class="nx">etc</span><span class="o">/</span><span class="nx">cups</span><span class="o">/</span>
+<span class="nx">cups</span><span class="o">-</span><span class="nx">browsed</span><span class="p">.</span><span class="nx">conf</span><span class="w">  </span><span class="nx">cups</span><span class="o">-</span><span class="nx">files</span><span class="p">.</span><span class="nx">conf</span><span class="w">  </span><span class="nx">ppd</span><span class="w">        </span><span class="nx">raw</span><span class="p">.</span><span class="nx">convs</span><span class="w">  </span><span class="nx">snmp</span><span class="p">.</span><span class="nx">conf</span><span class="w">  </span><span class="nx">subscriptions</span><span class="p">.</span><span class="nx">conf</span>
+<span class="nx">cupsd</span><span class="p">.</span><span class="nx">conf</span><span class="w">     </span><span class="nx">interfaces</span><span class="w">       </span><span class="nx">printers</span><span class="p">.</span><span class="nx">conf</span><span class="w">  </span><span class="nx">raw</span><span class="p">.</span><span class="nx">types</span><span class="w">  </span><span class="nx">ssl</span><span class="w">    </span><span class="nx">subscriptions</span><span class="p">.</span><span class="nx">conf</span><span class="p">.</span><span class="nx">O</span>
+</code></pre></div>
+
+<p>The main configuration file is the <code>cupsd.conf</code>. Take a look at it; it is very easy to understand. For example the <code>Listen localhost:631</code> line tells the CUPS to listen on localhost port 631. Here is a sample:</p>
+<div class="highlight"><pre><span></span><code><span class="n">$</span><span class="w"> </span><span class="n">cat</span><span class="w"> </span><span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">cups</span><span class="o">/</span><span class="n">cupsd</span><span class="p">.</span><span class="n">conf</span>
+<span class="cp">#</span>
+<span class="cp"># Configuration file for the CUPS scheduler.  See &quot;man cupsd.conf&quot; for a</span>
+<span class="cp"># complete description of this file.</span>
+<span class="cp">#</span>
+
+<span class="cp"># Log general information in error_log - change &quot;warn&quot; to &quot;debug&quot;</span>
+<span class="cp"># for troubleshooting...</span>
+<span class="n">LogLevel</span><span class="w"> </span><span class="n">warn</span>
+<span class="n">PageLogFormat</span>
+
+<span class="cp"># Specifies the maximum size of the log files before they are rotated.  The value &quot;0&quot; disables log rotation.</span>
+<span class="n">MaxLogSize</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="cp"># Default error policy for printers</span>
+<span class="n">ErrorPolicy</span><span class="w"> </span><span class="n">retry</span><span class="o">-</span><span class="n">job</span>
+
+<span class="cp"># Only listen for connections from the local machine.</span>
+<span class="n">Listen</span><span class="w"> </span><span class="n">localhost</span><span class="o">:</span><span class="mi">631</span>
+<span class="n">Listen</span><span class="w"> </span><span class="o">/</span><span class="n">run</span><span class="o">/</span><span class="n">cups</span><span class="o">/</span><span class="n">cups</span><span class="p">.</span><span class="n">sock</span>
+
+<span class="cp"># Show shared printers on the local network.</span>
+<span class="n">Browsing</span><span class="w"> </span><span class="n">Yes</span>
+<span class="n">BrowseLocalProtocols</span><span class="w"> </span><span class="n">dnssd</span>
+
+<span class="cp"># Default authentication type, when authentication is required...</span>
+<span class="n">DefaultAuthType</span><span class="w"> </span><span class="n">Basic</span>
+
+<span class="cp"># Web interface setting...</span>
+<span class="n">WebInterface</span><span class="w"> </span><span class="n">Yes</span>
+
+<span class="cp"># Timeout after cupsd exits if idle (applied only if cupsd runs on-demand - with -l)</span>
+<span class="n">IdleExitTimeout</span><span class="w"> </span><span class="mi">60</span>
+
+<span class="cp"># Restrict access to the server...</span>
+<span class="o">&lt;</span><span class="n">Location</span><span class="w"> </span><span class="o">/&gt;</span>
+<span class="w">  </span><span class="n">Order</span><span class="w"> </span><span class="n">allow</span><span class="p">,</span><span class="n">deny</span>
+<span class="o">&lt;/</span><span class="n">Location</span><span class="o">&gt;</span>
+
+<span class="cp"># Restrict access to the admin pages...</span>
+<span class="o">&lt;</span><span class="n">Location</span><span class="w"> </span><span class="o">/</span><span class="n">admin</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="n">Order</span><span class="w"> </span><span class="n">allow</span><span class="p">,</span><span class="n">deny</span>
+<span class="o">&lt;/</span><span class="n">Location</span><span class="o">&gt;</span>
+
+<span class="cp"># Restrict access to configuration files...</span>
+<span class="o">&lt;</span><span class="n">Location</span><span class="w"> </span><span class="o">/</span><span class="n">admin</span><span class="o">/</span><span class="n">conf</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="n">AuthType</span><span class="w"> </span><span class="n">Default</span>
+<span class="w">  </span><span class="n">Require</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="p">@</span><span class="n">SYSTEM</span>
+<span class="w">  </span><span class="n">Order</span><span class="w"> </span><span class="n">allow</span><span class="p">,</span><span class="n">deny</span>
+<span class="o">&lt;/</span><span class="n">Location</span><span class="o">&gt;</span>
+
+<span class="cp"># Restrict access to log files...</span>
+<span class="o">&lt;</span><span class="n">Location</span><span class="w"> </span><span class="o">/</span><span class="n">admin</span><span class="o">/</span><span class="n">log</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="n">AuthType</span><span class="w"> </span><span class="n">Default</span>
+<span class="w">  </span><span class="n">Require</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="p">@</span><span class="n">SYSTEM</span>
+<span class="w">  </span><span class="n">Order</span><span class="w"> </span><span class="n">allow</span><span class="p">,</span><span class="n">deny</span>
+<span class="o">&lt;/</span><span class="n">Location</span><span class="o">&gt;</span>
+
+<span class="cp"># Set the default printer/job policies...</span>
+<span class="o">&lt;</span><span class="n">Policy</span><span class="w"> </span><span class="k">default</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="cp"># Job/subscription privacy...</span>
+<span class="w">  </span><span class="n">JobPrivateAccess</span><span class="w"> </span><span class="k">default</span>
+<span class="w">  </span><span class="n">JobPrivateValues</span><span class="w"> </span><span class="k">default</span>
+<span class="w">  </span><span class="n">SubscriptionPrivateAccess</span><span class="w"> </span><span class="k">default</span>
+<span class="w">  </span><span class="n">SubscriptionPrivateValues</span><span class="w"> </span><span class="k">default</span>
+
+<span class="w">  </span><span class="cp"># Job-related operations must be done by the owner or an administrator...</span>
+<span class="w">  </span><span class="o">&lt;</span><span class="n">Limit</span><span class="w"> </span><span class="n">Create</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Print</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Print</span><span class="o">-</span><span class="n">URI</span><span class="w"> </span><span class="n">Validate</span><span class="o">-</span><span class="n">Job</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">deny</span><span class="p">,</span><span class="n">allow</span>
+<span class="w">  </span><span class="o">&lt;/</span><span class="n">Limit</span><span class="o">&gt;</span>
+
+<span class="w">  </span><span class="o">&lt;</span><span class="n">Limit</span><span class="w"> </span><span class="n">Send</span><span class="o">-</span><span class="n">Document</span><span class="w"> </span><span class="n">Send</span><span class="o">-</span><span class="n">URI</span><span class="w"> </span><span class="n">Hold</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Release</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Restart</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Purge</span><span class="o">-</span><span class="n">Jobs</span><span class="w"> </span><span class="n">Set</span><span class="o">-</span><span class="n">Job</span><span class="o">-</span><span class="n">Attributes</span><span class="w"> </span><span class="n">Create</span><span class="o">-</span><span class="n">Job</span><span class="o">-</span><span class="n">Subscription</span><span class="w"> </span><span class="n">Renew</span><span class="o">-</span><span class="n">Subscription</span><span class="w"> </span><span class="n">Cancel</span><span class="o">-</span><span class="n">Subscription</span><span class="w"> </span><span class="n">Get</span><span class="o">-</span><span class="n">Notifications</span><span class="w"> </span><span class="n">Reprocess</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Cancel</span><span class="o">-</span><span class="n">Current</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Suspend</span><span class="o">-</span><span class="n">Current</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Resume</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Cancel</span><span class="o">-</span><span class="n">My</span><span class="o">-</span><span class="n">Jobs</span><span class="w"> </span><span class="n">Close</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Move</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Get</span><span class="o">-</span><span class="n">Document</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">Require</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="p">@</span><span class="n">OWNER</span><span class="w"> </span><span class="p">@</span><span class="n">SYSTEM</span>
+<span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">deny</span><span class="p">,</span><span class="n">allow</span>
+<span class="w">  </span><span class="o">&lt;/</span><span class="n">Limit</span><span class="o">&gt;</span>
+
+<span class="w">  </span><span class="cp"># All administration operations require an administrator to authenticate...</span>
+<span class="w">  </span><span class="o">&lt;</span><span class="n">Limit</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Add</span><span class="o">-</span><span class="n">Modify</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Delete</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Add</span><span class="o">-</span><span class="n">Modify</span><span class="o">-</span><span class="kt">Class</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Delete</span><span class="o">-</span><span class="kt">Class</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Set</span><span class="o">-</span><span class="n">Default</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Get</span><span class="o">-</span><span class="n">Devices</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">AuthType</span><span class="w"> </span><span class="n">Default</span>
+<span class="w">    </span><span class="n">Require</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="p">@</span><span class="n">SYSTEM</span>
+<span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">deny</span><span class="p">,</span><span class="n">allow</span>
+<span class="w">  </span><span class="o">&lt;/</span><span class="n">Limit</span><span class="o">&gt;</span>
+
+<span class="w">  </span><span class="cp"># All printer operations require a printer operator to authenticate...</span>
+<span class="w">  </span><span class="o">&lt;</span><span class="n">Limit</span><span class="w"> </span><span class="n">Pause</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Resume</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Enable</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Disable</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Pause</span><span class="o">-</span><span class="n">Printer</span><span class="o">-</span><span class="n">After</span><span class="o">-</span><span class="n">Current</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Hold</span><span class="o">-</span><span class="n">New</span><span class="o">-</span><span class="n">Jobs</span><span class="w"> </span><span class="n">Release</span><span class="o">-</span><span class="n">Held</span><span class="o">-</span><span class="n">New</span><span class="o">-</span><span class="n">Jobs</span><span class="w"> </span><span class="n">Deactivate</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Activate</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Restart</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Shutdown</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Startup</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Promote</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Schedule</span><span class="o">-</span><span class="n">Job</span><span class="o">-</span><span class="n">After</span><span class="w"> </span><span class="n">Cancel</span><span class="o">-</span><span class="n">Jobs</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Accept</span><span class="o">-</span><span class="n">Jobs</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Reject</span><span class="o">-</span><span class="n">Jobs</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">AuthType</span><span class="w"> </span><span class="n">Default</span>
+<span class="w">    </span><span class="n">Require</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="p">@</span><span class="n">SYSTEM</span>
+<span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">deny</span><span class="p">,</span><span class="n">allow</span>
+<span class="w">  </span><span class="o">&lt;/</span><span class="n">Limit</span><span class="o">&gt;</span>
+
+<span class="w">  </span><span class="cp"># Only the owner or an administrator can cancel or authenticate a job...</span>
+<span class="w">  </span><span class="o">&lt;</span><span class="n">Limit</span><span class="w"> </span><span class="n">Cancel</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Authenticate</span><span class="o">-</span><span class="n">Job</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">Require</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="p">@</span><span class="n">OWNER</span><span class="w"> </span><span class="p">@</span><span class="n">SYSTEM</span>
+<span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">deny</span><span class="p">,</span><span class="n">allow</span>
+<span class="w">  </span><span class="o">&lt;/</span><span class="n">Limit</span><span class="o">&gt;</span>
+
+<span class="w">  </span><span class="o">&lt;</span><span class="n">Limit</span><span class="w"> </span><span class="n">All</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">deny</span><span class="p">,</span><span class="n">allow</span>
+<span class="w">  </span><span class="o">&lt;/</span><span class="n">Limit</span><span class="o">&gt;</span>
+<span class="o">&lt;/</span><span class="n">Policy</span><span class="o">&gt;</span>
+
+<span class="cp"># Set the authenticated printer/job policies...</span>
+<span class="o">&lt;</span><span class="n">Policy</span><span class="w"> </span><span class="n">authenticated</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="cp"># Job/subscription privacy...</span>
+<span class="w">  </span><span class="n">JobPrivateAccess</span><span class="w"> </span><span class="k">default</span>
+<span class="w">  </span><span class="n">JobPrivateValues</span><span class="w"> </span><span class="k">default</span>
+<span class="w">  </span><span class="n">SubscriptionPrivateAccess</span><span class="w"> </span><span class="k">default</span>
+<span class="w">  </span><span class="n">SubscriptionPrivateValues</span><span class="w"> </span><span class="k">default</span>
+
+<span class="w">  </span><span class="cp"># Job-related operations must be done by the owner or an administrator...</span>
+<span class="w">  </span><span class="o">&lt;</span><span class="n">Limit</span><span class="w"> </span><span class="n">Create</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Print</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Print</span><span class="o">-</span><span class="n">URI</span><span class="w"> </span><span class="n">Validate</span><span class="o">-</span><span class="n">Job</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">AuthType</span><span class="w"> </span><span class="n">Default</span>
+<span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">deny</span><span class="p">,</span><span class="n">allow</span>
+<span class="w">  </span><span class="o">&lt;/</span><span class="n">Limit</span><span class="o">&gt;</span>
+
+<span class="w">  </span><span class="o">&lt;</span><span class="n">Limit</span><span class="w"> </span><span class="n">Send</span><span class="o">-</span><span class="n">Document</span><span class="w"> </span><span class="n">Send</span><span class="o">-</span><span class="n">URI</span><span class="w"> </span><span class="n">Hold</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Release</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Restart</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Purge</span><span class="o">-</span><span class="n">Jobs</span><span class="w"> </span><span class="n">Set</span><span class="o">-</span><span class="n">Job</span><span class="o">-</span><span class="n">Attributes</span><span class="w"> </span><span class="n">Create</span><span class="o">-</span><span class="n">Job</span><span class="o">-</span><span class="n">Subscription</span><span class="w"> </span><span class="n">Renew</span><span class="o">-</span><span class="n">Subscription</span><span class="w"> </span><span class="n">Cancel</span><span class="o">-</span><span class="n">Subscription</span><span class="w"> </span><span class="n">Get</span><span class="o">-</span><span class="n">Notifications</span><span class="w"> </span><span class="n">Reprocess</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Cancel</span><span class="o">-</span><span class="n">Current</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Suspend</span><span class="o">-</span><span class="n">Current</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Resume</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Cancel</span><span class="o">-</span><span class="n">My</span><span class="o">-</span><span class="n">Jobs</span><span class="w"> </span><span class="n">Close</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Move</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Get</span><span class="o">-</span><span class="n">Document</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">AuthType</span><span class="w"> </span><span class="n">Default</span>
+<span class="w">    </span><span class="n">Require</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="p">@</span><span class="n">OWNER</span><span class="w"> </span><span class="p">@</span><span class="n">SYSTEM</span>
+<span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">deny</span><span class="p">,</span><span class="n">allow</span>
+<span class="w">  </span><span class="o">&lt;/</span><span class="n">Limit</span><span class="o">&gt;</span>
+
+<span class="w">  </span><span class="cp"># All administration operations require an administrator to authenticate...</span>
+<span class="w">  </span><span class="o">&lt;</span><span class="n">Limit</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Add</span><span class="o">-</span><span class="n">Modify</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Delete</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Add</span><span class="o">-</span><span class="n">Modify</span><span class="o">-</span><span class="kt">Class</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Delete</span><span class="o">-</span><span class="kt">Class</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Set</span><span class="o">-</span><span class="n">Default</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">AuthType</span><span class="w"> </span><span class="n">Default</span>
+<span class="w">    </span><span class="n">Require</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="p">@</span><span class="n">SYSTEM</span>
+<span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">deny</span><span class="p">,</span><span class="n">allow</span>
+<span class="w">  </span><span class="o">&lt;/</span><span class="n">Limit</span><span class="o">&gt;</span>
+
+<span class="w">  </span><span class="cp"># All printer operations require a printer operator to authenticate...</span>
+<span class="w">  </span><span class="o">&lt;</span><span class="n">Limit</span><span class="w"> </span><span class="n">Pause</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Resume</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Enable</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Disable</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Pause</span><span class="o">-</span><span class="n">Printer</span><span class="o">-</span><span class="n">After</span><span class="o">-</span><span class="n">Current</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Hold</span><span class="o">-</span><span class="n">New</span><span class="o">-</span><span class="n">Jobs</span><span class="w"> </span><span class="n">Release</span><span class="o">-</span><span class="n">Held</span><span class="o">-</span><span class="n">New</span><span class="o">-</span><span class="n">Jobs</span><span class="w"> </span><span class="n">Deactivate</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Activate</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Restart</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Shutdown</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Startup</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Promote</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Schedule</span><span class="o">-</span><span class="n">Job</span><span class="o">-</span><span class="n">After</span><span class="w"> </span><span class="n">Cancel</span><span class="o">-</span><span class="n">Jobs</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Accept</span><span class="o">-</span><span class="n">Jobs</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Reject</span><span class="o">-</span><span class="n">Jobs</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">AuthType</span><span class="w"> </span><span class="n">Default</span>
+<span class="w">    </span><span class="n">Require</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="p">@</span><span class="n">SYSTEM</span>
+<span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">deny</span><span class="p">,</span><span class="n">allow</span>
+<span class="w">  </span><span class="o">&lt;/</span><span class="n">Limit</span><span class="o">&gt;</span>
+
+<span class="w">  </span><span class="cp"># Only the owner or an administrator can cancel or authenticate a job...</span>
+<span class="w">  </span><span class="o">&lt;</span><span class="n">Limit</span><span class="w"> </span><span class="n">Cancel</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Authenticate</span><span class="o">-</span><span class="n">Job</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">AuthType</span><span class="w"> </span><span class="n">Default</span>
+<span class="w">    </span><span class="n">Require</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="p">@</span><span class="n">OWNER</span><span class="w"> </span><span class="p">@</span><span class="n">SYSTEM</span>
+<span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">deny</span><span class="p">,</span><span class="n">allow</span>
+<span class="w">  </span><span class="o">&lt;/</span><span class="n">Limit</span><span class="o">&gt;</span>
+
+<span class="w">  </span><span class="o">&lt;</span><span class="n">Limit</span><span class="w"> </span><span class="n">All</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">deny</span><span class="p">,</span><span class="n">allow</span>
+<span class="w">  </span><span class="o">&lt;/</span><span class="n">Limit</span><span class="o">&gt;</span>
+<span class="o">&lt;/</span><span class="n">Policy</span><span class="o">&gt;</span>
+
+<span class="cp"># Set the kerberized printer/job policies...</span>
+<span class="o">&lt;</span><span class="n">Policy</span><span class="w"> </span><span class="n">kerberos</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="cp"># Job/subscription privacy...</span>
+<span class="w">  </span><span class="n">JobPrivateAccess</span><span class="w"> </span><span class="k">default</span>
+<span class="w">  </span><span class="n">JobPrivateValues</span><span class="w"> </span><span class="k">default</span>
+<span class="w">  </span><span class="n">SubscriptionPrivateAccess</span><span class="w"> </span><span class="k">default</span>
+<span class="w">  </span><span class="n">SubscriptionPrivateValues</span><span class="w"> </span><span class="k">default</span>
+
+<span class="w">  </span><span class="cp"># Job-related operations must be done by the owner or an administrator...</span>
+<span class="w">  </span><span class="o">&lt;</span><span class="n">Limit</span><span class="w"> </span><span class="n">Create</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Print</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Print</span><span class="o">-</span><span class="n">URI</span><span class="w"> </span><span class="n">Validate</span><span class="o">-</span><span class="n">Job</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">AuthType</span><span class="w"> </span><span class="n">Negotiate</span>
+<span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">deny</span><span class="p">,</span><span class="n">allow</span>
+<span class="w">  </span><span class="o">&lt;/</span><span class="n">Limit</span><span class="o">&gt;</span>
+
+<span class="w">  </span><span class="o">&lt;</span><span class="n">Limit</span><span class="w"> </span><span class="n">Send</span><span class="o">-</span><span class="n">Document</span><span class="w"> </span><span class="n">Send</span><span class="o">-</span><span class="n">URI</span><span class="w"> </span><span class="n">Hold</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Release</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Restart</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Purge</span><span class="o">-</span><span class="n">Jobs</span><span class="w"> </span><span class="n">Set</span><span class="o">-</span><span class="n">Job</span><span class="o">-</span><span class="n">Attributes</span><span class="w"> </span><span class="n">Create</span><span class="o">-</span><span class="n">Job</span><span class="o">-</span><span class="n">Subscription</span><span class="w"> </span><span class="n">Renew</span><span class="o">-</span><span class="n">Subscription</span><span class="w"> </span><span class="n">Cancel</span><span class="o">-</span><span class="n">Subscription</span><span class="w"> </span><span class="n">Get</span><span class="o">-</span><span class="n">Notifications</span><span class="w"> </span><span class="n">Reprocess</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Cancel</span><span class="o">-</span><span class="n">Current</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Suspend</span><span class="o">-</span><span class="n">Current</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Resume</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Cancel</span><span class="o">-</span><span class="n">My</span><span class="o">-</span><span class="n">Jobs</span><span class="w"> </span><span class="n">Close</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Move</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Get</span><span class="o">-</span><span class="n">Document</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">AuthType</span><span class="w"> </span><span class="n">Negotiate</span>
+<span class="w">    </span><span class="n">Require</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="p">@</span><span class="n">OWNER</span><span class="w"> </span><span class="p">@</span><span class="n">SYSTEM</span>
+<span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">deny</span><span class="p">,</span><span class="n">allow</span>
+<span class="w">  </span><span class="o">&lt;/</span><span class="n">Limit</span><span class="o">&gt;</span>
+
+<span class="w">  </span><span class="cp"># All administration operations require an administrator to authenticate...</span>
+<span class="w">  </span><span class="o">&lt;</span><span class="n">Limit</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Add</span><span class="o">-</span><span class="n">Modify</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Delete</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Add</span><span class="o">-</span><span class="n">Modify</span><span class="o">-</span><span class="kt">Class</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Delete</span><span class="o">-</span><span class="kt">Class</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Set</span><span class="o">-</span><span class="n">Default</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">AuthType</span><span class="w"> </span><span class="n">Default</span>
+<span class="w">    </span><span class="n">Require</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="p">@</span><span class="n">SYSTEM</span>
+<span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">deny</span><span class="p">,</span><span class="n">allow</span>
+<span class="w">  </span><span class="o">&lt;/</span><span class="n">Limit</span><span class="o">&gt;</span>
+
+<span class="w">  </span><span class="cp"># All printer operations require a printer operator to authenticate...</span>
+<span class="w">  </span><span class="o">&lt;</span><span class="n">Limit</span><span class="w"> </span><span class="n">Pause</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Resume</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Enable</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Disable</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Pause</span><span class="o">-</span><span class="n">Printer</span><span class="o">-</span><span class="n">After</span><span class="o">-</span><span class="n">Current</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Hold</span><span class="o">-</span><span class="n">New</span><span class="o">-</span><span class="n">Jobs</span><span class="w"> </span><span class="n">Release</span><span class="o">-</span><span class="n">Held</span><span class="o">-</span><span class="n">New</span><span class="o">-</span><span class="n">Jobs</span><span class="w"> </span><span class="n">Deactivate</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Activate</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Restart</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Shutdown</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Startup</span><span class="o">-</span><span class="n">Printer</span><span class="w"> </span><span class="n">Promote</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">Schedule</span><span class="o">-</span><span class="n">Job</span><span class="o">-</span><span class="n">After</span><span class="w"> </span><span class="n">Cancel</span><span class="o">-</span><span class="n">Jobs</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Accept</span><span class="o">-</span><span class="n">Jobs</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Reject</span><span class="o">-</span><span class="n">Jobs</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">AuthType</span><span class="w"> </span><span class="n">Default</span>
+<span class="w">    </span><span class="n">Require</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="p">@</span><span class="n">SYSTEM</span>
+<span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">deny</span><span class="p">,</span><span class="n">allow</span>
+<span class="w">  </span><span class="o">&lt;/</span><span class="n">Limit</span><span class="o">&gt;</span>
+
+<span class="w">  </span><span class="cp"># Only the owner or an administrator can cancel or authenticate a job...</span>
+<span class="w">  </span><span class="o">&lt;</span><span class="n">Limit</span><span class="w"> </span><span class="n">Cancel</span><span class="o">-</span><span class="n">Job</span><span class="w"> </span><span class="n">CUPS</span><span class="o">-</span><span class="n">Authenticate</span><span class="o">-</span><span class="n">Job</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">AuthType</span><span class="w"> </span><span class="n">Negotiate</span>
+<span class="w">    </span><span class="n">Require</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="p">@</span><span class="n">OWNER</span><span class="w"> </span><span class="p">@</span><span class="n">SYSTEM</span>
+<span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">deny</span><span class="p">,</span><span class="n">allow</span>
+<span class="w">  </span><span class="o">&lt;/</span><span class="n">Limit</span><span class="o">&gt;</span>
+
+<span class="w">  </span><span class="o">&lt;</span><span class="n">Limit</span><span class="w"> </span><span class="n">All</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">deny</span><span class="p">,</span><span class="n">allow</span>
+<span class="w">  </span><span class="o">&lt;/</span><span class="n">Limit</span><span class="o">&gt;</span>
+<span class="o">&lt;/</span><span class="n">Policy</span><span class="o">&gt;</span>
+<span class="n">jadi</span><span class="p">@</span><span class="n">debian</span><span class="o">:~</span><span class="n">$</span>
+<span class="n">Broadcast</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">root</span><span class="p">@</span><span class="n">debian</span><span class="w"> </span><span class="n">on</span><span class="w"> </span><span class="n">pts</span><span class="o">/</span><span class="mi">3</span><span class="w"> </span><span class="p">(</span><span class="n">Sun</span><span class="w"> </span><span class="mi">2023</span><span class="mo">-07</span><span class="mi">-16</span><span class="w"> </span><span class="mi">20</span><span class="o">:</span><span class="mi">54</span><span class="o">:</span><span class="mo">04</span><span class="w"> </span><span class="n">EDT</span><span class="p">)</span><span class="o">:</span>
+
+<span class="n">The</span><span class="w"> </span><span class="n">system</span><span class="w"> </span><span class="n">will</span><span class="w"> </span><span class="n">power</span><span class="w"> </span><span class="n">off</span><span class="w"> </span><span class="n">now</span><span class="o">!</span>
+
+<span class="n">Connection</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="mf">192.168.64.7</span><span class="w"> </span><span class="n">closed</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="n">remote</span><span class="w"> </span><span class="n">host</span><span class="p">.</span>
+<span class="n">Connection</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="mf">192.168.64.7</span><span class="w"> </span><span class="n">closed</span><span class="p">.</span>
+<span class="err">➜</span><span class="w">  </span><span class="n">lpic1book</span><span class="w"> </span><span class="n">ssh</span><span class="w"> </span><span class="n">jadi</span><span class="mf">@192.168.64.7</span>
+<span class="n">jadi</span><span class="mf">@192.168.64.7</span><span class="err">&#39;</span><span class="n">s</span><span class="w"> </span><span class="n">password</span><span class="o">:</span>
+<span class="n">Linux</span><span class="w"> </span><span class="n">debian</span><span class="w"> </span><span class="mf">6.1.0</span><span class="mi">-9</span><span class="o">-</span><span class="n">arm64</span><span class="w"> </span><span class="err">#</span><span class="mi">1</span><span class="w"> </span><span class="n">SMP</span><span class="w"> </span><span class="n">Debian</span><span class="w"> </span><span class="mf">6.1.27</span><span class="mi">-1</span><span class="w"> </span><span class="p">(</span><span class="mi">2023</span><span class="mo">-05</span><span class="mi">-08</span><span class="p">)</span><span class="w"> </span><span class="n">aarch64</span>
+
+<span class="n">The</span><span class="w"> </span><span class="n">programs</span><span class="w"> </span><span class="n">included</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Debian</span><span class="w"> </span><span class="n">GNU</span><span class="o">/</span><span class="n">Linux</span><span class="w"> </span><span class="n">system</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">free</span><span class="w"> </span><span class="n">software</span><span class="p">;</span>
+<span class="n">the</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="n">distribution</span><span class="w"> </span><span class="n">terms</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">each</span><span class="w"> </span><span class="n">program</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">described</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">the</span>
+<span class="n">individual</span><span class="w"> </span><span class="n">files</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">share</span><span class="o">/</span><span class="n">doc</span><span class="cm">/*/copyright.</span>
+
+<span class="cm">Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent</span>
+<span class="cm">permitted by applicable law.</span>
+<span class="cm">You have no mail.</span>
+<span class="cm">Last login: Mon Jul 17 08:13:13 2023</span>
+<span class="cm">jadi@debian:~$ sudo su -</span>
+<span class="cm">[sudo] password for jadi:</span>
+<span class="cm">root@debian:~# cd /etc/cups/</span>
+<span class="cm">root@debian:/etc/cups# ls</span>
+<span class="cm">cups-browsed.conf  cups-files.conf  ppd        raw.convs  snmp.conf  subscriptions.conf</span>
+<span class="cm">cupsd.conf     interfaces       printers.conf  raw.types  ssl    subscriptions.conf.O</span>
+<span class="cm">root@debian:/etc/cups# cd</span>
+<span class="cm">root@debian:~# ls /etc/cups/</span>
+<span class="cm">cups-browsed.conf  cups-files.conf  ppd        raw.convs  snmp.conf  subscriptions.conf</span>
+<span class="cm">cupsd.conf     interfaces       printers.conf  raw.types  ssl    subscriptions.conf.O</span>
+<span class="cm">root@debian:~# cat /etc/cups/cupsd.conf</span>
+<span class="cm">#</span>
+<span class="cm"># Configuration file for the CUPS scheduler.  See &quot;man cupsd.conf&quot; for a</span>
+<span class="cm"># complete description of this file.</span>
+<span class="cm">#</span>
+
+<span class="cm"># Log general information in error_log - change &quot;warn&quot; to &quot;debug&quot;</span>
+<span class="cm"># for troubleshooting...</span>
+<span class="cm">LogLevel warn</span>
+<span class="cm">PageLogFormat</span>
+
+<span class="cm"># Specifies the maximum size of the log files before they are rotated.  The value &quot;0&quot; disables log rotation.</span>
+<span class="cm">MaxLogSize 0</span>
+
+<span class="cm"># Default error policy for printers</span>
+<span class="cm">ErrorPolicy retry-job</span>
+
+<span class="cm"># Only listen for connections from the local machine.</span>
+<span class="cm">Listen localhost:631</span>
+<span class="cm">Listen /run/cups/cups.sock</span>
+
+<span class="cm"># Show shared printers on the local network.</span>
+<span class="cm">Browsing Yes</span>
+<span class="cm">BrowseLocalProtocols dnssd</span>
+
+<span class="cm"># Default authentication type, when authentication is required...</span>
+<span class="cm">DefaultAuthType Basic</span>
+
+<span class="cm"># Web interface setting...</span>
+<span class="cm">WebInterface Yes</span>
+
+<span class="cm"># Timeout after cupsd exits if idle (applied only if cupsd runs on-demand - with -l)</span>
+<span class="cm">IdleExitTimeout 60</span>
+
+<span class="cm"># Restrict access to the server...</span>
+<span class="cm">&lt;Location /&gt;</span>
+<span class="cm">  Order allow,deny</span>
+<span class="cm">&lt;/Location&gt;</span>
+
+<span class="cm"># Restrict access to the admin pages...</span>
+<span class="cm">&lt;Location /admin&gt;</span>
+<span class="cm">  Order allow,deny</span>
+<span class="cm">&lt;/Location&gt;</span>
+
+<span class="cm"># Restrict access to configuration files...</span>
+<span class="cm">&lt;Location /admin/conf&gt;</span>
+<span class="cm">  AuthType Default</span>
+<span class="cm">  Require user @SYSTEM</span>
+<span class="cm">  Order allow,deny</span>
+<span class="cm">&lt;/Location&gt;</span>
+
+<span class="cm"># Restrict access to log files...</span>
+<span class="cm">&lt;Location /admin/log&gt;</span>
+<span class="cm">  AuthType Default</span>
+<span class="cm">  Require user @SYSTEM</span>
+<span class="cm">  Order allow,deny</span>
+<span class="cm">&lt;/Location&gt;</span>
+
+<span class="cm"># Set the default printer/job policies...</span>
+<span class="cm">&lt;Policy default&gt;</span>
+<span class="cm">  # Job/subscription privacy...</span>
+<span class="cm">  JobPrivateAccess default</span>
+<span class="cm">  JobPrivateValues default</span>
+<span class="cm">  SubscriptionPrivateAccess default</span>
+<span class="cm">  SubscriptionPrivateValues default</span>
+
+<span class="cm">  # Job-related operations must be done by the owner or an administrator...</span>
+<span class="cm">  &lt;Limit Create-Job Print-Job Print-URI Validate-Job&gt;</span>
+<span class="cm">    Order deny,allow</span>
+<span class="cm">  &lt;/Limit&gt;</span>
+
+<span class="cm">  &lt;Limit Send-Document Send-URI Hold-Job Release-Job Restart-Job Purge-Jobs Set-Job-Attributes Create-Job-Subscription Renew-Subscription Cancel-Subscription Get-Notifications Reprocess-Job Cancel-Current-Job Suspend-Current-Job Resume-Job Cancel-My-Jobs Close-Job CUPS-Move-Job CUPS-Get-Document&gt;</span>
+<span class="cm">    Require user @OWNER @SYSTEM</span>
+<span class="cm">    Order deny,allow</span>
+<span class="cm">  &lt;/Limit&gt;</span>
+
+<span class="cm">  # All administration operations require an administrator to authenticate...</span>
+<span class="cm">  &lt;Limit CUPS-Add-Modify-Printer CUPS-Delete-Printer CUPS-Add-Modify-Class CUPS-Delete-Class CUPS-Set-Default CUPS-Get-Devices&gt;</span>
+<span class="cm">    AuthType Default</span>
+<span class="cm">    Require user @SYSTEM</span>
+<span class="cm">    Order deny,allow</span>
+<span class="cm">  &lt;/Limit&gt;</span>
+
+<span class="cm">  # All printer operations require a printer operator to authenticate...</span>
+<span class="cm">  &lt;Limit Pause-Printer Resume-Printer Enable-Printer Disable-Printer Pause-Printer-After-Current-Job Hold-New-Jobs Release-Held-New-Jobs Deactivate-Printer Activate-Printer Restart-Printer Shutdown-Printer Startup-Printer Promote-Job Schedule-Job-After Cancel-Jobs CUPS-Accept-Jobs CUPS-Reject-Jobs&gt;</span>
+<span class="cm">    AuthType Default</span>
+<span class="cm">    Require user @SYSTEM</span>
+<span class="cm">    Order deny,allow</span>
+<span class="cm">  &lt;/Limit&gt;</span>
+
+<span class="cm">  # Only the owner or an administrator can cancel or authenticate a job...</span>
+<span class="cm">  &lt;Limit Cancel-Job CUPS-Authenticate-Job&gt;</span>
+<span class="cm">    Require user @OWNER @SYSTEM</span>
+<span class="cm">    Order deny,allow</span>
+<span class="cm">  &lt;/Limit&gt;</span>
+
+<span class="cm">  &lt;Limit All&gt;</span>
+<span class="cm">    Order deny,allow</span>
+<span class="cm">  &lt;/Limit&gt;</span>
+<span class="cm">&lt;/Policy&gt;</span>
+
+<span class="cm"># Set the authenticated printer/job policies...</span>
+<span class="cm">&lt;Policy authenticated&gt;</span>
+<span class="cm">  # Job/subscription privacy...</span>
+<span class="cm">  JobPrivateAccess default</span>
+<span class="cm">  JobPrivateValues default</span>
+<span class="cm">  SubscriptionPrivateAccess default</span>
+<span class="cm">  SubscriptionPrivateValues default</span>
+
+<span class="cm">  # Job-related operations must be done by the owner or an administrator...</span>
+<span class="cm">  &lt;Limit Create-Job Print-Job Print-URI Validate-Job&gt;</span>
+<span class="cm">    AuthType Default</span>
+<span class="cm">    Order deny,allow</span>
+<span class="cm">  &lt;/Limit&gt;</span>
+
+<span class="cm">  &lt;Limit Send-Document Send-URI Hold-Job Release-Job Restart-Job Purge-Jobs Set-Job-Attributes Create-Job-Subscription Renew-Subscription Cancel-Subscription Get-Notifications Reprocess-Job Cancel-Current-Job Suspend-Current-Job Resume-Job Cancel-My-Jobs Close-Job CUPS-Move-Job CUPS-Get-Document&gt;</span>
+<span class="cm">    AuthType Default</span>
+<span class="cm">    Require user @OWNER @SYSTEM</span>
+<span class="cm">    Order deny,allow</span>
+<span class="cm">  &lt;/Limit&gt;</span>
+
+<span class="cm">  # All administration operations require an administrator to authenticate...</span>
+<span class="cm">  &lt;Limit CUPS-Add-Modify-Printer CUPS-Delete-Printer CUPS-Add-Modify-Class CUPS-Delete-Class CUPS-Set-Default&gt;</span>
+<span class="cm">    AuthType Default</span>
+<span class="cm">    Require user @SYSTEM</span>
+<span class="cm">    Order deny,allow</span>
+<span class="cm">  &lt;/Limit&gt;</span>
+
+<span class="cm">  # All printer operations require a printer operator to authenticate...</span>
+<span class="cm">  &lt;Limit Pause-Printer Resume-Printer Enable-Printer Disable-Printer Pause-Printer-After-Current-Job Hold-New-Jobs Release-Held-New-Jobs Deactivate-Printer Activate-Printer Restart-Printer Shutdown-Printer Startup-Printer Promote-Job Schedule-Job-After Cancel-Jobs CUPS-Accept-Jobs CUPS-Reject-Jobs&gt;</span>
+<span class="cm">    AuthType Default</span>
+<span class="cm">    Require user @SYSTEM</span>
+<span class="cm">    Order deny,allow</span>
+<span class="cm">  &lt;/Limit&gt;</span>
+
+<span class="cm">  # Only the owner or an administrator can cancel or authenticate a job...</span>
+<span class="cm">  &lt;Limit Cancel-Job CUPS-Authenticate-Job&gt;</span>
+<span class="cm">    AuthType Default</span>
+<span class="cm">    Require user @OWNER @SYSTEM</span>
+<span class="cm">    Order deny,allow</span>
+<span class="cm">  &lt;/Limit&gt;</span>
+
+<span class="cm">  &lt;Limit All&gt;</span>
+<span class="cm">    Order deny,allow</span>
+<span class="cm">  &lt;/Limit&gt;</span>
+<span class="cm">&lt;/Policy&gt;</span>
+
+<span class="cm"># Set the kerberized printer/job policies...</span>
+<span class="cm">&lt;Policy kerberos&gt;</span>
+<span class="cm">  # Job/subscription privacy...</span>
+<span class="cm">  JobPrivateAccess default</span>
+<span class="cm">  JobPrivateValues default</span>
+<span class="cm">  SubscriptionPrivateAccess default</span>
+<span class="cm">  SubscriptionPrivateValues default</span>
+
+<span class="cm">  # Job-related operations must be done by the owner or an administrator...</span>
+<span class="cm">  &lt;Limit Create-Job Print-Job Print-URI Validate-Job&gt;</span>
+<span class="cm">    AuthType Negotiate</span>
+<span class="cm">    Order deny,allow</span>
+<span class="cm">  &lt;/Limit&gt;</span>
+
+<span class="cm">  &lt;Limit Send-Document Send-URI Hold-Job Release-Job Restart-Job Purge-Jobs Set-Job-Attributes Create-Job-Subscription Renew-Subscription Cancel-Subscription Get-Notifications Reprocess-Job Cancel-Current-Job Suspend-Current-Job Resume-Job Cancel-My-Jobs Close-Job CUPS-Move-Job CUPS-Get-Document&gt;</span>
+<span class="cm">    AuthType Negotiate</span>
+<span class="cm">    Require user @OWNER @SYSTEM</span>
+<span class="cm">    Order deny,allow</span>
+<span class="cm">  &lt;/Limit&gt;</span>
+
+<span class="cm">  # All administration operations require an administrator to authenticate...</span>
+<span class="cm">  &lt;Limit CUPS-Add-Modify-Printer CUPS-Delete-Printer CUPS-Add-Modify-Class CUPS-Delete-Class CUPS-Set-Default&gt;</span>
+<span class="cm">    AuthType Default</span>
+<span class="cm">    Require user @SYSTEM</span>
+<span class="cm">    Order deny,allow</span>
+<span class="cm">  &lt;/Limit&gt;</span>
+
+<span class="cm">  # All printer operations require a printer operator to authenticate...</span>
+<span class="cm">  &lt;Limit Pause-Printer Resume-Printer Enable-Printer Disable-Printer Pause-Printer-After-Current-Job Hold-New-Jobs Release-Held-New-Jobs Deactivate-Printer Activate-Printer Restart-Printer Shutdown-Printer Startup-Printer Promote-Job Schedule-Job-After Cancel-Jobs CUPS-Accept-Jobs CUPS-Reject-Jobs&gt;</span>
+<span class="cm">    AuthType Default</span>
+<span class="cm">    Require user @SYSTEM</span>
+<span class="cm">    Order deny,allow</span>
+<span class="cm">  &lt;/Limit&gt;</span>
+
+<span class="cm">  # Only the owner or an administrator can cancel or authenticate a job...</span>
+<span class="cm">  &lt;Limit Cancel-Job CUPS-Authenticate-Job&gt;</span>
+<span class="cm">    AuthType Negotiate</span>
+<span class="cm">    Require user @OWNER @SYSTEM</span>
+<span class="cm">    Order deny,allow</span>
+<span class="cm">  &lt;/Limit&gt;</span>
+
+<span class="cm">  &lt;Limit All&gt;</span>
+<span class="cm">    Order deny,allow</span>
+<span class="cm">  &lt;/Limit&gt;</span>
+<span class="cm">&lt;/Policy&gt;</span>
+</code></pre></div>
+
+<p>All the printer data is saved at <code>/etc/cups/printers.conf</code>. The web interface or any other GUI is actually editing this file.</p>
+<div class="highlight"><pre><span></span><code>#<span class="w"> </span>cat<span class="w"> </span>/etc/cups/printers.conf
+#<span class="w"> </span>Printer<span class="w"> </span>configuration<span class="w"> </span>file<span class="w"> </span>for<span class="w"> </span>CUPS<span class="w"> </span>v2.4.2
+#<span class="w"> </span>Written<span class="w"> </span>by<span class="w"> </span>cupsd
+#<span class="w"> </span>DO<span class="w"> </span>NOT<span class="w"> </span>EDIT<span class="w"> </span>THIS<span class="w"> </span>FILE<span class="w"> </span>WHEN<span class="w"> </span>CUPSD<span class="w"> </span>IS<span class="w"> </span>RUNNING
+NextPrinterId<span class="w"> </span>2
+<span class="nt">&lt;Printer</span><span class="w"> </span><span class="err">MyPrinter</span><span class="nt">&gt;</span>
+PrinterId<span class="w"> </span>1
+UUID<span class="w"> </span>urn:uuid:cea56d60-93a0-31bf-443b-5a7288e2cd51
+Info<span class="w"> </span>My<span class="w"> </span>Printer
+Location<span class="w"> </span>other<span class="w"> </span>room
+MakeModel<span class="w"> </span>HP<span class="w"> </span>DesignJet<span class="w"> </span>600<span class="w"> </span>pcl,<span class="w"> </span>1.0
+DeviceURI<span class="w"> </span>http://thatprinter:631/ipp/
+State<span class="w"> </span>Idle
+StateTime<span class="w"> </span>1689596391
+ConfigTime<span class="w"> </span>1689596367
+Type<span class="w"> </span>8450116
+Accepting<span class="w"> </span>Yes
+Shared<span class="w"> </span>Yes
+JobSheets<span class="w"> </span>none<span class="w"> </span>none
+QuotaPeriod<span class="w"> </span>0
+PageLimit<span class="w"> </span>0
+KLimit<span class="w"> </span>0
+OpPolicy<span class="w"> </span>default
+ErrorPolicy<span class="w"> </span>retry-job
+<span class="nt">&lt;/Printer&gt;</span>
+</code></pre></div>
+
+<p>Another important configuration directory is located at <code>/etc/cups/ppd/</code>. This directory contains the PostScript printer Description (PPD) files. These let printers which use them to function properly. </p>
+<p>To find the CUPS logs, check the <code>/var/log</code> directory:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># ls /var/log/cups/</span>
+<span class="n">access_log</span><span class="w">  </span><span class="n">error_log</span>
+</code></pre></div>
+
+<h3>CUPS web interface</h3>
+<p>To enable CUPS's web interface, you have to enable the following configuration in the <code>/etc/cups/cupsd.conf</code>:</p>
+<div class="highlight"><pre><span></span><code>WebInterface Yes
+</code></pre></div>
+
+<p>Then you will have access to the GUI via port <strong>631</strong>. So it will be enough to access the <strong>localhost:631</strong> or <strong>127.0.0.1:631</strong> (or the server's <strong>IP</strong> address on port <strong>631</strong>) from your browser.</p>
+<p><img alt="CUPS web interface on port 631" src="/images/cups_we_interface.png"></p>
+<p>There are some of the important sections on the above page:</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Administration</td>
+<td>Adding printers, managing jobs and configuring the CUPS server</td>
+</tr>
+<tr>
+<td>Jobs</td>
+<td>Checking the active, pending &amp; completed jobs</td>
+</tr>
+<tr>
+<td>Printers</td>
+<td>List or search in the installed printers</td>
+</tr>
+</tbody>
+</table>
+<p>By default, system users can view printers and queued jobs ,but changes (like adding printers) will need more access. This is configured at the bottom part of <code>cupsd.conf</code> file. For example, the below configuration provides <code>CUPS-Add-Modify-Printer CUPS-Delete-Printer CUPS-Set-Defaul</code> access to anyone in <code>@printer_admin</code> group.</p>
+<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="nt">&lt;Limit</span><span class="w"> </span><span class="err">CUPS-Add-Modify-Printer</span><span class="w"> </span><span class="err">CUPS-Delete-Printer</span><span class="w"> </span><span class="err">CUPS-Set-Default</span><span class="nt">&gt;</span>
+<span class="w">    </span>AuthType<span class="w"> </span>Default
+<span class="w">    </span>Require<span class="w"> </span>user<span class="w"> </span>@printer_admin
+<span class="w">    </span>Order<span class="w"> </span>deny,allow
+<span class="w">  </span><span class="nt">&lt;/Limit&gt;</span>
+</code></pre></div>
+
+<blockquote>
+<p>CUPS has most of the common printer drivers installed. You just need to choose the printer from the dropdown menu to add it.</p>
+</blockquote>
+<h3>legacy tools</h3>
+<p>Just like the <a href="//1083-mail-transfer-agent-mta-basics.html">MTA</a> programs, CUPS support all the legacy command line programs too. These used to be printing commands in the BSD world so you may need to install the <code>cups-bsd</code> package to let them work under your CUPS environment. The table below lists the BSD printing compatibility commands:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">command</th>
+<th style="text-align: left;">usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">lpr</td>
+<td style="text-align: left;">print a file</td>
+</tr>
+<tr>
+<td style="text-align: left;">lpq</td>
+<td style="text-align: left;">show print queue/jobs</td>
+</tr>
+<tr>
+<td style="text-align: left;">lprm</td>
+<td style="text-align: left;">rm/remove a file from priner queue</td>
+</tr>
+<tr>
+<td style="text-align: left;">lpc</td>
+<td style="text-align: left;">printer control / troubleshooting program</td>
+</tr>
+</tbody>
+</table>
+<h4><code>lpq</code></h4>
+<p>The <strong>q</strong> stands for <strong>queue</strong>. Therefor <code>lpq</code> shows the printer queue and is used when you want to see the printing jobs. If you use the <code>-a</code> switch, <code>lpq</code> will list the jobs from <strong>all</strong> printers. Alternatively you can use the <code>-P</code> switch to show the jobs of a specific printer. So the following command will show the jobs of a printer called Apple-Dot-Matrix:</p>
+<div class="highlight"><pre><span></span><code># lpq -PApple-Dot-Matrix
+Apple-Dot-Matrix is ready and printing
+Rank    Owner   Job     File(s)                         Total Size
+active  unknown 1       unknown                         7168 bytes
+1st     unknown 2       unknown                         2048 bytes
+</code></pre></div>
+
+<blockquote>
+<p>There should be no spaces between the <code>-P</code> and the printer's name; strange? yes :D</p>
+</blockquote>
+<h4><code>lpr</code></h4>
+<p>This command sends a job to a printer. The printer is specified via the <code>-P</code> switch.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>lpr<span class="w"> </span>-PApple-Dot-Matrix<span class="w"> </span>for_print.txt
+$<span class="w"> </span>lpq
+Apple-Dot-Matrix<span class="w"> </span>is<span class="w"> </span>ready<span class="w"> </span>and<span class="w"> </span>printing
+Rank<span class="w">    </span>Owner<span class="w">   </span>Job<span class="w">     </span>File<span class="o">(</span>s<span class="o">)</span><span class="w">                         </span>Total<span class="w"> </span>Size
+active<span class="w">  </span>jadi<span class="w">    </span><span class="m">1</span><span class="w">       </span>Untitled<span class="w"> </span>Document<span class="w"> </span><span class="m">1</span><span class="w">             </span><span class="m">7168</span><span class="w"> </span>bytes
+1st<span class="w">     </span>jadi<span class="w">    </span><span class="m">2</span><span class="w">       </span>Untitled1<span class="w">                       </span><span class="m">2048</span><span class="w"> </span>bytes
+2nd<span class="w">     </span>jadi<span class="w">    </span><span class="m">3</span><span class="w">       </span>for_print.txt<span class="w">                   </span><span class="m">1024</span><span class="w"> </span>bytes
+</code></pre></div>
+
+<blockquote>
+<p>If no printer is specified, the default printer will be used</p>
+</blockquote>
+<h4><code>lprm</code></h4>
+<p>The <strong>rm</strong> stands for <strong>remove</strong>. Therefor the <code>lprm</code> command removes jobs from the queue. Obviously, you have to provide the <strong>Job ID</strong>.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>lpq
+Apple-Dot-Matrix<span class="w"> </span>is<span class="w"> </span>ready<span class="w"> </span>and<span class="w"> </span>printing
+Rank<span class="w">    </span>Owner<span class="w">   </span>Job<span class="w">     </span>File<span class="o">(</span>s<span class="o">)</span><span class="w">                         </span>Total<span class="w"> </span>Size
+active<span class="w">  </span>jadi<span class="w">    </span><span class="m">1</span><span class="w">       </span>Untitled<span class="w"> </span>Document<span class="w"> </span><span class="m">1</span><span class="w">             </span><span class="m">7168</span><span class="w"> </span>bytes
+1st<span class="w">     </span>jadi<span class="w">    </span><span class="m">2</span><span class="w">       </span>Untitled1<span class="w">                       </span><span class="m">2048</span><span class="w"> </span>bytes
+2nd<span class="w">     </span>jadi<span class="w">    </span><span class="m">3</span><span class="w">       </span>for_print.txt<span class="w">                   </span><span class="m">1024</span><span class="w"> </span>bytes
+jadi@funlife:/tmp$<span class="w"> </span>lprm<span class="w"> </span><span class="m">2</span>
+jadi@funlife:/tmp$<span class="w"> </span>lpq
+Apple-Dot-Matrix<span class="w"> </span>is<span class="w"> </span>ready<span class="w"> </span>and<span class="w"> </span>printing
+Rank<span class="w">    </span>Owner<span class="w">   </span>Job<span class="w">     </span>File<span class="o">(</span>s<span class="o">)</span><span class="w">                         </span>Total<span class="w"> </span>Size
+active<span class="w">  </span>jadi<span class="w">    </span><span class="m">1</span><span class="w">       </span>Untitled<span class="w"> </span>Document<span class="w"> </span><span class="m">1</span><span class="w">             </span><span class="m">7168</span><span class="w"> </span>bytes
+1st<span class="w">     </span>jadi<span class="w">    </span><span class="m">3</span><span class="w">       </span>for_print.txt<span class="w">                   </span><span class="m">1024</span><span class="w"> </span>bytes
+</code></pre></div>
+
+<blockquote>
+<p>Only root can remove other peoples print jobs</p>
+</blockquote>
+<p>If you need to remove ALL the jobs of a specific printer, you can go with <code>-Pprinter_name -</code>. Yes! That is only one dash (<code>-</code>) after the printer name; that's why this is called a legacy command.</p>
+<blockquote>
+<p>the <code>lprm -</code> will remove all the print jobs</p>
+</blockquote>
+<h4><code>lpc</code></h4>
+<p>The <strong>c</strong> stands for <strong>control</strong>. Therefor <code>lpc</code> lets you control, check the status (via <code>lpc status</code>) and troubleshoot your printers.</p>
+<div class="highlight"><pre><span></span><code>$ lpc status
+Apple-Dot-Matrix:
+    printer is on device &#39;ipp&#39; speed -1
+    queuing is enabled
+    printing is enabled
+    2 entries
+    daemon present
+</code></pre></div>
+
+<p>In the above response,</p>
+<ul>
+<li><strong>queuing is enabled</strong> tell us that the queue can accept new print jobs. If the queue is disabled, you can not even send new jobs to the printer.</li>
+<li><strong>printing is enabled</strong> means that the printer is actually can print on the paper. This will be on the disable state if the printer is out of ink or paper or experiencing a paper jam.</li>
+</ul>
+<p>If you are having problems with your printer or need to prevent it from accepting new jobs or let it accept jobs but not do the actual printing, these four commands can help:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">command</th>
+<th style="text-align: left;">usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">cupsaccept</td>
+<td style="text-align: left;">tells the printer queue to accept new jobs</td>
+</tr>
+<tr>
+<td style="text-align: left;">cupsreject</td>
+<td style="text-align: left;">tells the printer to reject any new job</td>
+</tr>
+<tr>
+<td style="text-align: left;">cupsenable</td>
+<td style="text-align: left;">enables the actual/physical printing of the jobs</td>
+</tr>
+<tr>
+<td style="text-align: left;">cupsdisable</td>
+<td style="text-align: left;">disables the physical printing of the jobs</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>In all cases, you have to provide the printer name of the printer. It is also possible to provide a reason using <code>-r</code> switch.</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>cupsdisable<span class="w"> </span>Apple-Dot-Matrix<span class="w"> </span>-r<span class="w"> </span><span class="s2">&quot;need more paper&quot;</span>
+$<span class="w"> </span>lpc<span class="w"> </span>status
+Apple-Dot-Matrix:
+<span class="w">    </span>printer<span class="w"> </span>is<span class="w"> </span>on<span class="w"> </span>device<span class="w"> </span><span class="s1">&#39;ipp&#39;</span><span class="w"> </span>speed<span class="w"> </span>-1
+<span class="w">    </span>queuing<span class="w"> </span>is<span class="w"> </span>enabled
+<span class="w">    </span>printing<span class="w"> </span>is<span class="w"> </span>disabled
+<span class="w">    </span><span class="m">2</span><span class="w"> </span>entries
+<span class="w">    </span>daemon<span class="w"> </span>present
+</code></pre></div>
+
+
+             
+ 
+            
+            
+            
+
+
+
+
+
+
+
+            <hr/>
+
+            <!-- show next and previous links -->
+            <table style="background: white; border: 0; font-size: 0.8em;"><tr>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <td style="background: white; border: 0;">
+                            <a href="./1083-mail-transfer-agent-mta-basics.html">← 108.3 Mail Transfer Agent (MTA) basics</a>
+                </td>
+                <td style="background: white; border: 0;"><center ><a href="/archives.html">Chapter List</a></center></td>
+                <td style="background: white; border: 0; text-align: right;">
+                            <a href="./1091-fundamentals-of-internet-protocols.html">109.1 Fundamentals of internet protocols →</a>
+                </td>
+                
+                
+                
+                
+                
+                
+                
+            </tr></table>
+            
+            <hr />
+
+
+	<div class=comment>
+
+<div id="disqus_thread"></div>
+<script>
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://linux1st.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+	</div>
+        </div>
+        <section id="article-sidebar" class="span2">
+            <h4>Category</h4>
+            <a class="category-link" href="./categories.html#lpic1-ref">LPIC1</a>
+            <h4>Tags</h4>
+            <ul class="list-of-tags tags-in-article">
+                <li><a href="./tags.html#102-ref">102
+                    <span class="superscript">20</span>
+</a></li>
+                <li><a href="./tags.html#lpic1-ref">LPIC1
+                    <span class="superscript">42</span>
+</a></li>
+                <li><a href="./tags.html#lpic1-102-500-ref">LPIC1-102-500
+                    <span class="superscript">20</span>
+</a></li>
+            </ul>
+<h4>Contact</h4>
+<div id="sidebar-social-link">
+</div>
+            
+
+
+
+
+
+            
+
+
+
+
+
+        </section>
+</div>
+</article>
+<!-- Root element of PhotoSwipe. Must have class pswp. -->
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    <!-- Background of PhotoSwipe.
+         It's a separate element as animating opacity is faster than rgba(). -->
+    <div class="pswp__bg"></div>
+
+    <!-- Slides wrapper with overflow:hidden. -->
+    <div class="pswp__scroll-wrap">
+
+        <!-- Container that holds slides.
+            PhotoSwipe keeps only 3 of them in the DOM to save memory.
+            Don't modify these 3 pswp__item elements, data is added later on. -->
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <!-- Default (PhotoSwipeUI_Default) interface on top of sliding area. Can be changed. -->
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                <!--  Controls are self-explanatory. Order can be changed. -->
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <!-- Preloader demo https://codepen.io/dimsemenov/pen/yyBWoR -->
+                <!-- element will get class pswp__preloader--active when preloader is running -->
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                      <div class="pswp__preloader__cut">
+                        <div class="pswp__preloader__donut"></div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>                    </div>
+                    <div class="span1"></div>
+                </div>
+            </div>
+        </div>
+<footer>
+
+
+
+
+    <div id="fpowered">
+        Powered by: <a href="http://getpelican.com/" title="Pelican Home Page" target="_blank" rel="nofollow noopener noreferrer">Pelican</a>
+        Theme: <a href="https://elegant.oncrashreboot.com/" title="Theme Elegant Home Page" target="_blank" rel="nofollow noopener noreferrer">Elegant</a>
+    </div>
+</footer>            <script src="//code.jquery.com/jquery.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/twitter-bootstrap/2.3.2/js/bootstrap.min.js"></script>
+        <script src="./theme/js/elegant.prod.9e9d5ce754.js"></script>
+        <script>
+            function validateForm(query)
+            {
+                return (query.length > 0);
+            }
+        </script>
+
+    <script>
+    (function () {
+        if (window.location.hash.match(/^#comment-\d+$/)) {
+            $('#comment_thread').collapse('show');
+        }
+    })();
+    window.onhashchange=function(){
+        if (window.location.hash.match(/^#comment-\d+$/))
+            window.location.reload(true);
+    }
+    $('#comment_thread').on('shown', function () {
+        var link = document.getElementById('comment-accordion-toggle');
+        var old_innerHTML = link.innerHTML;
+        $(link).fadeOut(200, function() {
+            $(this).text('Click here to hide comments').fadeIn(200);
+        });
+        $('#comment_thread').on('hidden', function () {
+            $(link).fadeOut(200, function() {
+                $(this).text(old_innerHTML).fadeIn(200);
+            });
+        })
+    })
+</script>
+
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2093e14b119f43298282ffc988e3effd","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+    <!-- Theme: Elegant built for Pelican
+        License : MIT -->
+</html>

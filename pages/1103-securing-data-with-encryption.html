@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="./theme/css/elegant.prod.9e9d5ce754.css" media="screen">
+        <link rel="stylesheet" type="text/css" href="./theme/css/custom.css" media="screen">
+
+        <link rel="dns-prefetch" href="//fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+
+        <meta name="author" content="Jadi" />
+
+        <meta property="og:type" content="article" />
+        <meta name="twitter:card" content="summary">
+
+<meta name="keywords" content="LPIC1, 102, LPIC1-102-500, LPIC1, " />
+
+<meta property="og:title" content="110.3 Securing data with encryption "/>
+<meta property="og:url" content="./1103-securing-data-with-encryption.html" />
+<meta property="og:description" content="" />
+<meta property="og:site_name" content="lpic1book" />
+<meta property="og:article:author" content="Jadi" />
+<meta property="og:article:published_time" content="2010-12-03T10:20:00+01:00" />
+<meta name="twitter:title" content="110.3 Securing data with encryption ">
+<meta name="twitter:description" content="">
+
+        <title>110.3 Securing data with encryption  · lpic1book
+</title>
+
+
+
+        
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-4CZV14VZXW"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-4CZV14VZXW');
+        </script>
+        
+    </head>
+    <body>
+        <div id="content">
+            <div class="navbar navbar-static-top">
+                <div class="navbar-inner">
+                    <div class="container-fluid">
+                        <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </a>
+                        <a class="brand" href="./"><span class=site-name>lpic1book</span></a>
+                        <div class="nav-collapse collapse">
+                            <ul class="nav pull-right top-menu">
+                                <li >
+                                </li>
+                                <li ><a href="./">LPIC1 Book</a></li>
+                                <li ><a href="./">Home</a></li>
+                                <li ><a href="./support">Support/Donate</a></li>
+                                <li ><a href="./archives.html">Chapters</a></li>
+                                <li ><a href="./tags.html">Tags</a></li>
+                                <li><form action="https://www.google.com/search" method="get" target="_blank" class="navbar-search"> <input type="hidden" name="sitesearch" value="https://linux1st.com/"/><input type="text" class="search-query" placeholder="Search" name="q" id="tipue_search_input"></form></li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container-fluid">
+                <div class="row-fluid">
+                    <div class="span1"></div>
+                    <div class="span10">
+<article itemscope>
+<div class="row-fluid">
+    <header class="page-header span10 offset2">
+        <h1>
+            <a href="./1103-securing-data-with-encryption.html">
+                110.3 Securing data with encryption
+            </a>
+        </h1>
+    </header>
+</div>
+
+<div class="row-fluid">
+        <div class="span8 offset2 article-content">
+            
+            <p><em>Weight: 4</em></p>
+<p>The candidate should be able to use public key techniques to secure data and communication.</p>
+<h3>Key Knowledge Areas</h3>
+<ul>
+<li>Perform basic OpenSSH 2 client configuration and usage.</li>
+<li>Understand the role of OpenSSH 2 server host keys.</li>
+<li>Perform basic GnuPG configuration, usage and revocation.</li>
+<li>Use GPG to encrypt, decrypt, sign and verify files.</li>
+<li>Understand SSH port tunnels (including X11 tunnels).</li>
+</ul>
+<h3>Terms and Utilities</h3>
+<ul>
+<li>ssh</li>
+<li>ssh-keygen</li>
+<li>ssh-agent</li>
+<li>ssh-add</li>
+<li>~/.ssh/id_rsa and id_rsa.pub</li>
+<li>~/.ssh/id_dsa and id_dsa.pub</li>
+<li>~/.ssh/id_ecdsa and id_ecdsa.pub</li>
+<li>~/.ssh/id_ed25519 and id_ed25519.pub</li>
+<li>/etc/ssh/ssh_host_rsa_key and ssh_host_rsa_key.pub</li>
+<li>/etc/ssh/ssh_host_dsa_key and ssh_host_dsa_key.pub</li>
+<li>/etc/ssh/ssh_host_ecdsa_key and ssh_host_ecdsa_key.pub</li>
+<li>/etc/ssh/ssh_host_ed25519_key and ssh_host_ed25519_key.pub</li>
+<li>~/.ssh/authorized_keys</li>
+<li>ssh_known_hosts</li>
+<li>gpg</li>
+<li>gpg-agent</li>
+<li>~/.gnupg/</li>
+</ul>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/ElbC0EtZc4c?si=PemOqHr6s7V53wwS" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+<h2>Key Pairs</h2>
+<p>In traditional cryptography, the symmetric keys were used: both parties had a shared password. The data were encrypted with that password and then decrypted using the same password. But in 1976, a new idea came into the view: what if we create 2 keys (lets call them the Private Key and the Public Key) in a way that only people who has the Public Key, be able to open whatever which is encrypted with the Private key? The scientists made this a reality and nowawayds, most of our encryptions are being done via these <strong>Key Pair</strong>s. When generating a key pair, we generate two keys using a computer algorithm in the way that any message which is encrypted using one, can be opened only using the other. These are called Public &amp; Private key. You publish the public key to your friends or even publicly on the net and if someone wants to send you an encrypted message, she encrypts it using your public key and send it to you with any means (or published the encoded message on the intneret) and only and only you will be able to open it, because you are the one who has the Private key!</p>
+<blockquote>
+<p>great point about Public / Private key is that the data can be transmitted over the internet with no fear of hackers or governments. You are publishing your key to the world, some one picks it and uses it to encrypt some data and sent the result to you. People can see that you are receiving "some data" but they can not encrypt it because they do not have the private key needed to decrypt it.</p>
+</blockquote>
+<h3>ssh keys</h3>
+<p>The same technology (Public key cryptography or asymetric cryptography) can be used in most of the network communications too. In fact the very <code>ssh</code> works based on this concept. It is used to authenticate hosts and secure the traffic. </p>
+<div class="highlight"><pre><span></span><code><span class="err">➜</span><span class="w">  </span><span class="o">~</span><span class="w"> </span><span class="n">ssh</span><span class="w"> </span><span class="mf">192.168.70.2</span>
+<span class="n">The</span><span class="w"> </span><span class="n">authenticity</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">host</span><span class="w"> </span><span class="err">&#39;</span><span class="mf">192.168.70.2</span><span class="w"> </span><span class="p">(</span><span class="mf">192.168.70.2</span><span class="p">)</span><span class="err">&#39;</span><span class="w"> </span><span class="n">can</span><span class="err">&#39;</span><span class="n">t</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">established</span><span class="p">.</span>
+<span class="n">ED25519</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="n">fingerprint</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">SHA256</span><span class="o">:</span><span class="mi">4</span><span class="n">Wp2zz6sgPAhnbqhkNjOd6QDpNQ4jvjX7qAzslPX09U</span><span class="p">.</span>
+<span class="n">This</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">not</span><span class="w"> </span><span class="n">known</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="n">any</span><span class="w"> </span><span class="n">other</span><span class="w"> </span><span class="n">names</span>
+<span class="n">Are</span><span class="w"> </span><span class="n">you</span><span class="w"> </span><span class="n">sure</span><span class="w"> </span><span class="n">you</span><span class="w"> </span><span class="n">want</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="k">continue</span><span class="w"> </span><span class="n">connecting</span><span class="w"> </span><span class="p">(</span><span class="n">yes</span><span class="o">/</span><span class="n">no</span><span class="o">/</span><span class="p">[</span><span class="n">fingerprint</span><span class="p">])</span><span class="o">?</span><span class="w"> </span><span class="n">y</span>
+<span class="n">Please</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="err">&#39;</span><span class="n">yes</span><span class="err">&#39;</span><span class="p">,</span><span class="w"> </span><span class="err">&#39;</span><span class="n">no</span><span class="err">&#39;</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">fingerprint</span><span class="o">:</span><span class="w"> </span><span class="n">yes</span>
+<span class="nl">Warning</span><span class="p">:</span><span class="w"> </span><span class="n">Permanently</span><span class="w"> </span><span class="n">added</span><span class="w"> </span><span class="err">&#39;</span><span class="mf">192.168.70.2</span><span class="err">&#39;</span><span class="w"> </span><span class="p">(</span><span class="n">ED25519</span><span class="p">)</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">list</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">known</span><span class="w"> </span><span class="n">hosts</span><span class="p">.</span>
+<span class="n">jadi</span><span class="mf">@192.168.70.2</span><span class="err">&#39;</span><span class="n">s</span><span class="w"> </span><span class="n">password</span><span class="o">:</span>
+<span class="n">Linux</span><span class="w"> </span><span class="n">debian</span><span class="w"> </span><span class="mf">6.4.0</span><span class="mi">-2</span><span class="o">-</span><span class="n">arm64</span><span class="w"> </span><span class="err">#</span><span class="mi">1</span><span class="w"> </span><span class="n">SMP</span><span class="w"> </span><span class="n">Debian</span><span class="w"> </span><span class="mf">6.4.4</span><span class="mi">-3</span><span class="w"> </span><span class="p">(</span><span class="mi">2023-08-08</span><span class="p">)</span><span class="w"> </span><span class="n">aarch64</span>
+
+<span class="n">The</span><span class="w"> </span><span class="n">programs</span><span class="w"> </span><span class="n">included</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Debian</span><span class="w"> </span><span class="n">GNU</span><span class="o">/</span><span class="n">Linux</span><span class="w"> </span><span class="n">system</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">free</span><span class="w"> </span><span class="n">software</span><span class="p">;</span>
+<span class="n">the</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="n">distribution</span><span class="w"> </span><span class="n">terms</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">each</span><span class="w"> </span><span class="n">program</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">described</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">the</span>
+<span class="n">individual</span><span class="w"> </span><span class="n">files</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">share</span><span class="o">/</span><span class="n">doc</span><span class="cm">/*/copyright.</span>
+
+<span class="cm">Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent</span>
+<span class="cm">permitted by applicable law.</span>
+<span class="cm">You have no mail.</span>
+<span class="cm">Last login: Sun Sep 17 04:43:18 2023 from 192.168.70.1</span>
+<span class="cm">jadi@debian:~$</span>
+</code></pre></div>
+
+<p>Above the server is showing us the fingerprint of its ED25519 key and asking us to approve it. From now on, our system wont warn us for the same key with the same server. BUT if the fingerprint (so the key) of the same server is changed, that will be considered a serious case:</p>
+<div class="highlight"><pre><span></span><code>➜  ~ ssh 192.168.70.2
+Host key verification failed.
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+It is also possible that a host key has just been changed.
+The fingerprint for the ED25519 key sent by the remote host is
+SHA256:4Wp2zz6sgPAhnbqhkNjOd6QDpNQ4jvjX7qAzslPX09U.
+Please contact your system administrator.
+Add correct host key in /Users/jadi/.ssh/known_hosts to get rid of this message.
+Offending RSA key in /Users/jadi/.ssh/known_hosts:548
+Host key for 192.168.70.2 has changed and you have requested strict checking.
+</code></pre></div>
+
+<p>If you want to solve this - after making sure that this is not an attack - you have to remove the data of 192.168.70.2 from the <code>.ssh/known_hosts</code> file. Fortunately you do not need to directly edit the file. Its enough to use the <code>ssh-keygen</code> command:</p>
+<div class="highlight"><pre><span></span><code>➜  ~ ssh-keygen -R 192.168.70.2
+<span class="gh">#</span> Host 192.168.70.2 found: line 547
+<span class="gh">#</span> Host 192.168.70.2 found: line 548
+<span class="gh">#</span> Host 192.168.70.2 found: line 549
+/Users/jadi/.ssh/known_hosts updated.
+Original contents retained as /Users/jadi/.ssh/known_hosts.old
+</code></pre></div>
+
+<h4>creating your own key pairs</h4>
+<p>You can easily create as many key pairs want; Even with different algorithms (defined by <code>-t</code> switch and including dsa, ecdsa, ecdsa-sk, ed25519, ed25519-sk, rsa). Common choices are <em>rsa</em> which is the default and <em>ecdsa</em> which is used by bitcoin!</p>
+<p>Lets create an ecdsa key pair on our machine. We can use this to login into the servers without providing a password or sign/encrypt messages.</p>
+<div class="highlight"><pre><span></span><code><span class="n">jadi</span><span class="nv">@debian</span><span class="err">:</span><span class="o">~</span><span class="err">$</span><span class="w"> </span><span class="n">ssh</span><span class="o">-</span><span class="n">keygen</span><span class="w"> </span><span class="o">-</span><span class="n">t</span><span class="w"> </span><span class="n">ecdsa</span>
+<span class="n">Generating</span><span class="w"> </span><span class="k">public</span><span class="o">/</span><span class="n">private</span><span class="w"> </span><span class="n">ecdsa</span><span class="w"> </span><span class="k">key</span><span class="w"> </span><span class="n">pair</span><span class="p">.</span>
+<span class="n">Enter</span><span class="w"> </span><span class="k">file</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">which</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="k">save</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="k">key</span><span class="w"> </span><span class="p">(</span><span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">jadi</span><span class="o">/</span><span class="p">.</span><span class="n">ssh</span><span class="o">/</span><span class="n">id_ecdsa</span><span class="p">)</span><span class="err">:</span>
+<span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">jadi</span><span class="o">/</span><span class="p">.</span><span class="n">ssh</span><span class="o">/</span><span class="n">id_ecdsa</span><span class="w"> </span><span class="n">already</span><span class="w"> </span><span class="ow">exists</span><span class="p">.</span>
+<span class="n">Overwrite</span><span class="w"> </span><span class="p">(</span><span class="n">y</span><span class="o">/</span><span class="n">n</span><span class="p">)</span><span class="vm">?</span><span class="w"> </span><span class="n">y</span>
+<span class="n">Enter</span><span class="w"> </span><span class="n">passphrase</span><span class="w"> </span><span class="p">(</span><span class="n">empty</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="k">no</span><span class="w"> </span><span class="n">passphrase</span><span class="p">)</span><span class="err">:</span>
+<span class="n">Enter</span><span class="w"> </span><span class="n">same</span><span class="w"> </span><span class="n">passphrase</span><span class="w"> </span><span class="nl">again</span><span class="p">:</span>
+<span class="n">Your</span><span class="w"> </span><span class="n">identification</span><span class="w"> </span><span class="n">has</span><span class="w"> </span><span class="n">been</span><span class="w"> </span><span class="n">saved</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">jadi</span><span class="o">/</span><span class="p">.</span><span class="n">ssh</span><span class="o">/</span><span class="n">id_ecdsa</span>
+<span class="n">Your</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="k">key</span><span class="w"> </span><span class="n">has</span><span class="w"> </span><span class="n">been</span><span class="w"> </span><span class="n">saved</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">jadi</span><span class="o">/</span><span class="p">.</span><span class="n">ssh</span><span class="o">/</span><span class="n">id_ecdsa</span><span class="p">.</span><span class="n">pub</span>
+<span class="n">The</span><span class="w"> </span><span class="k">key</span><span class="w"> </span><span class="n">fingerprint</span><span class="w"> </span><span class="k">is</span><span class="err">:</span>
+<span class="nl">SHA256</span><span class="p">:</span><span class="n">WvJu5D7ns0a2z0sB6l8ZrCXnAgxSmb2kSwgo</span><span class="o">/</span><span class="n">lK0QYA</span><span class="w"> </span><span class="n">jadi</span><span class="nv">@debian</span>
+<span class="n">The</span><span class="w"> </span><span class="k">key</span><span class="err">&#39;</span><span class="n">s</span><span class="w"> </span><span class="n">randomart</span><span class="w"> </span><span class="nc">image</span><span class="w"> </span><span class="k">is</span><span class="err">:</span>
+<span class="o">+---[</span><span class="n">ECDSA 256</span><span class="o">]---+</span>
+<span class="o">|</span><span class="p">.</span><span class="n">oo</span><span class="p">.</span><span class="w">  </span><span class="p">.</span><span class="o">+</span><span class="w">         </span><span class="o">|</span>
+<span class="o">|</span><span class="n">E</span><span class="w"> </span><span class="p">.</span><span class="n">o</span><span class="w"> </span><span class="p">.</span><span class="n">o</span><span class="w"> </span><span class="n">o</span><span class="w">        </span><span class="o">|</span>
+<span class="o">|</span><span class="n">o</span><span class="w"> </span><span class="p">..</span><span class="o">+</span><span class="p">..</span><span class="n">o</span><span class="w"> </span><span class="p">..</span><span class="w">      </span><span class="o">|</span>
+<span class="o">|</span><span class="w"> </span><span class="p">.</span><span class="w"> </span><span class="n">o</span><span class="p">..</span><span class="n">oo</span><span class="p">..</span><span class="w"> </span><span class="n">o</span><span class="w">     </span><span class="o">|</span>
+<span class="o">|</span><span class="w">  </span><span class="n">o</span><span class="w">  </span><span class="p">...</span><span class="n">S</span><span class="w"> </span><span class="p">.</span><span class="w"> </span><span class="o">*</span><span class="w">    </span><span class="o">|</span>
+<span class="o">|</span><span class="w"> </span><span class="p">.</span><span class="w"> </span><span class="p">.</span><span class="w">  </span><span class="p">.</span><span class="o">*</span><span class="p">..</span><span class="n">o</span><span class="o">*</span><span class="w"> </span><span class="o">+</span><span class="w">   </span><span class="o">|</span>
+<span class="o">|</span><span class="w">  </span><span class="p">.</span><span class="w">   </span><span class="p">.</span><span class="n">oooo</span><span class="p">.</span><span class="o">=</span><span class="w">    </span><span class="o">|</span>
+<span class="o">|</span><span class="w">       </span><span class="p">.</span><span class="o">+</span><span class="p">.</span><span class="o">==</span><span class="w">     </span><span class="o">|</span>
+<span class="o">|</span><span class="w">       </span><span class="n">oo</span><span class="o">=+++</span><span class="p">.</span><span class="w">   </span><span class="o">|</span>
+<span class="o">+</span><span class="c1">----[SHA256]-----+</span>
+</code></pre></div>
+
+<p>and since its free, lets create an rsa key too:</p>
+<div class="highlight"><pre><span></span><code><span class="n">jadi</span><span class="nv">@debian</span><span class="err">:</span><span class="o">~</span><span class="err">$</span><span class="w"> </span><span class="n">ssh</span><span class="o">-</span><span class="n">keygen</span>
+<span class="n">Generating</span><span class="w"> </span><span class="k">public</span><span class="o">/</span><span class="n">private</span><span class="w"> </span><span class="n">rsa</span><span class="w"> </span><span class="k">key</span><span class="w"> </span><span class="n">pair</span><span class="p">.</span>
+<span class="n">Enter</span><span class="w"> </span><span class="k">file</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">which</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="k">save</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="k">key</span><span class="w"> </span><span class="p">(</span><span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">jadi</span><span class="o">/</span><span class="p">.</span><span class="n">ssh</span><span class="o">/</span><span class="n">id_rsa</span><span class="p">)</span><span class="err">:</span>
+<span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">jadi</span><span class="o">/</span><span class="p">.</span><span class="n">ssh</span><span class="o">/</span><span class="n">id_rsa</span><span class="w"> </span><span class="n">already</span><span class="w"> </span><span class="ow">exists</span><span class="p">.</span>
+<span class="n">Overwrite</span><span class="w"> </span><span class="p">(</span><span class="n">y</span><span class="o">/</span><span class="n">n</span><span class="p">)</span><span class="vm">?</span><span class="w"> </span><span class="n">y</span>
+<span class="n">Enter</span><span class="w"> </span><span class="n">passphrase</span><span class="w"> </span><span class="p">(</span><span class="n">empty</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="k">no</span><span class="w"> </span><span class="n">passphrase</span><span class="p">)</span><span class="err">:</span>
+<span class="n">Enter</span><span class="w"> </span><span class="n">same</span><span class="w"> </span><span class="n">passphrase</span><span class="w"> </span><span class="nl">again</span><span class="p">:</span>
+<span class="n">Your</span><span class="w"> </span><span class="n">identification</span><span class="w"> </span><span class="n">has</span><span class="w"> </span><span class="n">been</span><span class="w"> </span><span class="n">saved</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">jadi</span><span class="o">/</span><span class="p">.</span><span class="n">ssh</span><span class="o">/</span><span class="n">id_rsa</span>
+<span class="n">Your</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="k">key</span><span class="w"> </span><span class="n">has</span><span class="w"> </span><span class="n">been</span><span class="w"> </span><span class="n">saved</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">jadi</span><span class="o">/</span><span class="p">.</span><span class="n">ssh</span><span class="o">/</span><span class="n">id_rsa</span><span class="p">.</span><span class="n">pub</span>
+<span class="n">The</span><span class="w"> </span><span class="k">key</span><span class="w"> </span><span class="n">fingerprint</span><span class="w"> </span><span class="k">is</span><span class="err">:</span>
+<span class="nl">SHA256</span><span class="p">:</span><span class="n">Q67Ob1DOfmF3gG449OfNLHXxE5QEH4B</span><span class="o">/</span><span class="n">UzHR8ycAHao</span><span class="w"> </span><span class="n">jadi</span><span class="nv">@debian</span>
+<span class="n">The</span><span class="w"> </span><span class="k">key</span><span class="err">&#39;</span><span class="n">s</span><span class="w"> </span><span class="n">randomart</span><span class="w"> </span><span class="nc">image</span><span class="w"> </span><span class="k">is</span><span class="err">:</span>
+<span class="o">+---[</span><span class="n">RSA 3072</span><span class="o">]----+</span>
+<span class="o">|</span><span class="w">          </span><span class="p">.</span><span class="n">oo</span><span class="o">++*=|</span>
+<span class="o">|</span><span class="w">           </span><span class="n">oo</span><span class="w"> </span><span class="p">.</span><span class="o">+=|</span>
+<span class="o">|</span><span class="w">        </span><span class="p">.</span><span class="w"> </span><span class="p">......</span><span class="o">+|</span>
+<span class="o">|</span><span class="w">       </span><span class="n">oo</span><span class="p">..</span><span class="w"> </span><span class="p">...</span><span class="o">=</span><span class="n">o</span><span class="o">|</span>
+<span class="o">|</span><span class="w">       </span><span class="o">=</span><span class="n">E</span><span class="o">+</span><span class="w">   </span><span class="p">...</span><span class="o">*|</span>
+<span class="o">|</span><span class="w">      </span><span class="p">..</span><span class="o">=</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">o</span><span class="o">|</span>
+<span class="o">|</span><span class="w">      </span><span class="p">.</span><span class="n">o</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">..</span><span class="o">|</span>
+<span class="o">|</span><span class="w">     </span><span class="n">o</span><span class="w">  </span><span class="n">o</span><span class="w"> </span><span class="p">.</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="o">+</span><span class="w">  </span><span class="o">|</span>
+<span class="o">|</span><span class="w">      </span><span class="n">oo</span><span class="p">..</span><span class="w">   </span><span class="p">.</span><span class="w">   </span><span class="o">|</span>
+<span class="o">+</span><span class="c1">----[SHA256]-----+</span>
+</code></pre></div>
+
+<p>That fun <em>Image</em> is what you can show your friends so they can make sure that they are using the correct key. </p>
+<blockquote>
+<p>Above, I did not set a password for the keys. If I did, I had to provide that password everytime I wanted to use that key</p>
+</blockquote>
+<p>These keys are saved in users <code>~/.ssh</code> directory. As you can guess, the system wide keys used for ssh server are located at <code>/etc/ssh</code>.</p>
+<h3>Key based / Password less login</h3>
+<p>The ssh server can be configured to check your identity using your keys. Its enough to save your public-key on the server's user account and tell the server to check for key-based logins too. In this case, your ssh client will provide your private key to the ssh server as a proof of identity and you will be able to enter the user without providing passwords.</p>
+<p>First copy your <em>public</em> key and login into the server. Open the <code>~/.ssh/authorized_keys</code> file and add yours. Also make sure that the <code>/etc/ssh/sshd_config</code> contains the <code>PubkeyAuthentication yes</code>. Now log out and on the next login you should be able to login without password! This is super userful when you are managing many servers or want to automate <code>scp</code> copies and other stuff. Its also more secure from the sysadmin point of view because if I need to let a new user to login into my system, I do not need to share the password or communicate the password on any channel. Its enough to ask the person for his <strong>public key</strong> and add it to the users <code>.ssh/authorized_keys</code> file.</p>
+<p>Oh! and you do not need to do the <em>key copying</em> manually; just use the <code>ssh-copy-id</code> command:</p>
+<div class="highlight"><pre><span></span><code><span class="err">➜</span><span class="w">  </span><span class="o">~</span><span class="w"> </span><span class="n">ssh</span><span class="o">-</span><span class="k">copy</span><span class="o">-</span><span class="kt">id</span><span class="w"> </span><span class="mf">192.168.70.2</span>
+<span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">bin</span><span class="o">/</span><span class="n">ssh</span><span class="o">-</span><span class="k">copy</span><span class="o">-</span><span class="kt">id</span><span class="o">:</span><span class="w"> </span><span class="n">INFO</span><span class="o">:</span><span class="w"> </span><span class="n">Source</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">key</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">installed</span><span class="o">:</span><span class="w"> </span><span class="s">&quot;/Users/jadi/.ssh/id_dsa.pub&quot;</span>
+<span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">bin</span><span class="o">/</span><span class="n">ssh</span><span class="o">-</span><span class="k">copy</span><span class="o">-</span><span class="kt">id</span><span class="o">:</span><span class="w"> </span><span class="n">INFO</span><span class="o">:</span><span class="w"> </span><span class="n">attempting</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">new</span><span class="w"> </span><span class="n">key</span><span class="p">(</span><span class="n">s</span><span class="p">),</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">filter</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">any</span><span class="w"> </span><span class="n">that</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">already</span><span class="w"> </span><span class="n">installed</span>
+<span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">bin</span><span class="o">/</span><span class="n">ssh</span><span class="o">-</span><span class="k">copy</span><span class="o">-</span><span class="kt">id</span><span class="o">:</span><span class="w"> </span><span class="n">INFO</span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">key</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="n">remain</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">installed</span><span class="w"> </span><span class="o">--</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">you</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">prompted</span><span class="w"> </span><span class="n">now</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">install</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">new</span><span class="w"> </span><span class="n">keys</span>
+<span class="n">jadi</span><span class="mf">@192.168.70.2</span><span class="err">&#39;</span><span class="n">s</span><span class="w"> </span><span class="n">password</span><span class="o">:</span>
+
+<span class="n">Number</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">key</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="n">added</span><span class="o">:</span><span class="w">        </span><span class="mi">1</span>
+
+<span class="n">Now</span><span class="w"> </span><span class="n">try</span><span class="w"> </span><span class="n">logging</span><span class="w"> </span><span class="n">into</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">machine</span><span class="p">,</span><span class="w"> </span><span class="n">with</span><span class="o">:</span><span class="w">   </span><span class="s">&quot;ssh &#39;192.168.70.2&#39;&quot;</span>
+<span class="n">and</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">make</span><span class="w"> </span><span class="n">sure</span><span class="w"> </span><span class="n">that</span><span class="w"> </span><span class="n">only</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">key</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="n">you</span><span class="w"> </span><span class="n">wanted</span><span class="w"> </span><span class="n">were</span><span class="w"> </span><span class="n">added</span><span class="p">.</span>
+</code></pre></div>
+
+<h4>ssh-agent</h4>
+<p>The <code>ssh-agent</code> works like a key manager for your ssh keys. It keeps your private keys in memory and provides them when needed. For example if you have set a password on your key, you have to type the password every single time you are going to use that key. To make this easier using ssh-agent, you have to rush a shell with ssh-agent and add all your key to the agent:</p>
+<div class="highlight"><pre><span></span><code><span class="n">jadi</span><span class="nv">@debian</span><span class="err">:</span><span class="o">~</span><span class="err">$</span><span class="w"> </span><span class="n">ssh</span><span class="o">-</span><span class="n">agent</span><span class="w"> </span><span class="o">/</span><span class="n">bin</span><span class="o">/</span><span class="n">bash</span>
+<span class="n">jadi</span><span class="nv">@debian</span><span class="err">:</span><span class="o">~</span><span class="err">$</span><span class="w"> </span><span class="n">ssh</span><span class="o">-</span><span class="k">add</span>
+<span class="k">Identity</span><span class="w"> </span><span class="nl">added</span><span class="p">:</span><span class="w"> </span><span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">jadi</span><span class="o">/</span><span class="p">.</span><span class="n">ssh</span><span class="o">/</span><span class="n">id_rsa</span><span class="w"> </span><span class="p">(</span><span class="n">jadi</span><span class="nv">@debian</span><span class="p">)</span>
+<span class="k">Identity</span><span class="w"> </span><span class="nl">added</span><span class="p">:</span><span class="w"> </span><span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">jadi</span><span class="o">/</span><span class="p">.</span><span class="n">ssh</span><span class="o">/</span><span class="n">id_ecdsa</span><span class="w"> </span><span class="p">(</span><span class="n">jadi</span><span class="nv">@debian</span><span class="p">)</span>
+<span class="k">Identity</span><span class="w"> </span><span class="nl">added</span><span class="p">:</span><span class="w"> </span><span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">jadi</span><span class="o">/</span><span class="p">.</span><span class="n">ssh</span><span class="o">/</span><span class="n">id_dsa</span><span class="w"> </span><span class="p">(</span><span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">jadi</span><span class="o">/</span><span class="p">.</span><span class="n">ssh</span><span class="o">/</span><span class="n">id_dsa</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Now, the agent knows about your keys and wont ask for the passwords anymore.</p>
+<p><code>ssh-agent</code> can also <em>transfer</em> your keys safely in memory to other servers. Say you need to ssh to server A and while on server A, use your key to ssh to server B (or do a git pull using your private keys). The keys are on server A and its not safe to actually and physically copy them to server B. In this case you cal run <code>ssh-agent</code> and have your keys even when you are on server B. </p>
+<h4>ssh tunnels</h4>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/bjvOJNmWgYI?si=UFKx2TDaF9l5GCjw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+<p>The ssh can also be used for <em>tunnelling</em>. Its a very fun concept and a super userful tool in the hands of a network Ninja! Honestly we use it all the time to solve complicated problems. </p>
+<p>As the name sggests, ssh tunelling <em>tunnels</em> the data between machines. Look at this example:</p>
+<div class="highlight"><pre><span></span><code><span class="n">ssh</span><span class="w"> </span><span class="o">-</span><span class="n">L</span><span class="w"> </span><span class="mi">9000</span><span class="o">:</span><span class="n">hckrnews</span><span class="p">.</span><span class="n">com</span><span class="o">:</span><span class="mi">80</span><span class="w"> </span><span class="n">root</span><span class="mf">@5.161.197.79</span>
+</code></pre></div>
+
+<p>Here I'm telling my computer to ssh using user <code>root</code> (which is not a great idea) to the <code>5.161.197.79</code> server; AND create a <strong>local tunnel</strong> (<code>-L</code>) from on my machine toward the <code>hckrnews.com</code> port <code>80</code> through that machine. Now if I connect to <code>localhost:9000</code> <strong>on my machine</strong>, the request will be tunnels through <code>5.161.197.79</code> toward hckrnews.com port 80. You can try it with <code>curl localhost:9000</code>. </p>
+<p>Why this is useful? Say you have a program on your server which only answers back to the local requests (and not the internet). Using local forwarding you can forward a port on your computer to port which programs works on and use the program on your own machine!</p>
+<p>There is also the concept of <strong>Remote Forwarding</strong>. In this case, you connect a port from a remote server to another server (mostly your own computer). Using this, you can expose a webserver from your own computer on the Internet:</p>
+<div class="highlight"><pre><span></span><code><span class="n">$</span><span class="w"> </span><span class="n">ssh</span><span class="w"> </span><span class="o">-</span><span class="n">R</span><span class="w"> </span><span class="mi">8000</span><span class="o">:</span><span class="n">localhost</span><span class="o">:</span><span class="mi">80</span><span class="w"> </span><span class="n">root</span><span class="mf">@5.161.197.79</span>
+</code></pre></div>
+
+<p>In the above example, I'm telling the ssh to create a <strong>Remote</strong> tunnel. After this any request on port 8000 from the 5.161.197.79 computer will reach to localhost (my machine) port 80!</p>
+<p>You can even ask the remote machine to start listening on a specific port on all of its interfaces (open up to the network and not only localhost):</p>
+<div class="highlight"><pre><span></span><code>ssh -R 0.0.0.0:8000:localhost:7777 192.168.70.2
+</code></pre></div>
+
+<p>Above, I'm telling the 192.168.70.2 machine to open port 8000 to ALL interfaces and forward whatever it got to my machiens 7777 port.</p>
+<blockquote>
+<p>to let clients to <em>bind</em> listening ports to anything other than localhost, the <code>GatewayPorts clientspecified</code> configu should be set in the ssh server's config file.</p>
+</blockquote>
+<p>There are even more use caases. For example you use the -D switch for a <code>dynamic</code> application level port forarding. It works like a proxy / anti censorship. If I do </p>
+<div class="highlight"><pre><span></span><code>ssh -D 1080 192.168.70.2
+</code></pre></div>
+
+<p>The 1080 port will work ask a <em>socks</em> proxy on my machine and forward whatever request reaches it to the 192.168.70.2 machine and returns back the answers. Now I can configure my applications to use the localhost:1080 as their socks proxy and the 192.168.70.2 will work as a proxy here. This is useful when you do not have internet on your localhost, but 192.168.70.2 has it.</p>
+<h5>X Forwarding</h5>
+<p>The last concept I want to talk about in forwarding section, is the X forwarding. As you already know from <a href="1061-install-and-configure-x11.html">Module 106</a>, linux graphical applications use X as their graphical host. This X can also be forwarded on the network as any other network based communication. Its even has its own switch on the ssh program. To forward the X, its enough to add a <code>-X</code> to your ssh. Please note that the <code>X11Forwarding yes</code> configuration should be present in your sshd_config file.</p>
+<p>To activate the X11 forwarding in a ssh session, simply add <code>-X</code> to your ssh:</p>
+<div class="highlight"><pre><span></span><code>ssh -X 192.168.70.2
+</code></pre></div>
+
+<p>and then you can run graphical programs (say <code>xeyes</code> for fun) on the remote machine and see the graphical part on your own X server!</p>
+<blockquote>
+<p>If you are not on a GNU/Linux machine with an X11 server, you need to install it (for example XQuartz on Mac)</p>
+</blockquote>
+<p>This is very useful when you want to run a program on a resourceful server or work from home whiel your graphical applications are at the office ;)</p>
+<h2>ecnrypt and sign using gpg</h2>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/BX6BB8bqy24?si=iIWhRQnFmADr93n6" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+<p>As described in previous section, a public and private key pair can be used to encrypt or sign messages. There is an implementation of this method called <code>gpg</code> which can be used on Linux (and other machiens) to perform these tasks. First you need to generate a key:</p>
+<div class="highlight"><pre><span></span><code>jadi@debian:~$ gpg --gen-key
+gpg (GnuPG) 2.2.40; Copyright (C) 2022 g10 Code GmbH
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+gpg: directory &#39;/home/jadi/.gnupg&#39; created
+gpg: keybox &#39;/home/jadi/.gnupg/pubring.kbx&#39; created
+Note: Use &quot;gpg --full-generate-key&quot; for a full featured key generation dialog.
+
+GnuPG needs to construct a user ID to identify your key.
+
+Real name: Jadi
+Name must be at least 5 characters long
+Real name: Jadi M
+Email address: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="cca6ada8a5a6ada8a58caba1ada5a0e2afa3a1">[email&#160;protected]</a>
+You selected this USER-ID:
+    &quot;Jadi M &lt;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a6ccc7c2cfccc7c2cfe6c1cbc7cfca88c5c9cb">[email&#160;protected]</a>&gt;&quot;
+
+Change (N)ame, (E)mail, or (O)kay/(Q)uit?
+Change (N)ame, (E)mail, or (O)kay/(Q)uit? O
+We need to generate a lot of random bytes. It is a good idea to perform
+some other action (type on the keyboard, move the mouse, utilize the
+disks) during the prime generation; this gives the random number
+generator a better chance to gain enough entropy.
+We need to generate a lot of random bytes. It is a good idea to perform
+some other action (type on the keyboard, move the mouse, utilize the
+disks) during the prime generation; this gives the random number
+generator a better chance to gain enough entropy.
+gpg: /home/jadi/.gnupg/trustdb.gpg: trustdb created
+gpg: directory &#39;/home/jadi/.gnupg/openpgp-revocs.d&#39; created
+
+
+gpg: revocation certificate stored as &#39;/home/jadi/.gnupg/openpgp-revocs.d/E279681DC09318AB5B23D359C9063DD26365986A.rev&#39;
+public and secret key created and signed.
+
+pub   rsa3072 2023-09-17 [SC] [expires: 2025-09-16]
+      E279681DC09318AB5B23D359C9063DD26365986A
+uid                      Jadi M &lt;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e68c87828f8c87828fa6818b878f8ac885898b">[email&#160;protected]</a>&gt;
+sub   rsa3072 2023-09-17 [E] [expires: 2025-09-16]
+</code></pre></div>
+
+<p>Now the key is created in the <code>~/.gnupg</code> directory and we can share our public key with others:</p>
+<div class="highlight"><pre><span></span><code>jadi@debian:~$ gpg --list-keys
+/home/jadi/.gnupg/pubring.kbx
+-----------------------------
+pub   rsa3072 2023-09-17 [SC] [expires: 2025-09-16]
+      E279681DC09318AB5B23D359C9063DD26365986A
+uid           [ultimate] Jadi M &lt;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="026863666b6863666b42656f636b6e2c616d6f">[email&#160;protected]</a>&gt;
+sub   rsa3072 2023-09-17 [E] [expires: 2025-09-16]
+
+jadi@debian:~$ gpg --export jadi &gt; jadi.pub.key
+jadi@debian:~$ file jadi.pub.key
+jadi.pub.key: OpenPGP Public Key Version 4, Created Sun Sep 17 12:39:19 2023, RSA (Encrypt or Sign, 3072 bits); User ID; Signature; OpenPGP Certificate
+</code></pre></div>
+
+<blockquote>
+<p>the exported key is in binary format, add <code>-a</code> to armor it in ascii</p>
+</blockquote>
+<p>Now you have to distribute this key to others. You can upload it somewhere, email it, put it on your website or use some of the public key stores to share it with other. If anyone recives it, she can import it into her key store using the following command:</p>
+<div class="highlight"><pre><span></span><code>gpg --import jadi.pub.key
+</code></pre></div>
+
+<p>Oh! and what happens if you feel that your key is compromised!? In this case you have to create a <strong>revoke</strong> file and share it with other to tell them that your key is not valid anymore:</p>
+<div class="highlight"><pre><span></span><code>gpg --output jadi.revoke.asc --gen-revoke <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b0dad1d4d9dad1d4d9f0d7ddd1d9dc9ed3dfdd">[email&#160;protected]</a>
+</code></pre></div>
+
+<p>This tells gpg to create a revoke file called jadi.revoke.asc for the identity <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="016b6065686b60656841666c60686d2f626e6c">[email&#160;protected]</a>. If <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b4ded5d0ddded5d0ddf4d3d9d5ddd89ad7dbd9">[email&#160;protected]</a> needs to invalidate his public key, he has to publish this file to the Internet or key servers and others will know that the previous public key is not valid anymore.</p>
+<h3>Encrypt / Decrypt files</h3>
+<p>At this stage, I have a key and my friends do have my public key imported in their machine. If any of them wants to send my an encrypted message, they can do the following: </p>
+<div class="highlight"><pre><span></span><code><span class="n">echo</span><span class="w"> </span><span class="ss">&quot;I Loved your course! I&#39;ll tell all my friends about it.&quot;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">file</span><span class="p">.</span><span class="n">txt</span>
+<span class="n">gpg</span><span class="w"> </span><span class="c1">--out file.txt.encrypted --recipient <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3d575c595457595c547d5a505c5451135e5250">[email&#160;protected]</a> --encrypt file.txt</span>
+</code></pre></div>
+
+<p>Now its enough for them to send me this file. Even using unsecure channels because its encrypted by the top notch tools. Every one can download this file but ONLY I will be able to decypt it; because only I have the <strong>Private key</strong> of <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9bf1fafff2f1fafff2dbfcf6faf2f7b5f8f4f6">[email&#160;protected]</a>.</p>
+<div class="highlight"><pre><span></span><code>gpg --out out.txt --decrypt file.txt.encrypted
+</code></pre></div>
+
+<blockquote>
+<p>If you liked this course, no need to encrypt the message, just share the <a href="https://linux1st.com">linux1st.com</a> on the internet! </p>
+</blockquote>
+<h4>Signing and verifying files</h4>
+<p>In the previous section, we used gpg to encrypt the data. We used someone's Public key to encrypt and then used our own Private Key to decrypt the data. But what happens if I use my Private key on my side and let other use my Public key to <em>open</em> the data? That is called *<em>signing</em>. </p>
+<p>Please remember that only I have access to my private key. So if I apply it to a file, every one:</p>
+<ol>
+<li>will be able to open the file using my Public Key</li>
+<li>Will be sure that <strong>I</strong> have signed this because only <strong>I</strong> has access to the private key of the public key they used to open the file.</li>
+</ol>
+<p>Lets sign a message:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;I&#39;m Jadi and I&#39;m glad that you reached to the end of your LPIC study&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>message-jadi.txt
+$<span class="w"> </span>gpg<span class="w"> </span>--output<span class="w"> </span>message-jadi.sig<span class="w"> </span>--sign<span class="w"> </span>message-jadi.txt
+</code></pre></div>
+
+<p>Now its enough for me to publish the <code>message-jadi.sig</code> to the Internet or send it to someone. If they want to make sure that it is truely comming from me, its enough for them to check my signature (obviously after importing my public key):</p>
+<div class="highlight"><pre><span></span><code><span class="n">jadi</span><span class="nv">@debian</span><span class="err">:</span><span class="o">~</span><span class="err">$</span><span class="w"> </span><span class="n">gpg</span><span class="w"> </span><span class="o">--</span><span class="n">verify</span><span class="w"> </span><span class="n">message</span><span class="o">-</span><span class="n">jadi</span><span class="p">.</span><span class="n">sig</span>
+<span class="nl">gpg</span><span class="p">:</span><span class="w"> </span><span class="n">Signature</span><span class="w"> </span><span class="n">made</span><span class="w"> </span><span class="n">Sun</span><span class="w"> </span><span class="mi">17</span><span class="w"> </span><span class="n">Sep</span><span class="w"> </span><span class="mi">2023</span><span class="w"> </span><span class="mi">09</span><span class="err">:</span><span class="mi">26</span><span class="err">:</span><span class="mi">15</span><span class="w"> </span><span class="n">AM</span><span class="w"> </span><span class="n">EDT</span>
+<span class="nl">gpg</span><span class="p">:</span><span class="w">                </span><span class="k">using</span><span class="w"> </span><span class="n">RSA</span><span class="w"> </span><span class="k">key</span><span class="w"> </span><span class="n">E279681DC09318AB5B23D359C9063DD26365986A</span>
+<span class="nl">gpg</span><span class="p">:</span><span class="w"> </span><span class="n">Good</span><span class="w"> </span><span class="n">signature</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="ss">&quot;Jadi M &lt;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="610b0005080b00050821060c00080d4f020e0c">[email&#160;protected]</a>&gt;&quot;</span><span class="w"> </span><span class="o">[</span><span class="n">ultimate</span><span class="o">]</span>
+</code></pre></div>
+
+<p>This only checked the signature, if they also needed to decrypt the message they had to as follow:</p>
+<div class="highlight"><pre><span></span><code><span class="n">jadi</span><span class="nv">@debian</span><span class="err">:</span><span class="o">~</span><span class="err">$</span><span class="w"> </span><span class="n">gpg</span><span class="w"> </span><span class="o">--</span><span class="k">output</span><span class="w"> </span><span class="n">message</span><span class="p">.</span><span class="n">jadi</span><span class="w"> </span><span class="o">--</span><span class="n">decrypt</span><span class="w"> </span><span class="n">message</span><span class="o">-</span><span class="n">jadi</span><span class="p">.</span><span class="n">sig</span>
+<span class="nl">gpg</span><span class="p">:</span><span class="w"> </span><span class="n">Signature</span><span class="w"> </span><span class="n">made</span><span class="w"> </span><span class="n">Sun</span><span class="w"> </span><span class="mi">17</span><span class="w"> </span><span class="n">Sep</span><span class="w"> </span><span class="mi">2023</span><span class="w"> </span><span class="mi">09</span><span class="err">:</span><span class="mi">26</span><span class="err">:</span><span class="mi">15</span><span class="w"> </span><span class="n">AM</span><span class="w"> </span><span class="n">EDT</span>
+<span class="nl">gpg</span><span class="p">:</span><span class="w">                </span><span class="k">using</span><span class="w"> </span><span class="n">RSA</span><span class="w"> </span><span class="k">key</span><span class="w"> </span><span class="n">E279681DC09318AB5B23D359C9063DD26365986A</span>
+<span class="nl">gpg</span><span class="p">:</span><span class="w"> </span><span class="n">Good</span><span class="w"> </span><span class="n">signature</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="ss">&quot;Jadi M &lt;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="402a2124292a21242900272d21292c6e232f2d">[email&#160;protected]</a>&gt;&quot;</span><span class="w"> </span><span class="o">[</span><span class="n">ultimate</span><span class="o">]</span>
+<span class="n">jadi</span><span class="nv">@debian</span><span class="err">:</span><span class="o">~</span><span class="err">$</span><span class="w"> </span><span class="n">cat</span><span class="w"> </span><span class="n">message</span><span class="p">.</span><span class="n">jadi</span>
+<span class="n">I</span><span class="s1">&#39;m Jadi and I&#39;</span><span class="n">m</span><span class="w"> </span><span class="n">glad</span><span class="w"> </span><span class="n">that</span><span class="w"> </span><span class="n">you</span><span class="w"> </span><span class="n">reached</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="k">end</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">LPIC</span><span class="w"> </span><span class="n">study</span>
+</code></pre></div>
+
+<p>Please also note the <code>--clearsign</code> option. This option will create a file ending in <code>.asc</code> which containt the original un-encrypted (clear text) message alongside the signature. This way non-tech-savy people will be able to read the message too and only if someone wants, she can <code>--verify</code> the signature.</p>
+<div class="highlight"><pre><span></span><code>jadi@debian:~$ cat message-jadi.txt
+I&#39;m Jadi and I&#39;m glad that you reached to the end of your LPIC study
+jadi@debian:~$ gpg --clearsign message-jadi.txt
+jadi@debian:~$ ls -ltrh
+total 16M
+drwxr-xr-x 27 jadi jadi 4.0K Jun 15 09:00 rust-for-linux
+drwxr-xr-x  2 jadi jadi 4.0K Jun 15 09:09 Downloads
+drwx------  2 jadi jadi 4.0K Jul 17 10:53 BRF
+-rw-r--r--  1 jadi jadi    6 Jul 17 10:57 myfile
+drwxr-xr-x  5 jadi jadi 4.0K Jul 25 13:34 nltk_data
+drwxr-xr-x  4 jadi jadi 4.0K Aug 13 07:29 w
+-rw-r--r--  1 jadi jadi  16M Aug 24 01:15 nvim-linux64.tar.gz
+drwxr-xr-x  6 jadi jadi 4.0K Aug 24 05:38 nvim-linux64
+-rw-r--r--  1 jadi jadi 3.8K Aug 27 15:49 report.xml
+-rw-r--r--  1 jadi jadi 1.8K Sep 17 08:50 jadi.pub.key
+-rw-r--r--  1 jadi jadi   69 Sep 17 09:26 message-jadi.txt
+-rw-r--r--  1 jadi jadi  549 Sep 17 09:26 message-jadi.sig
+-rw-r--r--  1 jadi jadi   69 Sep 17 09:27 message.jadi
+-rw-r--r--  1 jadi jadi  777 Sep 17 09:28 message-jadi.txt.asc
+jadi@debian:~$ cat message-jadi.txt.asc
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+I&#39;m Jadi and I&#39;m glad that you reached to the end of your LPIC study
+-----BEGIN PGP SIGNATURE-----
+
+iQGzBAEBCgAdFiEE4nloHcCTGKtbI9NZyQY90mNlmGoFAmUG/xYACgkQyQY90mNl
+mGqpXQv/QNv0NlCR+S7HJhxiOZcKXE3RB1sx4jRVrOtMd6ZoXYLb28Zz4xN/Lzh2
+sipohDbNttr1ovNZvMMu83bbuSeViY9L7nvjNjKsY50u5V1KnrMJPHRaGV8g/0p2
+t5zFJuzSFWXQczIjjXMpoLVH8jK3mJuBOmVFwLuBqUoW8827tCLIdr1DNyHXBW47
+fcLK5/bO/ljdwGnAX46d+Prg0TIfMLjPpb7uFXVkRBo+zMtCEVDGObaVHQ3J8t6w
+8i2YgMrmA3h9h4Gy/yM9Agb2kPeKl6iToeCfQ0EwTcnPF1TN0KZ1PS8Pr3Jp3LcS
+A+p32zj7YTzTeE1uBAb7/BorBqaArX8HtLe15yFkNKhPluXya9GG4/Nsxk33Qpd3
+c1KiLK9YhTFy7u+Q6tbTKG+uuGj71wANhkqRP30iMjLcBQ7aAO3ehVSYZFyZ7dbL
+SJollwyG1sf4zH0g5SQZOxpjyz874IrlFc7GldDCr5jXZw6H+4NuY2yiVWKAcOcU
+Qv23xWL2
+=q81y
+-----END PGP SIGNATURE-----
+jadi@debian:~$ gpg --verify message-jadi.txt.asc
+gpg: Signature made Sun 17 Sep 2023 09:28:54 AM EDT
+gpg:                using RSA key E279681DC09318AB5B23D359C9063DD26365986A
+gpg: Good signature from &quot;Jadi M &lt;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3e545f5a57545f5a577e59535f5752105d5153">[email&#160;protected]</a>&gt;&quot; [ultimate]
+gpg: WARNING: not a detached signature; file &#39;message-jadi.txt&#39; was NOT verified!
+</code></pre></div>
+
+<blockquote>
+<p>here the --clearsign tells the gpg to include the clear text message in the output file too. The output file will be originalfile.asc</p>
+</blockquote>
+<p>and another one to verify that a document is singed correctly:</p>
+<div class="highlight"><pre><span></span><code>gpg --verify recievedfile
+</code></pre></div>
+
+<h4>gpg-agent</h4>
+<p>Just like the <code>ssh-agent</code>, <code>gpg-agent</code> is a tool which acts like a password manager for you gpg keys. It keeps the keys in the memory so you wont need to provide password on every single use. </p>
+
+
+             
+ 
+            
+            
+            
+
+
+
+
+
+
+
+            <hr/>
+
+            <!-- show next and previous links -->
+            <table style="background: white; border: 0; font-size: 0.8em;"><tr>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <td style="background: white; border: 0;">
+                            <a href="./1102-setup-host-security.html">← 110.2 Setup host security</a>
+                </td>
+                <td style="background: white; border: 0;"><center ><a href="/archives.html">Chapter List</a></center></td>
+                <td style="background: white; border: 0; text-align: right;">
+                </td>
+            </tr></table>
+            
+            <hr />
+
+
+	<div class=comment>
+
+<div id="disqus_thread"></div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://linux1st.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+	</div>
+        </div>
+        <section id="article-sidebar" class="span2">
+            <h4>Category</h4>
+            <a class="category-link" href="./categories.html#lpic1-ref">LPIC1</a>
+            <h4>Tags</h4>
+            <ul class="list-of-tags tags-in-article">
+                <li><a href="./tags.html#102-ref">102
+                    <span class="superscript">20</span>
+</a></li>
+                <li><a href="./tags.html#lpic1-ref">LPIC1
+                    <span class="superscript">42</span>
+</a></li>
+                <li><a href="./tags.html#lpic1-102-500-ref">LPIC1-102-500
+                    <span class="superscript">20</span>
+</a></li>
+            </ul>
+<h4>Contact</h4>
+<div id="sidebar-social-link">
+</div>
+            
+
+
+
+
+
+            
+
+
+
+
+
+        </section>
+</div>
+</article>
+<!-- Root element of PhotoSwipe. Must have class pswp. -->
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    <!-- Background of PhotoSwipe.
+         It's a separate element as animating opacity is faster than rgba(). -->
+    <div class="pswp__bg"></div>
+
+    <!-- Slides wrapper with overflow:hidden. -->
+    <div class="pswp__scroll-wrap">
+
+        <!-- Container that holds slides.
+            PhotoSwipe keeps only 3 of them in the DOM to save memory.
+            Don't modify these 3 pswp__item elements, data is added later on. -->
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <!-- Default (PhotoSwipeUI_Default) interface on top of sliding area. Can be changed. -->
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                <!--  Controls are self-explanatory. Order can be changed. -->
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <!-- Preloader demo https://codepen.io/dimsemenov/pen/yyBWoR -->
+                <!-- element will get class pswp__preloader--active when preloader is running -->
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                      <div class="pswp__preloader__cut">
+                        <div class="pswp__preloader__donut"></div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>                    </div>
+                    <div class="span1"></div>
+                </div>
+            </div>
+        </div>
+<footer>
+
+
+
+
+    <div id="fpowered">
+        Powered by: <a href="http://getpelican.com/" title="Pelican Home Page" target="_blank" rel="nofollow noopener noreferrer">Pelican</a>
+        Theme: <a href="https://elegant.oncrashreboot.com/" title="Theme Elegant Home Page" target="_blank" rel="nofollow noopener noreferrer">Elegant</a>
+    </div>
+</footer>            <script src="//code.jquery.com/jquery.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/twitter-bootstrap/2.3.2/js/bootstrap.min.js"></script>
+        <script src="./theme/js/elegant.prod.9e9d5ce754.js"></script>
+        <script>
+            function validateForm(query)
+            {
+                return (query.length > 0);
+            }
+        </script>
+
+    <script>
+    (function () {
+        if (window.location.hash.match(/^#comment-\d+$/)) {
+            $('#comment_thread').collapse('show');
+        }
+    })();
+    window.onhashchange=function(){
+        if (window.location.hash.match(/^#comment-\d+$/))
+            window.location.reload(true);
+    }
+    $('#comment_thread').on('shown', function () {
+        var link = document.getElementById('comment-accordion-toggle');
+        var old_innerHTML = link.innerHTML;
+        $(link).fadeOut(200, function() {
+            $(this).text('Click here to hide comments').fadeIn(200);
+        });
+        $('#comment_thread').on('hidden', function () {
+            $(link).fadeOut(200, function() {
+                $(this).text(old_innerHTML).fadeIn(200);
+            });
+        })
+    })
+</script>
+
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2093e14b119f43298282ffc988e3effd","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+    <!-- Theme: Elegant built for Pelican
+        License : MIT -->
+</html>

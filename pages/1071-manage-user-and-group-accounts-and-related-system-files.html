@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="./theme/css/elegant.prod.9e9d5ce754.css" media="screen">
+        <link rel="stylesheet" type="text/css" href="./theme/css/custom.css" media="screen">
+
+        <link rel="dns-prefetch" href="//fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+
+        <meta name="author" content="Jadi" />
+
+        <meta property="og:type" content="article" />
+        <meta name="twitter:card" content="summary">
+
+<meta name="keywords" content="LPIC1, 102, LPIC1-102-500, LPIC1, " />
+
+<meta property="og:title" content="107.1 Manage user and group accounts and related system files "/>
+<meta property="og:url" content="./1071-manage-user-and-group-accounts-and-related-system-files.html" />
+<meta property="og:description" content="" />
+<meta property="og:site_name" content="lpic1book" />
+<meta property="og:article:author" content="Jadi" />
+<meta property="og:article:published_time" content="2010-12-03T10:20:00+01:00" />
+<meta name="twitter:title" content="107.1 Manage user and group accounts and related system files ">
+<meta name="twitter:description" content="">
+
+        <title>107.1 Manage user and group accounts and related system files  · lpic1book
+</title>
+
+
+
+        
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-4CZV14VZXW"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-4CZV14VZXW');
+        </script>
+        
+    </head>
+    <body>
+        <div id="content">
+            <div class="navbar navbar-static-top">
+                <div class="navbar-inner">
+                    <div class="container-fluid">
+                        <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </a>
+                        <a class="brand" href="./"><span class=site-name>lpic1book</span></a>
+                        <div class="nav-collapse collapse">
+                            <ul class="nav pull-right top-menu">
+                                <li >
+                                </li>
+                                <li ><a href="./">LPIC1 Book</a></li>
+                                <li ><a href="./">Home</a></li>
+                                <li ><a href="./support">Support/Donate</a></li>
+                                <li ><a href="./archives.html">Chapters</a></li>
+                                <li ><a href="./tags.html">Tags</a></li>
+                                <li><form action="https://www.google.com/search" method="get" target="_blank" class="navbar-search"> <input type="hidden" name="sitesearch" value="https://linux1st.com/"/><input type="text" class="search-query" placeholder="Search" name="q" id="tipue_search_input"></form></li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container-fluid">
+                <div class="row-fluid">
+                    <div class="span1"></div>
+                    <div class="span10">
+<article itemscope>
+<div class="row-fluid">
+    <header class="page-header span10 offset2">
+        <h1>
+            <a href="./1071-manage-user-and-group-accounts-and-related-system-files.html">
+                107.1 Manage user and group accounts and related system files
+            </a>
+        </h1>
+    </header>
+</div>
+
+<div class="row-fluid">
+        <div class="span8 offset2 article-content">
+            
+            <p><em>Weight: 5</em></p>
+<p>Candidates should be able to add, remove, suspend and change user accounts.</p>
+<h3>Key Knowledge Areas</h3>
+<ul>
+<li>Add, modify and remove users and groups.</li>
+<li>Manage user/group info in password/group databases.</li>
+<li>Create and manage special purpose and limited accounts.</li>
+</ul>
+<h3>Terms and Utilities</h3>
+<ul>
+<li><code>/etc/passwd</code></li>
+<li><code>/etc/shadow</code></li>
+<li><code>/etc/group</code></li>
+<li><code>/etc/skel/</code></li>
+<li><code>chage</code></li>
+<li><code>getent</code></li>
+<li><code>groupadd</code></li>
+<li><code>groupdel</code></li>
+<li><code>groupmod</code></li>
+<li><code>passwd</code></li>
+<li><code>useradd</code></li>
+<li><code>userdel</code></li>
+<li><code>usermod</code></li>
+</ul>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/xXQ1pw2sAQs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+<h2>Passwords</h2>
+<h3>Changing Passwords</h3>
+<p>Each user can change her password using the <code>passwd</code> command:</p>
+<div class="highlight"><pre><span></span><code>$ passwd
+Changing password for jadi.
+(current) UNIX password:
+New password:
+Retype new password:
+passwd: password updated successfully
+</code></pre></div>
+
+<p>If the password is too short or too similar to the previous one or even a dictionary word, or equal to the username and such, the <code>passwd</code> command may refuse to change it. Also note that the <code>passwd</code> commands asks for the <em>current password</em> first to make sure that it is being changed by yourself. </p>
+<blockquote>
+<p>The root user can change any users password to anything (weak passwords) without providing their current password:</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code># passwd jadi
+New password:
+BAD PASSWORD: it does not contain enough DIFFERENT characters
+BAD PASSWORD: is too simple
+Retype new password:
+passwd: password updated successfully
+</code></pre></div>
+
+<h2>Users and groups</h2>
+<p>Linux is a multi-user system and managing these users is part of system admin's job. As the first step, you should be able to <strong>add</strong>, <strong>remove</strong> and <strong>modify</strong> users.</p>
+<p>Linux also has the concept of <strong>groups</strong>. You can define groups, give privileges to them and add users to these groups. As you've already seen in the <code>chmod</code> command, you might give access the permission to read from <code>/dev/cdrom</code> to a group called <code>cdrom</code> and then add whoever needs to read from the CD-ROM to this group.</p>
+<p>Please note that each user can be a member of many groups but only one of these will be her <em>Primary</em> group. In contrast, each file can be owned only by one group.</p>
+<h3>Managing Users</h3>
+<h4>Adding users</h4>
+<p>To add a new user to your system, use the <code>useradd</code> command. These are the main switches:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">switch</th>
+<th style="text-align: left;">meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">-d</td>
+<td style="text-align: left;">home directory (-d /home/user)</td>
+</tr>
+<tr>
+<td style="text-align: left;">-m</td>
+<td style="text-align: left;">create home directory</td>
+</tr>
+<tr>
+<td style="text-align: left;">-s</td>
+<td style="text-align: left;">specify shell</td>
+</tr>
+<tr>
+<td style="text-align: left;">-G</td>
+<td style="text-align: left;">add to additional groups</td>
+</tr>
+<tr>
+<td style="text-align: left;">-c</td>
+<td style="text-align: left;">comment. most of the time, users actual name. Use quotes if comments has spaces or special characters in them</td>
+</tr>
+</tbody>
+</table>
+<p>On some systems <code>useradd</code> creates the home directory and on some, you have to specify the <code>-m</code> switch yourself. It is a good practice to use it all the time.</p>
+<p>When a new user directory is being created, the system will copy the contents of <code>/etc/skel</code> to their home dir. <code>/etc/skel</code> is used as a template for the home of users.</p>
+<blockquote>
+<p>Another command to add users is <code>adduser</code>. It will ask for the password, home directory, etc.. and will create the user.</p>
+</blockquote>
+<h4>Modifying users</h4>
+<p>To modify a user, you should use the <code>usermod</code> command. It supports most of the <code>useradd</code> switches. For example you can change <em>jadi</em>'s login shell by issuing <code>usermod -s /bin/csh jadi</code>. But there are 3 more switches too:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">switch</th>
+<th style="text-align: left;">meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">-L</td>
+<td style="text-align: left;">lock this account</td>
+</tr>
+<tr>
+<td style="text-align: left;">-U</td>
+<td style="text-align: left;">Unlock the account</td>
+</tr>
+<tr>
+<td style="text-align: left;">-aG</td>
+<td style="text-align: left;">append to more groups (say <code>usermod -aG wheel jadi</code>)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Note: If you do <code>usermod -G wheel,users jadi</code>, jadi will be the member of these two groups ONLY. That is why we use <code>-aG newgoup</code> to <em>append to groups</em> to add this group to jadi's groups. <code>-G</code> is like saying "jadi's groups are ..." and <code>-aG</code> is like "add jadi to these groups too".</p>
+</blockquote>
+<h4>Deleting users</h4>
+<p>If you want to remove a user, use <code>userdel</code>. Straight forward:</p>
+<div class="highlight"><pre><span></span><code>userdel jadi
+</code></pre></div>
+
+<p>If you add the <code>-r</code> switch, the home directory and mail spool will be erased too!</p>
+<h3>Managing Groups</h3>
+<p>It is kind of same as users, you can do <code>groupadd</code>, <code>groupdel</code> and <code>groupmod</code>. Each group has an <em>id</em> and a <em>name</em>.</p>
+<div class="highlight"><pre><span></span><code># groupadd -g 1200 newgroup
+</code></pre></div>
+
+<p>adds a group called <em>newgroup</em> with id 1200. If needed, the root user can change a groups ID (to 2000) by issuing <code>groupmod -g 2000 newgroup</code> or deleting the group by <code>groupdel newgroup</code>.</p>
+<p>Obviously if root deletes a group with members, people wont be deleted! They will just wont be the members of that group anymore.</p>
+<blockquote>
+<p>In most systems, the user id or group id's of the users and groups created by the admin will have the id of 1000, 1001, 1002, ...</p>
+</blockquote>
+<h3>Files related to users and groups</h3>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/V69h5V5wdTw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+<h4><code>/etc/passwd</code></h4>
+<p>This file contains all the user information on your system:</p>
+<div class="highlight"><pre><span></span><code>tail /etc/passwd
+scard:x:491:489:Smart Card Reader:/var/run/pcscd:/usr/sbin/nologin
+sshd:x:493:491:SSH daemon:/var/lib/sshd:/bin/false
+statd:x:488:65534:NFS statd daemon:/var/lib/nfs:/sbin/nologin
+tftp:x:496:493:TFTP account:/srv/tftpboot:/bin/false
+lightdm:x:10:14:Light Display Manager:/var/lib/lightdm:/bin/false
+wwwrun:x:30:8:WWW daemon apache:/var/lib/wwwrun:/bin/false
+jadi:x:1000:100:jadi:/home/jadi:/bin/bash
+svn:x:485:482:user for Apache Subversion svnserve:/srv/svn:/sbin/nologin
+privoxy:x:484:480:Daemon user for privoxy:/var/lib/privoxy:/bin/false
+</code></pre></div>
+
+<p>As you can see the format is:</p>
+<div class="highlight"><pre><span></span><code>username:x:userid:primary group id:Name and comments:home dir:shell
+</code></pre></div>
+
+<p>As you can see, the 2nd field is shown as "<code>x</code>" here. In the old days the password or the hashed password of the user was shown in this file but nowadays that is moved to the <code>/etc/shadow</code> file.</p>
+<blockquote>
+<p>Note: /etc/passwd should be readable to all users and this makes it a very bad place to keep users password! Thats why we see a <code>x</code> instead of the password, this indicates that the main passwords should be looked up from <code>/etc/shadow</code> file.</p>
+</blockquote>
+<p>Note how <em>special users</em> like <code>lightdm</code> have <code>/bin/false</code> as their shell; this prevents them from logging into the system for real. In old days hackers used to try these accounts to login.</p>
+<h4><code>/etc/shadow</code></h4>
+<p>This file contains password (hashed passwords) of the users. See how the <code>/etc/passwd</code> is readable for all but <code>/etc/shadow</code> is only readable for root and members of the <code>shadow</code> group:</p>
+<div class="highlight"><pre><span></span><code># ls -ltrh /etc/passwd /etc/shadow
+-rw-r--r-- 1 root root   1.9K Oct 28 15:47 /etc/passwd
+-rw-r----- 1 root shadow  851 Oct 29 19:06 /etc/shadow
+</code></pre></div>
+
+<p>But what is in it?</p>
+<div class="highlight"><pre><span></span><code># tail /etc/shadow
+scard:!:16369::::::
+sshd:!:16369::::::
+statd:!:16369::::::
+tftp:!:16369::::::
+uucp:*:16369::::::
+lightdm:*:16369::::::
+jadi:$6$enk5I3bv$uSQrRpen7m9xDapYLgwgh3P/71OLZUgj31n8AwzgIM2lA5Hc/BmRVAMC0eswdBGkseuXSvmaz0lsYFtduvuqUo:16737:0:99999:7:::
+svn:!:16736::::::
+privoxy:!:19473::::::
+</code></pre></div>
+
+<p>Wow! Jadi has an encrypted password there. Some numbers are following that encrypted password too: <strong><code>16737:0:99999:7:::</code></strong>. What do the mean? The following table tells you.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">filed</th>
+<th style="text-align: left;">meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">19473</td>
+<td style="text-align: left;">When was the last time this password changes</td>
+</tr>
+<tr>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">User wont be able to change the password 0 days after each change</td>
+</tr>
+<tr>
+<td style="text-align: left;">99999</td>
+<td style="text-align: left;">After this many days, the user HAVE to change his password</td>
+</tr>
+<tr>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">...and the user will be informed 7 days before the expiration to change his password</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Note: there numbers are "days after 1st of January 1970" or the Epoch time in days. For example 16737 means 16737 days after 1st Jan 1970. Strange but practical!</p>
+</blockquote>
+<p>But we do not need to change these strange number manually. If needed, we can use the <code>chage</code> tool to change these numbers. If you issue the <code>chage jadi</code> the system will prompt you for all the parameters one by one. Also it is possible to use switches to change specific parameters on command line.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">switch</th>
+<th style="text-align: left;">meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">-l</td>
+<td style="text-align: left;">list information</td>
+</tr>
+<tr>
+<td style="text-align: center;">-E</td>
+<td style="text-align: left;">Set the expiration date. Date can be a number, in YYYY-MM-DD format or -1 which will mean <em>never</em></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code># chage -l jadi
+Last password change                    : Apr 26, 2023
+Password expires                    : never
+Password inactive                    : never
+Account expires                        : never
+Minimum number of days between password change        : 0
+Maximum number of days between password change        : 99999
+Number of days of warning before password expires    : 7
+</code></pre></div>
+
+<blockquote>
+<p>Note: <code>!</code> means the account is locked and the user can not login into the system using the account. On some systems (like RedHat) you may also see <code>!!</code> which means the account has never been used.</p>
+</blockquote>
+<h4><code>/etc/group</code></h4>
+<p>This file contains the groups and their IDs.</p>
+<div class="highlight"><pre><span></span><code># tail /etc/group
+avahi:x:486:
+kdm:!:485:
+mysql:x:484:
+winbind:x:483:
+at:x:25:
+svn:x:482:
+vboxusers:x:481:
+input:x:1000:jadi,joe
+privoxy:x:480:
+</code></pre></div>
+
+<blockquote>
+<p>Note: See that <code>x</code> there? Theoretically groups can have passwords but it is never used in any distro! The file is <code>/etc/gshadow</code></p>
+</blockquote>
+<h3>checking user info</h3>
+<p>Previously you saw the <code>chage -l jadi</code> but there are more commands for checking user status. One is <code>id</code>:</p>
+<div class="highlight"><pre><span></span><code># id jadi
+uid=1000(jadi) gid=100(users) groups=1000(input),100(users)
+</code></pre></div>
+
+<p>Another solution is <code>getent</code> (for <strong>get entry</strong>). It can query important <em>databases</em> for specific entries. These databases include <code>/etc/passwd</code>, <code>/etc/hosts</code>, <code>/etc/shadow</code>, <code>/etc/group</code>, ...</p>
+<div class="highlight"><pre><span></span><code>funlife:~ # getent group tor
+tor:x:479:
+funlife:~ # getent passwd jadi
+jadi:x:1000:100:jadi:/home/jadi:/bin/bash
+funlife:~ # getent shadow jadi
+jadi:$6$enk5I3bv$uSQrRpen7m9xDapYLgwgh3P/71OLZUgj31n8AwzgIM2lA5Hc/BmRVAMC0eswdBGkseuXSvmaz0lsYFtduvuqUo:16737:0:99999:7:::
+</code></pre></div>
+
+
+             
+ 
+            
+            
+            
+
+
+
+
+
+
+
+            <hr/>
+
+            <!-- show next and previous links -->
+            <table style="background: white; border: 0; font-size: 0.8em;"><tr>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <td style="background: white; border: 0;">
+                            <a href="./1063-accessibility.html">← 106.3 Accessibility</a>
+                </td>
+                <td style="background: white; border: 0;"><center ><a href="/archives.html">Chapter List</a></center></td>
+                <td style="background: white; border: 0; text-align: right;">
+                            <a href="./1072-automate-system-administration-tasks-by-scheduling-jobs.html">107.2 Automate system administration tasks by scheduling jobs →</a>
+                </td>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+            </tr></table>
+            
+            <hr />
+
+
+	<div class=comment>
+
+<div id="disqus_thread"></div>
+<script>
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://linux1st.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+	</div>
+        </div>
+        <section id="article-sidebar" class="span2">
+            <h4>Category</h4>
+            <a class="category-link" href="./categories.html#lpic1-ref">LPIC1</a>
+            <h4>Tags</h4>
+            <ul class="list-of-tags tags-in-article">
+                <li><a href="./tags.html#102-ref">102
+                    <span class="superscript">20</span>
+</a></li>
+                <li><a href="./tags.html#lpic1-ref">LPIC1
+                    <span class="superscript">42</span>
+</a></li>
+                <li><a href="./tags.html#lpic1-102-500-ref">LPIC1-102-500
+                    <span class="superscript">20</span>
+</a></li>
+            </ul>
+<h4>Contact</h4>
+<div id="sidebar-social-link">
+</div>
+            
+
+
+
+
+
+            
+
+
+
+
+
+        </section>
+</div>
+</article>
+<!-- Root element of PhotoSwipe. Must have class pswp. -->
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    <!-- Background of PhotoSwipe.
+         It's a separate element as animating opacity is faster than rgba(). -->
+    <div class="pswp__bg"></div>
+
+    <!-- Slides wrapper with overflow:hidden. -->
+    <div class="pswp__scroll-wrap">
+
+        <!-- Container that holds slides.
+            PhotoSwipe keeps only 3 of them in the DOM to save memory.
+            Don't modify these 3 pswp__item elements, data is added later on. -->
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <!-- Default (PhotoSwipeUI_Default) interface on top of sliding area. Can be changed. -->
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                <!--  Controls are self-explanatory. Order can be changed. -->
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <!-- Preloader demo https://codepen.io/dimsemenov/pen/yyBWoR -->
+                <!-- element will get class pswp__preloader--active when preloader is running -->
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                      <div class="pswp__preloader__cut">
+                        <div class="pswp__preloader__donut"></div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>                    </div>
+                    <div class="span1"></div>
+                </div>
+            </div>
+        </div>
+<footer>
+
+
+
+
+    <div id="fpowered">
+        Powered by: <a href="http://getpelican.com/" title="Pelican Home Page" target="_blank" rel="nofollow noopener noreferrer">Pelican</a>
+        Theme: <a href="https://elegant.oncrashreboot.com/" title="Theme Elegant Home Page" target="_blank" rel="nofollow noopener noreferrer">Elegant</a>
+    </div>
+</footer>            <script src="//code.jquery.com/jquery.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/twitter-bootstrap/2.3.2/js/bootstrap.min.js"></script>
+        <script src="./theme/js/elegant.prod.9e9d5ce754.js"></script>
+        <script>
+            function validateForm(query)
+            {
+                return (query.length > 0);
+            }
+        </script>
+
+    <script>
+    (function () {
+        if (window.location.hash.match(/^#comment-\d+$/)) {
+            $('#comment_thread').collapse('show');
+        }
+    })();
+    window.onhashchange=function(){
+        if (window.location.hash.match(/^#comment-\d+$/))
+            window.location.reload(true);
+    }
+    $('#comment_thread').on('shown', function () {
+        var link = document.getElementById('comment-accordion-toggle');
+        var old_innerHTML = link.innerHTML;
+        $(link).fadeOut(200, function() {
+            $(this).text('Click here to hide comments').fadeIn(200);
+        });
+        $('#comment_thread').on('hidden', function () {
+            $(link).fadeOut(200, function() {
+                $(this).text(old_innerHTML).fadeIn(200);
+            });
+        })
+    })
+</script>
+
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2093e14b119f43298282ffc988e3effd","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+    <!-- Theme: Elegant built for Pelican
+        License : MIT -->
+</html>

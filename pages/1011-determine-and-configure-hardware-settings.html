@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="./theme/css/elegant.prod.9e9d5ce754.css" media="screen">
+        <link rel="stylesheet" type="text/css" href="./theme/css/custom.css" media="screen">
+
+        <link rel="dns-prefetch" href="//fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+
+        <meta name="author" content="Jadi" />
+
+        <meta property="og:type" content="article" />
+        <meta name="twitter:card" content="summary">
+
+<meta name="keywords" content=", LPIC1, " />
+
+<meta property="og:title" content="101.1 Determine and configure hardware settings "/>
+<meta property="og:url" content="./1011-determine-and-configure-hardware-settings.html" />
+<meta property="og:description" content="Candidates should be able to determine and configure fundamental system hardware." />
+<meta property="og:site_name" content="lpic1book" />
+<meta property="og:article:author" content="Jadi" />
+<meta property="og:article:published_time" content="2010-12-03T10:20:00+01:00" />
+<meta name="twitter:title" content="101.1 Determine and configure hardware settings ">
+<meta name="twitter:description" content="Candidates should be able to determine and configure fundamental system hardware.">
+
+        <title>101.1 Determine and configure hardware settings  · lpic1book
+</title>
+
+
+
+        
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-4CZV14VZXW"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-4CZV14VZXW');
+        </script>
+        
+    </head>
+    <body>
+        <div id="content">
+            <div class="navbar navbar-static-top">
+                <div class="navbar-inner">
+                    <div class="container-fluid">
+                        <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </a>
+                        <a class="brand" href="./"><span class=site-name>lpic1book</span></a>
+                        <div class="nav-collapse collapse">
+                            <ul class="nav pull-right top-menu">
+                                <li >
+                                </li>
+                                <li ><a href="./">LPIC1 Book</a></li>
+                                <li ><a href="./">Home</a></li>
+                                <li ><a href="./support">Support/Donate</a></li>
+                                <li ><a href="./archives.html">Chapters</a></li>
+                                <li ><a href="./tags.html">Tags</a></li>
+                                <li><form action="https://www.google.com/search" method="get" target="_blank" class="navbar-search"> <input type="hidden" name="sitesearch" value="https://linux1st.com/"/><input type="text" class="search-query" placeholder="Search" name="q" id="tipue_search_input"></form></li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container-fluid">
+                <div class="row-fluid">
+                    <div class="span1"></div>
+                    <div class="span10">
+<article itemscope>
+<div class="row-fluid">
+    <header class="page-header span10 offset2">
+        <h1>
+            <a href="./1011-determine-and-configure-hardware-settings.html">
+                101.1 Determine and configure hardware settings
+            </a>
+        </h1>
+    </header>
+</div>
+
+<div class="row-fluid">
+        <div class="span8 offset2 article-content">
+            
+            <p><em>Weight: 2</em></p>
+<p>Candidates should be able to determine and configure fundamental system hardware.</p>
+<h2>Objectives</h2>
+<ul>
+<li>Enable and disable integrated peripherals</li>
+<li>Differentiate between the various types of mass storage devices</li>
+<li>Determine hardware resources for devices</li>
+<li>Tools and utilities to list various hardware information (e.g. lsusb, lspci, etc.)</li>
+<li>Tools and utilities to manipulate USB devices</li>
+<li>Conceptual understanding of sysfs, udev, dbus</li>
+<li><code>/sys</code></li>
+<li><code>/proc</code></li>
+<li><code>/dev</code></li>
+<li>modprobe</li>
+<li>lsmod</li>
+<li>lspci</li>
+<li>lsusb</li>
+</ul>
+<h2>Find out about the hardware</h2>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/xCPDxgp0zXY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+<p>An operating system (OS) is system software that manages computer hardware, and software resources, and provides common services for computer programs. It sits on top of the hardware and manages the resources when other software (Sometimes called an userspace program) asks for it. </p>
+<p>Firmware is the software <em>on</em> your hardware that runs it; Think of it as a built-in OS or driver for your hardware. Motherboards need some firmware to be able to work too. </p>
+<p>Firmware is a type of software that lives in hardware. Software is any program or group of programs run by a computer.</p>
+<p><img alt="BIOS" src="/images/bios.png">
+1. BIOS (Basic Input/Output System). Old and redundant. It is intractable through a text menu-based system and it boots the computer by accessing the first sector of the first partition of your hard disk (MBR). This is not enough for modern systems and most systems use a two-step boot procedure.</p>
+<p><img alt="UEFI" src="/images/uefi.jpeg">
+2. UEFI (Unified Extensible Firmware Interface). Started as EFI in 1998 in Intel. Now the standard. Uses a specific disk partition for boot (EFI System Partition (ESP)) and uses FAT. On Linux it's located on <code>/boot/efi</code> and the files use the <code>.efi</code> extension. You need to register each bootloader.</p>
+<p><img alt="BIOSvsUEFI" src="/images/BIOSvsUEFI.png"></p>
+<h2>Peripheral Devices</h2>
+<p>These are device interfaces.</p>
+<h3>PCI</h3>
+<p>Peripheral Component Interconnect. Enables the user to add extra components to the Motherboard. Now most servers use PCI Express (PCIe)</p>
+<p><img alt="PCI" src="/images/pci.jpeg"></p>
+<ul>
+<li>Internal HDD.<ul>
+<li>PATA (old)</li>
+<li>SATA (serial &amp; up to 4 devices) (II-III)</li>
+<li>SCSI (parallel &amp; up to 8 devices) (Small Computer System Interface)</li>
+</ul>
+</li>
+<li>External HDD. Fiber (Providing a high-speed data connection). SSD over USB</li>
+<li>Network cards. RJ 45 (Registered Jack 45)</li>
+<li>Wireless cards. IEEE 802.11</li>
+<li>Bluetooth. IEEE 802.15 (Short-range (up to 10m) wireless technology standard)</li>
+<li>Video accelerators. Hardware circuits on a graphics card that speed up full-motion video.</li>
+<li>Audio cards</li>
+</ul>
+<h4>SSD vs HDD</h4>
+<ul>
+<li>SSDs are faster (reads up to 10 times and writes up to 20 times faster), quieter, smaller, more durable, and consume less energy, while HDDs are cheaper and offer more storage capacity and easier data recovery if damaged.</li>
+<li>SSDs don't have moving parts such as actuator arms and spinning platters like hard drives (an SSD uses flash memory without any moving parts). That's one reason why SSDs can withstand accidental drops and other shocks, vibration, extreme temperatures, and magnetic fields better than HDDs.</li>
+<li>HDDs tend to last around 3-5 years, SSDs can last up to 10 years or more. (Current SSDs have reserve capacities. These storage spaces aren't available to the user, but are used to repair damaged cells, so to speak. The defect cells are replaced with brand-new reserve cells; this procedure is called “Bad-Block-Management”. Thus, SSD storage cells in normal operation last a lifetime.)</li>
+</ul>
+<h4>Network cards vs Wireless cards</h4>
+<ul>
+<li>NIC (Network Interface Card) provides computing network connectivity on a computing device to Ethernet network in Home or Office through RJ45 port. Wireless Adapter Card provides wireless connectivity to computing network enabled by Access Points on premises (in home or office) on a Computing Device.</li>
+<li>Wireless cards are installed on an industrial computer is used to enable wireless connectivity to the internet.</li>
+</ul>
+<h3>USB</h3>
+<p>Universal Serial Bus. Serial and need fewer connections.</p>
+<p><img alt="USB Interfaces" src="/images/usb.png"></p>
+<ul>
+<li>1 (12Mbps), 2 (480Mbps), 3 (PCI.e 2.0 Bus:5Gbps, PCI.e 3.0 Bus:10Gbps, PCI.e 3.2 Bus:20Gbps, PCI.e 4.0 Bus:40Gbps)</li>
+<li>A, B, C</li>
+</ul>
+<h3>GPIO</h3>
+<p>General Purpose Input Output. </p>
+<p><img alt="GPIO on a Raspberry Pi" src="/images/gpio.jpeg"></p>
+<ul>
+<li>To control other devices</li>
+<li>Examples include Arduino, raspberrypi, etc.</li>
+</ul>
+<h2>Sysfs</h2>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/879oHKwgDG8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+<p>Sysfs is a pseudo file system provided by the Linux kernel that exports information about various kernel subsystems, hardware devices, and associated device drivers from the kernel's device model to user space through virtual files.[1] In addition to providing information about various devices and kernel subsystems, exported virtual files are also used for their configuration.</p>
+<p>Sysfs is mounted under the <code>/sys</code> mount point.</p>
+<div class="highlight"><pre><span></span><code><span class="n">jadi</span><span class="nv">@funlife</span><span class="err">:</span><span class="o">~</span><span class="err">$</span><span class="w"> </span><span class="n">ls</span><span class="w"> </span><span class="o">/</span><span class="n">sys</span>
+<span class="n">block</span><span class="w">  </span><span class="n">bus</span><span class="w">  </span><span class="k">class</span><span class="w">  </span><span class="n">dev</span><span class="w">  </span><span class="n">devices</span><span class="w">  </span><span class="n">firmware</span><span class="w">  </span><span class="n">fs</span><span class="w">  </span><span class="n">hypervisor</span><span class="w">  </span><span class="n">kernel</span><span class="w">  </span><span class="k">module</span><span class="w">  </span><span class="nf">power</span>
+</code></pre></div>
+
+<p>All block devices are at the <code>block</code> and <code>bus</code> directory has all the connected PCI, USB, serial, ... devices. Note that here in <code>sys</code> we have the devices based on their technology but <code>/dev/</code> is abstracted.</p>
+<h2>udev</h2>
+<p>udev (userspace <code>/dev</code>) is a device manager for the Linux kernel. As the successor of devfsd and hotplug, udev primarily manages device nodes in the <code>/dev</code> directory. At the same time, udev also handles all user space events raised when hardware devices are added into the system or removed from it, including firmware loading as required by certain devices.</p>
+<p>There are a lot of devices in <code>/dev/</code> and if you plug in any device, it will be assigned a file in <code>/dev</code> (say <code>/dev/sdb2</code>). <strong>udev</strong> lets you control what will be what in <code>/dev</code>. For example, you can use a rule to force your 128GB flash drive with one specific vendor to be <code>/dev/mybackup</code> every single time you connect it and you can even start a backprocess as soon as it connects.</p>
+<p>In essence, <strong>udev</strong> serves as the custodian of the <code>/dev/</code> directory. It abstracts the representation of devices, such as a hard disk, which is identified as <code>/dev/sda</code> or <code>/dev/hd0</code>, irrespective of its manufacturer, model, or underlying technology.</p>
+<div class="highlight"><pre><span></span><code><span class="n">root</span><span class="nv">@funlife</span><span class="err">:</span><span class="o">/</span><span class="n">dev</span><span class="err">#</span><span class="w"> </span><span class="n">ls</span><span class="w"> </span><span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">sda</span><span class="o">*</span>
+<span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">sda</span><span class="w">  </span><span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">sda1</span><span class="w">  </span><span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">sda2</span><span class="w">  </span><span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">sda3</span><span class="w">  </span><span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">sda5</span><span class="w">  </span><span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">sda6</span>
+</code></pre></div>
+
+<p>If a program wants to read/write from/to a device, it will use the corresponding file in /dev to do so. This can be done on <strong>character devices</strong> or <strong>block devices</strong>. When listing, a <code>b</code> or <code>c</code> will indicate this:</p>
+<div class="highlight"><pre><span></span><code><span class="n">root</span><span class="nv">@ocean</span><span class="err">:</span><span class="o">~</span><span class="err">#</span><span class="w"> </span><span class="n">ls</span><span class="w"> </span><span class="o">-</span><span class="n">ltrh</span><span class="w"> </span><span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="k">Partial</span><span class="w"> </span><span class="k">output</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">shown</span>
+<span class="n">crw</span><span class="o">-</span><span class="n">rw</span><span class="o">----</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">root</span><span class="w"> </span><span class="n">tty</span><span class="w">       </span><span class="mi">4</span><span class="p">,</span><span class="w">   </span><span class="mi">1</span><span class="w"> </span><span class="k">Dec</span><span class="w"> </span><span class="mi">15</span><span class="w">  </span><span class="mi">2019</span><span class="w"> </span><span class="n">tty1</span>
+<span class="n">crw</span><span class="o">-</span><span class="n">rw</span><span class="o">-</span><span class="n">rw</span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">root</span><span class="w"> </span><span class="n">root</span><span class="w">      </span><span class="mi">1</span><span class="p">,</span><span class="w">   </span><span class="mi">5</span><span class="w"> </span><span class="k">Dec</span><span class="w"> </span><span class="mi">15</span><span class="w">  </span><span class="mi">2019</span><span class="w"> </span><span class="n">zero</span>
+<span class="n">brw</span><span class="o">-</span><span class="n">rw</span><span class="o">----</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">root</span><span class="w"> </span><span class="k">disk</span><span class="w">      </span><span class="mi">1</span><span class="p">,</span><span class="w">   </span><span class="mi">0</span><span class="w"> </span><span class="k">Dec</span><span class="w"> </span><span class="mi">15</span><span class="w">  </span><span class="mi">2019</span><span class="w"> </span><span class="n">ram0</span>
+<span class="n">brw</span><span class="o">-</span><span class="n">rw</span><span class="c1">---- 1 root disk 253,   0 Dec 15  2019 /dev/vda</span>
+</code></pre></div>
+
+<h2>dbus</h2>
+<p>D-Bus is a message bus system, a simple way for applications to talk to one another. In addition to inter-process communication, D-Bus helps coordinate process lifecycle; It makes it simple and reliable to code a "single instance" application or daemon and to launch applications and daemons on demand when their services are needed.</p>
+<h2>proc directory</h2>
+<p>This is where the Kernel keeps its settings and properties. This directory is created on ram and files might have write access (say for some hardware configurations). You can find things like:</p>
+<ul>
+<li>IRQs (interrupt requests)</li>
+<li>I/O ports (locations in memory where CPU can talk with devices)</li>
+<li>DMA (direct memory access, faster than I/O ports)</li>
+<li>Processes</li>
+<li>Network Settings</li>
+<li>...</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="o">$</span><span class="w"> </span><span class="n">ls</span><span class="w"> </span><span class="o">/</span><span class="n">proc</span><span class="o">/</span>
+<span class="mi">1</span><span class="w">      </span><span class="mi">1249</span><span class="w">   </span><span class="mi">1451</span><span class="w">   </span><span class="mi">1565</span><span class="w">   </span><span class="mi">18069</span><span class="w">  </span><span class="mi">20346</span><span class="w">  </span><span class="mi">2426</span><span class="w">  </span><span class="mi">2765</span><span class="w">  </span><span class="mi">2926</span><span class="w">  </span><span class="mi">3175</span><span class="w">  </span><span class="mi">3317</span><span class="w">  </span><span class="mi">3537</span><span class="w">  </span><span class="mi">39</span><span class="w">    </span><span class="mi">468</span><span class="w">   </span><span class="mi">4921</span><span class="w">  </span><span class="mi">53</span><span class="w">    </span><span class="mi">689</span><span class="w">   </span><span class="mi">969</span><span class="w">      </span><span class="n">filesystems</span><span class="w">  </span><span class="n">misc</span><span class="w">       </span><span class="n">sysvipc</span>
+<span class="mi">10</span><span class="w">     </span><span class="mi">13</span><span class="w">     </span><span class="mi">146</span><span class="w">    </span><span class="mi">157</span><span class="w">    </span><span class="mi">18093</span><span class="w">  </span><span class="mi">20681</span><span class="w">  </span><span class="mi">2452</span><span class="w">  </span><span class="mi">2766</span><span class="w">  </span><span class="mi">2929</span><span class="w">  </span><span class="mi">3183</span><span class="w">  </span><span class="mi">3318</span><span class="w">  </span><span class="mi">354</span><span class="w">   </span><span class="mi">397</span><span class="w">   </span><span class="mi">4694</span><span class="w">  </span><span class="mi">4934</span><span class="w">  </span><span class="mi">538</span><span class="w">   </span><span class="mi">7</span><span class="w">     </span><span class="mi">97</span><span class="w">       </span><span class="n">fs</span><span class="w">       </span><span class="n">modules</span><span class="w">        </span><span class="n">timer_list</span>
+<span class="mi">1039</span><span class="w">   </span><span class="mi">1321</span><span class="w">   </span><span class="mi">147</span><span class="w">    </span><span class="mi">1572</span><span class="w">   </span><span class="mi">18243</span><span class="w">  </span><span class="mi">21</span><span class="w">     </span><span class="mi">2456</span><span class="w">  </span><span class="mi">28</span><span class="w">    </span><span class="mi">2934</span><span class="w">  </span><span class="mi">3187</span><span class="w">  </span><span class="mi">34</span><span class="w">    </span><span class="mi">3541</span><span class="w">  </span><span class="mi">404</span><span class="w">   </span><span class="mi">4695</span><span class="w">  </span><span class="mi">4955</span><span class="w">  </span><span class="mi">54</span><span class="w">    </span><span class="mi">737</span><span class="w">   </span><span class="n">acpi</span><span class="w">     </span><span class="n">interrupts</span><span class="w">   </span><span class="n">mounts</span><span class="w">         </span><span class="n">timer_stats</span>
+<span class="mi">10899</span><span class="w">  </span><span class="mi">13346</span><span class="w">  </span><span class="mi">148</span><span class="w">    </span><span class="mi">1576</span><span class="w">   </span><span class="mi">18274</span><span class="w">  </span><span class="mi">21021</span><span class="w">  </span><span class="mi">2462</span><span class="w">  </span><span class="mi">2841</span><span class="w">  </span><span class="mi">2936</span><span class="w">  </span><span class="mi">3191</span><span class="w">  </span><span class="mi">3450</span><span class="w">  </span><span class="mi">3550</span><span class="w">  </span><span class="mi">41</span><span class="w">    </span><span class="mi">47</span><span class="w">    </span><span class="mi">4970</span><span class="w">  </span><span class="mi">546</span><span class="w">   </span><span class="mi">74</span><span class="w">    </span><span class="n">asound</span><span class="w">   </span><span class="n">iomem</span><span class="w">        </span><span class="n">mtrr</span><span class="w">       </span><span class="n">tty</span>
+<span class="mi">10960</span><span class="w">  </span><span class="mi">13438</span><span class="w">  </span><span class="mi">14817</span><span class="w">  </span><span class="mi">158</span><span class="w">    </span><span class="mi">1859</span><span class="w">   </span><span class="mi">21139</span><span class="w">  </span><span class="mi">25</span><span class="w">    </span><span class="mi">2851</span><span class="w">  </span><span class="mi">2945</span><span class="w">  </span><span class="mi">32</span><span class="w">    </span><span class="mi">3459</span><span class="w">  </span><span class="mi">357</span><span class="w">   </span><span class="mi">42</span><span class="w">    </span><span class="mi">4720</span><span class="w">  </span><span class="mi">4982</span><span class="w">  </span><span class="mi">55</span><span class="w">    </span><span class="mi">742</span><span class="w">   </span><span class="n">buddyinfo</span><span class="w">    </span><span class="n">ioports</span><span class="w">      </span><span class="n">net</span><span class="w">        </span><span class="n">uptime</span>
+<span class="mi">11</span><span class="w">     </span><span class="mi">13619</span><span class="w">  </span><span class="mi">149</span><span class="w">    </span><span class="mi">16</span><span class="w">     </span><span class="mi">18617</span><span class="w">  </span><span class="mi">2129</span><span class="w">   </span><span class="mi">2592</span><span class="w">  </span><span class="mi">2852</span><span class="w">  </span><span class="mi">2947</span><span class="w">  </span><span class="mi">3202</span><span class="w">  </span><span class="mi">3466</span><span class="w">  </span><span class="mi">36</span><span class="w">    </span><span class="mi">43</span><span class="w">    </span><span class="mi">4731</span><span class="w">  </span><span class="mi">4995</span><span class="w">  </span><span class="mi">551</span><span class="w">   </span><span class="mi">75</span><span class="w">    </span><span class="n">bus</span><span class="w">      </span><span class="n">irq</span><span class="w">          </span><span class="n">pagetypeinfo</span><span class="w">   </span><span class="n">version</span>
+<span class="mi">11120</span><span class="w">  </span><span class="mi">13661</span><span class="w">  </span><span class="mi">15</span><span class="w">     </span><span class="mi">1613</span><span class="w">   </span><span class="mi">18781</span><span class="w">  </span><span class="mi">214</span><span class="w">    </span><span class="mi">26</span><span class="w">    </span><span class="mi">2862</span><span class="w">  </span><span class="mi">2948</span><span class="w">  </span><span class="mi">3206</span><span class="w">  </span><span class="mi">3467</span><span class="w">  </span><span class="mi">3683</span><span class="w">  </span><span class="mi">44</span><span class="w">    </span><span class="mi">4756</span><span class="w">  </span><span class="mi">5</span><span class="w"> </span><span class="mi">56</span><span class="w">    </span><span class="mi">77</span><span class="w">    </span><span class="n">cgroups</span><span class="w">  </span><span class="n">kallsyms</span><span class="w">     </span><span class="n">partitions</span><span class="w">     </span><span class="n">version_signature</span>
+<span class="mi">11145</span><span class="w">  </span><span class="mi">13671</span><span class="w">  </span><span class="mi">150</span><span class="w">    </span><span class="mi">1630</span><span class="w">   </span><span class="mi">1880</span><span class="w">   </span><span class="mi">215</span><span class="w">    </span><span class="mi">27</span><span class="w">    </span><span class="mi">2865</span><span class="w">  </span><span class="mi">2952</span><span class="w">  </span><span class="mi">3208</span><span class="w">  </span><span class="mi">3469</span><span class="w">  </span><span class="mi">3699</span><span class="w">  </span><span class="mi">4484</span><span class="w">  </span><span class="mi">4774</span><span class="w">  </span><span class="mi">50</span><span class="w">    </span><span class="mi">577</span><span class="w">   </span><span class="mi">8</span><span class="w">     </span><span class="n">cmdline</span><span class="w">  </span><span class="n">kcore</span><span class="w">        </span><span class="n">sched_debug</span><span class="w">    </span><span class="n">vmallocinfo</span>
+<span class="mi">1159</span><span class="w">   </span><span class="mi">13927</span><span class="w">  </span><span class="mi">151</span><span class="w">    </span><span class="mi">1633</span><span class="w">   </span><span class="mi">1882</span><span class="w">   </span><span class="mi">2199</span><span class="w">   </span><span class="mi">2707</span><span class="w">  </span><span class="mi">2866</span><span class="w">  </span><span class="mi">2955</span><span class="w">  </span><span class="mi">3212</span><span class="w">  </span><span class="mi">3470</span><span class="w">  </span><span class="mi">37</span><span class="w">    </span><span class="mi">4495</span><span class="w">  </span><span class="mi">4795</span><span class="w">  </span><span class="mi">5008</span><span class="w">  </span><span class="mi">5806</span><span class="w">  </span><span class="mi">892</span><span class="w">   </span><span class="n">consoles</span><span class="w">     </span><span class="n">keys</span><span class="w">         </span><span class="n">schedstat</span><span class="w">      </span><span class="n">vmstat</span>
+<span class="mi">1163</span><span class="w">   </span><span class="mi">14</span><span class="w">     </span><span class="mi">1512</span><span class="w">   </span><span class="mi">1634</span><span class="w">   </span><span class="mi">19</span><span class="w">     </span><span class="mi">22</span><span class="w">     </span><span class="mi">2708</span><span class="w">  </span><span class="mi">2884</span><span class="w">  </span><span class="mi">2957</span><span class="w">  </span><span class="mi">3225</span><span class="w">  </span><span class="mi">3474</span><span class="w">  </span><span class="mi">3710</span><span class="w">  </span><span class="mi">45</span><span class="w">    </span><span class="mi">48</span><span class="w">    </span><span class="mi">5013</span><span class="w">  </span><span class="mi">60</span><span class="w">    </span><span class="mi">9</span><span class="w">     </span><span class="n">cpuinfo</span><span class="w">  </span><span class="n">key</span><span class="o">-</span><span class="n">users</span><span class="w">    </span><span class="n">scsi</span><span class="w">       </span><span class="n">zoneinfo</span>
+<span class="mi">1164</span><span class="w">   </span><span class="mi">14045</span><span class="w">  </span><span class="mi">1515</span><span class="w">   </span><span class="mi">1693</span><span class="w">   </span><span class="mi">19061</span><span class="w">  </span><span class="mi">2219</span><span class="w">   </span><span class="mi">2709</span><span class="w">  </span><span class="mi">2887</span><span class="w">  </span><span class="mi">2961</span><span class="w">  </span><span class="mi">3236</span><span class="w">  </span><span class="mi">3475</span><span class="w">  </span><span class="mi">3752</span><span class="w">  </span><span class="mi">4506</span><span class="w">  </span><span class="mi">4811</span><span class="w">  </span><span class="mi">5077</span><span class="w">  </span><span class="mi">61</span><span class="w">    </span><span class="mi">904</span><span class="w">   </span><span class="n">crypto</span><span class="w">   </span><span class="n">kmsg</span><span class="w">         </span><span class="bp">self</span>
+<span class="mi">1170</span><span class="w">   </span><span class="mi">14047</span><span class="w">  </span><span class="mi">152</span><span class="w">    </span><span class="mi">17</span><span class="w">     </span><span class="mi">19068</span><span class="w">  </span><span class="mi">23</span><span class="w">     </span><span class="mi">2710</span><span class="w">  </span><span class="mi">2891</span><span class="w">  </span><span class="mi">3</span><span class="w">     </span><span class="mi">324</span><span class="w">   </span><span class="mi">3477</span><span class="w">  </span><span class="mi">3761</span><span class="w">  </span><span class="mi">4529</span><span class="w">  </span><span class="mi">4821</span><span class="w">  </span><span class="mi">5082</span><span class="w">  </span><span class="mi">62</span><span class="w">    </span><span class="mi">9061</span><span class="w">  </span><span class="n">devices</span><span class="w">  </span><span class="n">kpagecount</span><span class="w">   </span><span class="n">slabinfo</span>
+<span class="mi">1174</span><span class="w">   </span><span class="mi">14052</span><span class="w">  </span><span class="mi">153</span><span class="w">    </span><span class="mi">17173</span><span class="w">  </span><span class="mi">19069</span><span class="w">  </span><span class="mi">23055</span><span class="w">  </span><span class="mi">2711</span><span class="w">  </span><span class="mi">2895</span><span class="w">  </span><span class="mi">3047</span><span class="w">  </span><span class="mi">3261</span><span class="w">  </span><span class="mi">3517</span><span class="w">  </span><span class="mi">3778</span><span class="w">  </span><span class="mi">4558</span><span class="w">  </span><span class="mi">484</span><span class="w">   </span><span class="mi">5091</span><span class="w">  </span><span class="mi">677</span><span class="w">   </span><span class="mi">915</span><span class="w">   </span><span class="n">diskstats</span><span class="w">    </span><span class="n">kpageflags</span><span class="w">   </span><span class="n">softirqs</span>
+<span class="mi">12</span><span class="w">     </span><span class="mi">1409</span><span class="w">   </span><span class="mi">154</span><span class="w">    </span><span class="mi">1732</span><span class="w">   </span><span class="mi">19075</span><span class="w">  </span><span class="mi">2354</span><span class="w">   </span><span class="mi">2718</span><span class="w">  </span><span class="mi">29</span><span class="w">    </span><span class="mi">3093</span><span class="w">  </span><span class="mi">3284</span><span class="w">  </span><span class="mi">3522</span><span class="w">  </span><span class="mi">38</span><span class="w">    </span><span class="mi">4562</span><span class="w">  </span><span class="mi">4861</span><span class="w">  </span><span class="mi">51</span><span class="w">    </span><span class="mi">678</span><span class="w">   </span><span class="mi">923</span><span class="w">   </span><span class="n">dma</span><span class="w">      </span><span class="n">loadavg</span><span class="w">      </span><span class="n">stat</span>
+<span class="mi">1231</span><span class="w">   </span><span class="mi">1444</span><span class="w">   </span><span class="mi">155</span><span class="w">    </span><span class="mi">17413</span><span class="w">  </span><span class="mi">2</span><span class="w">      </span><span class="mi">2390</span><span class="w">   </span><span class="mi">2719</span><span class="w">  </span><span class="mi">2904</span><span class="w">  </span><span class="mi">31</span><span class="w">    </span><span class="mi">3287</span><span class="w">  </span><span class="mi">3525</span><span class="w">  </span><span class="mi">3803</span><span class="w">  </span><span class="mi">46</span><span class="w">    </span><span class="mi">4891</span><span class="w">  </span><span class="mi">52</span><span class="w">    </span><span class="mi">679</span><span class="w">   </span><span class="mi">939</span><span class="w">   </span><span class="n">driver</span><span class="w">   </span><span class="n">locks</span><span class="w">        </span><span class="n">swaps</span>
+<span class="mi">1234</span><span class="w">   </span><span class="mi">1446</span><span class="w">   </span><span class="mi">156</span><span class="w">    </span><span class="mi">17751</span><span class="w">  </span><span class="mi">20</span><span class="w">     </span><span class="mi">24</span><span class="w">     </span><span class="mi">2723</span><span class="w">  </span><span class="mi">2908</span><span class="w">  </span><span class="mi">3132</span><span class="w">  </span><span class="mi">3298</span><span class="w">  </span><span class="mi">3528</span><span class="w">  </span><span class="mi">3823</span><span class="w">  </span><span class="mi">4622</span><span class="w">  </span><span class="mi">49</span><span class="w">    </span><span class="mi">5202</span><span class="w">  </span><span class="mi">680</span><span class="w">   </span><span class="mi">940</span><span class="w">   </span><span class="n">execdomains</span><span class="w">  </span><span class="n">mdstat</span><span class="w">       </span><span class="n">sys</span>
+<span class="mi">1236</span><span class="w">   </span><span class="mi">145</span><span class="w">    </span><span class="mi">1563</span><span class="w">   </span><span class="mi">18</span><span class="w">     </span><span class="mi">2028</span><span class="w">   </span><span class="mi">2418</span><span class="w">   </span><span class="mi">2763</span><span class="w">  </span><span class="mi">2911</span><span class="w">  </span><span class="mi">3171</span><span class="w">  </span><span class="mi">33</span><span class="w">    </span><span class="mi">3533</span><span class="w">  </span><span class="mi">3845</span><span class="w">  </span><span class="mi">4661</span><span class="w">  </span><span class="mi">4907</span><span class="w">  </span><span class="mi">525</span><span class="w">   </span><span class="mi">687</span><span class="w">   </span><span class="mi">96</span><span class="w">    </span><span class="n">fb</span><span class="w">       </span><span class="n">meminfo</span><span class="w">      </span><span class="n">sysrq</span><span class="o">-</span><span class="n">trigger</span>
+</code></pre></div>
+
+<p>The numbers are the process IDs! There are also other files like <code>cpuinfo</code>, <code>mounts</code>, <code>meminfo</code>, ...</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>cat<span class="w"> </span>/proc/cpuinfo
+processor<span class="w">   </span>:<span class="w"> </span><span class="m">0</span>
+vendor_id<span class="w">   </span>:<span class="w"> </span>GenuineIntel
+cpu<span class="w"> </span>family<span class="w">  </span>:<span class="w"> </span><span class="m">6</span>
+model<span class="w">       </span>:<span class="w"> </span><span class="m">42</span>
+model<span class="w"> </span>name<span class="w">  </span>:<span class="w"> </span>Intel<span class="o">(</span>R<span class="o">)</span><span class="w"> </span>Core<span class="o">(</span>TM<span class="o">)</span><span class="w"> </span>i5-2520M<span class="w"> </span>CPU<span class="w"> </span>@<span class="w"> </span><span class="m">2</span>.50GHz
+stepping<span class="w">    </span>:<span class="w"> </span><span class="m">7</span>
+microcode<span class="w">   </span>:<span class="w"> </span>0x15
+cpu<span class="w"> </span>MHz<span class="w">     </span>:<span class="w"> </span><span class="m">3195</span>.312
+cache<span class="w"> </span>size<span class="w">  </span>:<span class="w"> </span><span class="m">3072</span><span class="w"> </span>KB
+physical<span class="w"> </span>id<span class="w"> </span>:<span class="w"> </span><span class="m">0</span>
+siblings<span class="w">    </span>:<span class="w"> </span><span class="m">4</span>
+core<span class="w"> </span>id<span class="w">     </span>:<span class="w"> </span><span class="m">0</span>
+cpu<span class="w"> </span>cores<span class="w">   </span>:<span class="w"> </span><span class="m">2</span>
+apicid<span class="w">      </span>:<span class="w"> </span><span class="m">0</span>
+initial<span class="w"> </span>apicid<span class="w">  </span>:<span class="w"> </span><span class="m">0</span>
+fpu<span class="w">     </span>:<span class="w"> </span>yes
+fpu_exception<span class="w">   </span>:<span class="w"> </span>yes
+cpuid<span class="w"> </span>level<span class="w"> </span>:<span class="w"> </span><span class="m">13</span>
+wp<span class="w">      </span>:<span class="w"> </span>yes
+flags<span class="w">       </span>:<span class="w"> </span>fpu<span class="w"> </span>vme<span class="w"> </span>de<span class="w"> </span>pse<span class="w"> </span>tsc<span class="w"> </span>msr<span class="w"> </span>pae<span class="w"> </span>mce<span class="w"> </span>cx8<span class="w"> </span>apic<span class="w"> </span>sep<span class="w"> </span>mtrr<span class="w"> </span>pge<span class="w"> </span>mca<span class="w"> </span>cmov<span class="w"> </span>pat<span class="w"> </span>pse36<span class="w"> </span>clflush<span class="w"> </span>dts<span class="w"> </span>acpi<span class="w"> </span>mmx<span class="w"> </span>fxsr<span class="w"> </span>sse<span class="w"> </span>sse2<span class="w"> </span>ss<span class="w"> </span>ht<span class="w"> </span>tm<span class="w"> </span>pbe<span class="w"> </span>syscall<span class="w"> </span>nx<span class="w"> </span>rdtscp<span class="w"> </span>lm<span class="w"> </span>constant_tsc<span class="w"> </span>arch_perfmon<span class="w"> </span>pebs<span class="w"> </span>bts<span class="w"> </span>nopl<span class="w"> </span>xtopology<span class="w"> </span>nonstop_tsc<span class="w"> </span>aperfmperf<span class="w"> </span>eagerfpu<span class="w"> </span>pni<span class="w"> </span>pclmulqdq<span class="w"> </span>dtes64<span class="w"> </span>monitor<span class="w"> </span>ds_cpl<span class="w"> </span>vmx<span class="w"> </span>smx<span class="w"> </span>est<span class="w"> </span>tm2<span class="w"> </span>ssse3<span class="w"> </span>cx16<span class="w"> </span>xtpr<span class="w"> </span>pdcm<span class="w"> </span>pcid<span class="w"> </span>sse4_1<span class="w"> </span>sse4_2<span class="w"> </span>x2apic<span class="w"> </span>popcnt<span class="w"> </span>tsc_deadline_timer<span class="w"> </span>aes<span class="w"> </span>xsave<span class="w"> </span>avx<span class="w"> </span>lahf_lm<span class="w"> </span>ida<span class="w"> </span>arat<span class="w"> </span>epb<span class="w"> </span>xsaveopt<span class="w"> </span>pln<span class="w"> </span>pts<span class="w"> </span>dtherm<span class="w"> </span>tpr_shadow<span class="w"> </span>vnmi<span class="w"> </span>flexpriority<span class="w"> </span>ept<span class="w"> </span>vpid
+bogomips<span class="w">    </span>:<span class="w"> </span><span class="m">4983</span>.79
+clflush<span class="w"> </span>size<span class="w">    </span>:<span class="w"> </span><span class="m">64</span>
+cache_alignment<span class="w"> </span>:<span class="w"> </span><span class="m">64</span>
+address<span class="w"> </span>sizes<span class="w">   </span>:<span class="w"> </span><span class="m">36</span><span class="w"> </span>bits<span class="w"> </span>physical,<span class="w"> </span><span class="m">48</span><span class="w"> </span>bits<span class="w"> </span>virtual
+power<span class="w"> </span>management:
+
+processor<span class="w">   </span>:<span class="w"> </span><span class="m">1</span>
+vendor_id<span class="w">   </span>:<span class="w"> </span>GenuineIntel
+cpu<span class="w"> </span>family<span class="w">  </span>:<span class="w"> </span><span class="m">6</span>
+model<span class="w">       </span>:<span class="w"> </span><span class="m">42</span>
+model<span class="w"> </span>name<span class="w">  </span>:<span class="w"> </span>Intel<span class="o">(</span>R<span class="o">)</span><span class="w"> </span>Core<span class="o">(</span>TM<span class="o">)</span><span class="w"> </span>i5-2520M<span class="w"> </span>CPU<span class="w"> </span>@<span class="w"> </span><span class="m">2</span>.50GHz
+stepping<span class="w">    </span>:<span class="w"> </span><span class="m">7</span>
+microcode<span class="w">   </span>:<span class="w"> </span>0x15
+cpu<span class="w"> </span>MHz<span class="w">     </span>:<span class="w"> </span><span class="m">3010</span>.839
+cache<span class="w"> </span>size<span class="w">  </span>:<span class="w"> </span><span class="m">3072</span><span class="w"> </span>KB
+physical<span class="w"> </span>id<span class="w"> </span>:<span class="w"> </span><span class="m">0</span>
+siblings<span class="w">    </span>:<span class="w"> </span><span class="m">4</span>
+core<span class="w"> </span>id<span class="w">     </span>:<span class="w"> </span><span class="m">0</span>
+cpu<span class="w"> </span>cores<span class="w">   </span>:<span class="w"> </span><span class="m">2</span>
+apicid<span class="w">      </span>:<span class="w"> </span><span class="m">1</span>
+initial<span class="w"> </span>apicid<span class="w">  </span>:<span class="w"> </span><span class="m">1</span>
+fpu<span class="w">     </span>:<span class="w"> </span>yes
+fpu_exception<span class="w">   </span>:<span class="w"> </span>yes
+cpuid<span class="w"> </span>level<span class="w"> </span>:<span class="w"> </span><span class="m">13</span>
+wp<span class="w">      </span>:<span class="w"> </span>yes
+flags<span class="w">       </span>:<span class="w"> </span>fpu<span class="w"> </span>vme<span class="w"> </span>de<span class="w"> </span>pse<span class="w"> </span>tsc<span class="w"> </span>msr<span class="w"> </span>pae<span class="w"> </span>mce<span class="w"> </span>cx8<span class="w"> </span>apic<span class="w"> </span>sep<span class="w"> </span>mtrr<span class="w"> </span>pge<span class="w"> </span>mca<span class="w"> </span>cmov<span class="w"> </span>pat<span class="w"> </span>pse36<span class="w"> </span>clflush<span class="w"> </span>dts<span class="w"> </span>acpi<span class="w"> </span>mmx<span class="w"> </span>fxsr<span class="w"> </span>sse<span class="w"> </span>sse2<span class="w"> </span>ss<span class="w"> </span>ht<span class="w"> </span>tm<span class="w"> </span>pbe<span class="w"> </span>syscall<span class="w"> </span>nx<span class="w"> </span>rdtscp<span class="w"> </span>lm<span class="w"> </span>constant_tsc<span class="w"> </span>arch_perfmon<span class="w"> </span>pebs<span class="w"> </span>bts<span class="w"> </span>nopl<span class="w"> </span>xtopology<span class="w"> </span>nonstop_tsc<span class="w"> </span>aperfmperf<span class="w"> </span>eagerfpu<span class="w"> </span>pni<span class="w"> </span>pclmulqdq<span class="w"> </span>dtes64<span class="w"> </span>monitor<span class="w"> </span>ds_cpl<span class="w"> </span>vmx<span class="w"> </span>smx<span class="w"> </span>est<span class="w"> </span>tm2<span class="w"> </span>ssse3<span class="w"> </span>cx16<span class="w"> </span>xtpr<span class="w"> </span>pdcm<span class="w"> </span>pcid<span class="w"> </span>sse4_1<span class="w"> </span>sse4_2<span class="w"> </span>x2apic<span class="w"> </span>popcnt<span class="w"> </span>tsc_deadline_timer<span class="w"> </span>aes<span class="w"> </span>xsave<span class="w"> </span>avx<span class="w"> </span>lahf_lm<span class="w"> </span>ida<span class="w"> </span>arat<span class="w"> </span>epb<span class="w"> </span>xsaveopt<span class="w"> </span>pln<span class="w"> </span>pts<span class="w"> </span>dtherm<span class="w"> </span>tpr_shadow<span class="w"> </span>vnmi<span class="w"> </span>flexpriority<span class="w"> </span>ept<span class="w"> </span>vpid
+bogomips<span class="w">    </span>:<span class="w"> </span><span class="m">4983</span>.79
+clflush<span class="w"> </span>size<span class="w">    </span>:<span class="w"> </span><span class="m">64</span>
+cache_alignment<span class="w"> </span>:<span class="w"> </span><span class="m">64</span>
+address<span class="w"> </span>sizes<span class="w">   </span>:<span class="w"> </span><span class="m">36</span><span class="w"> </span>bits<span class="w"> </span>physical,<span class="w"> </span><span class="m">48</span><span class="w"> </span>bits<span class="w"> </span>virtual
+power<span class="w"> </span>management:
+</code></pre></div>
+
+<p>We can also write here. Since I'm on an IBM Lenovo laptop I can turn my LED on and off by writing here:</p>
+<div class="highlight"><pre><span></span><code><span class="n">root</span><span class="nv">@funlife</span><span class="err">:</span><span class="o">/</span><span class="k">proc</span><span class="o">/</span><span class="n">acpi</span><span class="o">/</span><span class="n">ibm</span><span class="err">#</span><span class="w"> </span><span class="n">echo</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">light</span>
+<span class="n">root</span><span class="nv">@funlife</span><span class="err">:</span><span class="o">/</span><span class="k">proc</span><span class="o">/</span><span class="n">acpi</span><span class="o">/</span><span class="n">ibm</span><span class="err">#</span><span class="w"> </span><span class="n">echo</span><span class="w"> </span><span class="k">off</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">light</span>
+</code></pre></div>
+
+<p>One more traditional example is changing the max number of open files per user:</p>
+<div class="highlight"><pre><span></span><code><span class="n">root</span><span class="nv">@funlife</span><span class="err">:</span><span class="o">/</span><span class="k">proc</span><span class="o">/</span><span class="n">sys</span><span class="o">/</span><span class="n">fs</span><span class="err">#</span><span class="w"> </span><span class="n">cat</span><span class="w"> </span><span class="k">file</span><span class="o">-</span><span class="nf">max</span>
+<span class="mi">797946</span>
+<span class="n">root</span><span class="nv">@funlife</span><span class="err">:</span><span class="o">/</span><span class="k">proc</span><span class="o">/</span><span class="n">sys</span><span class="o">/</span><span class="n">fs</span><span class="err">#</span><span class="w"> </span><span class="n">echo</span><span class="w"> </span><span class="mi">1000000</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">file</span><span class="o">-</span><span class="nf">max</span>
+<span class="n">root</span><span class="nv">@funlife</span><span class="err">:</span><span class="o">/</span><span class="k">proc</span><span class="o">/</span><span class="n">sys</span><span class="o">/</span><span class="n">fs</span><span class="err">#</span><span class="w"> </span><span class="n">cat</span><span class="w"> </span><span class="k">file</span><span class="o">-</span><span class="nf">max</span>
+<span class="mi">1000000</span>
+</code></pre></div>
+
+<p>Another very useful directory here, is <code>/proc/sys/net/ipv4</code> which controls real-time networking configurations.</p>
+<blockquote>
+<p>All these changes will be reverted after a boot. You have to write into config files in <code>/etc/</code> to make these changes permanent</p>
+</blockquote>
+<p>Try yourself! Check the <code>/proc/ioports</code> or <code>/proc/dma</code> or <code>/proc/iomem</code>.</p>
+<h2>lsusb, lspci, lsblk, lshw</h2>
+<p>Just like <code>ls</code> but for pci, usb, ... </p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/b5bAXRSYmoA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+<h3>lspci</h3>
+<p>Shows PCI devices that are connected to the computer.</p>
+<div class="highlight"><pre><span></span><code><span class="cp"># lspci</span>
+<span class="mo">00</span><span class="o">:</span><span class="mf">00.0</span><span class="w"> </span><span class="n">Host</span><span class="w"> </span><span class="n">bridge</span><span class="o">:</span><span class="w"> </span><span class="n">Intel</span><span class="w"> </span><span class="n">Corporation</span><span class="w"> </span><span class="mi">2</span><span class="n">nd</span><span class="w"> </span><span class="n">Generation</span><span class="w"> </span><span class="n">Core</span><span class="w"> </span><span class="n">Processor</span><span class="w"> </span><span class="n">Family</span><span class="w"> </span><span class="n">DRAM</span><span class="w"> </span><span class="n">Controller</span><span class="w"> </span><span class="p">(</span><span class="n">rev</span><span class="w"> </span><span class="mi">09</span><span class="p">)</span>
+<span class="mo">00</span><span class="o">:</span><span class="mf">02.0</span><span class="w"> </span><span class="n">VGA</span><span class="w"> </span><span class="n">compatible</span><span class="w"> </span><span class="n">controller</span><span class="o">:</span><span class="w"> </span><span class="n">Intel</span><span class="w"> </span><span class="n">Corporation</span><span class="w"> </span><span class="mi">2</span><span class="n">nd</span><span class="w"> </span><span class="n">Generation</span><span class="w"> </span><span class="n">Core</span><span class="w"> </span><span class="n">Processor</span><span class="w"> </span><span class="n">Family</span><span class="w"> </span><span class="n">Integrated</span><span class="w"> </span><span class="n">Graphics</span><span class="w"> </span><span class="n">Controller</span><span class="w"> </span><span class="p">(</span><span class="n">rev</span><span class="w"> </span><span class="mi">09</span><span class="p">)</span>
+<span class="mo">00</span><span class="o">:</span><span class="mf">16.0</span><span class="w"> </span><span class="n">Communication</span><span class="w"> </span><span class="n">controller</span><span class="o">:</span><span class="w"> </span><span class="n">Intel</span><span class="w"> </span><span class="n">Corporation</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="n">Series</span><span class="o">/</span><span class="n">C200</span><span class="w"> </span><span class="n">Series</span><span class="w"> </span><span class="n">Chipset</span><span class="w"> </span><span class="n">Family</span><span class="w"> </span><span class="n">MEI</span><span class="w"> </span><span class="n">Controller</span><span class="w"> </span><span class="err">#</span><span class="mi">1</span><span class="w"> </span><span class="p">(</span><span class="n">rev</span><span class="w"> </span><span class="mo">04</span><span class="p">)</span>
+<span class="mo">00</span><span class="o">:</span><span class="mf">19.0</span><span class="w"> </span><span class="n">Ethernet</span><span class="w"> </span><span class="n">controller</span><span class="o">:</span><span class="w"> </span><span class="n">Intel</span><span class="w"> </span><span class="n">Corporation</span><span class="w"> </span><span class="mf">82579L</span><span class="n">M</span><span class="w"> </span><span class="n">Gigabit</span><span class="w"> </span><span class="n">Network</span><span class="w"> </span><span class="n">Connection</span><span class="w"> </span><span class="p">(</span><span class="n">rev</span><span class="w"> </span><span class="mo">04</span><span class="p">)</span>
+<span class="mo">00</span><span class="o">:</span><span class="mi">1</span><span class="n">a</span><span class="mf">.0</span><span class="w"> </span><span class="n">USB</span><span class="w"> </span><span class="n">controller</span><span class="o">:</span><span class="w"> </span><span class="n">Intel</span><span class="w"> </span><span class="n">Corporation</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="n">Series</span><span class="o">/</span><span class="n">C200</span><span class="w"> </span><span class="n">Series</span><span class="w"> </span><span class="n">Chipset</span><span class="w"> </span><span class="n">Family</span><span class="w"> </span><span class="n">USB</span><span class="w"> </span><span class="n">Enhanced</span><span class="w"> </span><span class="n">Host</span><span class="w"> </span><span class="n">Controller</span><span class="w"> </span><span class="err">#</span><span class="mi">2</span><span class="w"> </span><span class="p">(</span><span class="n">rev</span><span class="w"> </span><span class="mo">04</span><span class="p">)</span>
+<span class="mo">00</span><span class="o">:</span><span class="mi">1</span><span class="n">b</span><span class="mf">.0</span><span class="w"> </span><span class="n">Audio</span><span class="w"> </span><span class="n">device</span><span class="o">:</span><span class="w"> </span><span class="n">Intel</span><span class="w"> </span><span class="n">Corporation</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="n">Series</span><span class="o">/</span><span class="n">C200</span><span class="w"> </span><span class="n">Series</span><span class="w"> </span><span class="n">Chipset</span><span class="w"> </span><span class="n">Family</span><span class="w"> </span><span class="n">High</span><span class="w"> </span><span class="n">Definition</span><span class="w"> </span><span class="n">Audio</span><span class="w"> </span><span class="n">Controller</span><span class="w"> </span><span class="p">(</span><span class="n">rev</span><span class="w"> </span><span class="mo">04</span><span class="p">)</span>
+<span class="mo">00</span><span class="o">:</span><span class="mi">1</span><span class="n">c</span><span class="mf">.0</span><span class="w"> </span><span class="n">PCI</span><span class="w"> </span><span class="n">bridge</span><span class="o">:</span><span class="w"> </span><span class="n">Intel</span><span class="w"> </span><span class="n">Corporation</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="n">Series</span><span class="o">/</span><span class="n">C200</span><span class="w"> </span><span class="n">Series</span><span class="w"> </span><span class="n">Chipset</span><span class="w"> </span><span class="n">Family</span><span class="w"> </span><span class="n">PCI</span><span class="w"> </span><span class="n">Express</span><span class="w"> </span><span class="n">Root</span><span class="w"> </span><span class="n">Port</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">(</span><span class="n">rev</span><span class="w"> </span><span class="n">b4</span><span class="p">)</span>
+<span class="mo">00</span><span class="o">:</span><span class="mi">1</span><span class="n">c</span><span class="mf">.1</span><span class="w"> </span><span class="n">PCI</span><span class="w"> </span><span class="n">bridge</span><span class="o">:</span><span class="w"> </span><span class="n">Intel</span><span class="w"> </span><span class="n">Corporation</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="n">Series</span><span class="o">/</span><span class="n">C200</span><span class="w"> </span><span class="n">Series</span><span class="w"> </span><span class="n">Chipset</span><span class="w"> </span><span class="n">Family</span><span class="w"> </span><span class="n">PCI</span><span class="w"> </span><span class="n">Express</span><span class="w"> </span><span class="n">Root</span><span class="w"> </span><span class="n">Port</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">(</span><span class="n">rev</span><span class="w"> </span><span class="n">b4</span><span class="p">)</span>
+<span class="mo">00</span><span class="o">:</span><span class="mi">1</span><span class="n">c</span><span class="mf">.4</span><span class="w"> </span><span class="n">PCI</span><span class="w"> </span><span class="n">bridge</span><span class="o">:</span><span class="w"> </span><span class="n">Intel</span><span class="w"> </span><span class="n">Corporation</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="n">Series</span><span class="o">/</span><span class="n">C200</span><span class="w"> </span><span class="n">Series</span><span class="w"> </span><span class="n">Chipset</span><span class="w"> </span><span class="n">Family</span><span class="w"> </span><span class="n">PCI</span><span class="w"> </span><span class="n">Express</span><span class="w"> </span><span class="n">Root</span><span class="w"> </span><span class="n">Port</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="p">(</span><span class="n">rev</span><span class="w"> </span><span class="n">b4</span><span class="p">)</span>
+<span class="mo">00</span><span class="o">:</span><span class="mi">1</span><span class="n">d</span><span class="mf">.0</span><span class="w"> </span><span class="n">USB</span><span class="w"> </span><span class="n">controller</span><span class="o">:</span><span class="w"> </span><span class="n">Intel</span><span class="w"> </span><span class="n">Corporation</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="n">Series</span><span class="o">/</span><span class="n">C200</span><span class="w"> </span><span class="n">Series</span><span class="w"> </span><span class="n">Chipset</span><span class="w"> </span><span class="n">Family</span><span class="w"> </span><span class="n">USB</span><span class="w"> </span><span class="n">Enhanced</span><span class="w"> </span><span class="n">Host</span><span class="w"> </span><span class="n">Controller</span><span class="w"> </span><span class="err">#</span><span class="mi">1</span><span class="w"> </span><span class="p">(</span><span class="n">rev</span><span class="w"> </span><span class="mo">04</span><span class="p">)</span>
+<span class="mo">00</span><span class="o">:</span><span class="mf">1f.0</span><span class="w"> </span><span class="n">ISA</span><span class="w"> </span><span class="n">bridge</span><span class="o">:</span><span class="w"> </span><span class="n">Intel</span><span class="w"> </span><span class="n">Corporation</span><span class="w"> </span><span class="n">QM67</span><span class="w"> </span><span class="n">Express</span><span class="w"> </span><span class="n">Chipset</span><span class="w"> </span><span class="n">Family</span><span class="w"> </span><span class="n">LPC</span><span class="w"> </span><span class="n">Controller</span><span class="w"> </span><span class="p">(</span><span class="n">rev</span><span class="w"> </span><span class="mo">04</span><span class="p">)</span>
+<span class="mo">00</span><span class="o">:</span><span class="mf">1f.2</span><span class="w"> </span><span class="n">SATA</span><span class="w"> </span><span class="n">controller</span><span class="o">:</span><span class="w"> </span><span class="n">Intel</span><span class="w"> </span><span class="n">Corporation</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="n">Series</span><span class="o">/</span><span class="n">C200</span><span class="w"> </span><span class="n">Series</span><span class="w"> </span><span class="n">Chipset</span><span class="w"> </span><span class="n">Family</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="n">port</span><span class="w"> </span><span class="n">SATA</span><span class="w"> </span><span class="n">AHCI</span><span class="w"> </span><span class="n">Controller</span><span class="w"> </span><span class="p">(</span><span class="n">rev</span><span class="w"> </span><span class="mo">04</span><span class="p">)</span>
+<span class="mo">00</span><span class="o">:</span><span class="mf">1f.3</span><span class="w"> </span><span class="n">SMBus</span><span class="o">:</span><span class="w"> </span><span class="n">Intel</span><span class="w"> </span><span class="n">Corporation</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="n">Series</span><span class="o">/</span><span class="n">C200</span><span class="w"> </span><span class="n">Series</span><span class="w"> </span><span class="n">Chipset</span><span class="w"> </span><span class="n">Family</span><span class="w"> </span><span class="n">SMBus</span><span class="w"> </span><span class="n">Controller</span><span class="w"> </span><span class="p">(</span><span class="n">rev</span><span class="w"> </span><span class="mo">04</span><span class="p">)</span>
+<span class="mo">03</span><span class="o">:</span><span class="mf">00.0</span><span class="w"> </span><span class="n">Network</span><span class="w"> </span><span class="n">controller</span><span class="o">:</span><span class="w"> </span><span class="n">Intel</span><span class="w"> </span><span class="n">Corporation</span><span class="w"> </span><span class="n">Centrino</span><span class="w"> </span><span class="n">Wireless</span><span class="o">-</span><span class="n">N</span><span class="w"> </span><span class="mi">1000</span><span class="w"> </span><span class="p">[</span><span class="n">Condor</span><span class="w"> </span><span class="n">Peak</span><span class="p">]</span>
+<span class="mi">0</span><span class="n">d</span><span class="o">:</span><span class="mf">00.0</span><span class="w"> </span><span class="n">System</span><span class="w"> </span><span class="n">peripheral</span><span class="o">:</span><span class="w"> </span><span class="n">Ricoh</span><span class="w"> </span><span class="n">Co</span><span class="w"> </span><span class="n">Ltd</span><span class="w"> </span><span class="n">MMC</span><span class="o">/</span><span class="n">SD</span><span class="w"> </span><span class="n">Host</span><span class="w"> </span><span class="n">Controller</span><span class="w"> </span><span class="p">(</span><span class="n">rev</span><span class="w"> </span><span class="mo">07</span><span class="p">)</span>
+</code></pre></div>
+
+<h3>lsusb</h3>
+<p>Shows all the USB devices connected to the system.</p>
+<div class="highlight"><pre><span></span><code># lsusb
+Bus 002 Device 003: ID 1c4f:0026 SiGma Micro Keyboard
+Bus 002 Device 002: ID 8087:0024 Intel Corp. Integrated Rate Matching Hub
+Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 005: ID 04f2:b217 Chicony Electronics Co., Ltd Lenovo Integrated Camera (0.3MP)
+Bus 001 Device 004: ID 0a5c:217f Broadcom Corp. BCM2045B (BDC-2.1)
+Bus 001 Device 003: ID 192f:0916 Avago Technologies, Pte.
+Bus 001 Device 002: ID 8087:0024 Intel Corp. Integrated Rate Matching Hub
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+</code></pre></div>
+
+<h3>lshw</h3>
+<p>Shows hardware. Might need root status to get the full list. Test it!</p>
+<h3>lsblk</h3>
+<p>Used for list devices that can read from or write to by blocks of data.</p>
+<h2>Loadable Kernel Modules</h2>
+<p>Linux like any other OS needs drivers to work with hardware. In Microsoft Windows, you need to install the drivers separately but in Linux, the system has most of the drivers built-in. But to prevent the kernel from loading all of them at the same time and to decrease the Kernel size, Linux uses Kernel Modules. Loadable kernel modules (.ko files) are object files that are used to extend the kernel of the Linux Distribution. They are used to provide drivers for new hardware like IoT expansion cards that have not been included in the Linux Distribution.</p>
+<p>You can inspect the modules using the <code>lsmod</code> or manage them via <code>modprobe</code> commands.</p>
+<h3>lsmod</h3>
+<p>Shows kernel modules. They are located at <code>/lib/modules</code>. </p>
+<div class="highlight"><pre><span></span><code><span class="n">root@funlife</span><span class="p">:</span><span class="o">/</span><span class="n">dev#</span><span class="w"> </span><span class="n">lsmod</span>
+<span class="k">Module</span><span class="w">                  </span><span class="nn">Size</span><span class="w">  </span><span class="n">Used</span><span class="w"> </span><span class="n">by</span>
+<span class="n">pci_stub</span><span class="w">               </span><span class="mi">12622</span><span class="w">  </span><span class="mi">1</span>
+<span class="n">vboxpci</span><span class="w">                </span><span class="mi">23256</span><span class="w">  </span><span class="mi">0</span>
+<span class="n">vboxnetadp</span><span class="w">             </span><span class="mi">25670</span><span class="w">  </span><span class="mi">0</span>
+<span class="n">vboxnetflt</span><span class="w">             </span><span class="mi">27605</span><span class="w">  </span><span class="mi">0</span>
+<span class="n">vboxdrv</span><span class="w">               </span><span class="mi">418013</span><span class="w">  </span><span class="mi">3</span><span class="w"> </span><span class="n">vboxnetadp</span><span class="p">,</span><span class="n">vboxnetflt</span><span class="p">,</span><span class="n">vboxpci</span>
+<span class="n">ctr</span><span class="w">                    </span><span class="mi">13049</span><span class="w">  </span><span class="mi">3</span>
+<span class="n">ccm</span><span class="w">                    </span><span class="mi">17731</span><span class="w">  </span><span class="mi">3</span>
+<span class="n">dm_crypt</span><span class="w">               </span><span class="mi">23172</span><span class="w">  </span><span class="mi">1</span>
+<span class="n">bnep</span><span class="w">                   </span><span class="mi">19543</span><span class="w">  </span><span class="mi">2</span>
+<span class="n">rfcomm</span><span class="w">                 </span><span class="mi">69509</span><span class="w">  </span><span class="mi">8</span>
+<span class="n">uvcvideo</span><span class="w">               </span><span class="mi">81065</span><span class="w">  </span><span class="mi">0</span>
+<span class="n">arc4</span><span class="w">                   </span><span class="mi">12608</span><span class="w">  </span><span class="mi">2</span>
+<span class="n">videobuf2_vmalloc</span><span class="w">      </span><span class="mi">13216</span><span class="w">  </span><span class="mi">1</span><span class="w"> </span><span class="n">uvcvideo</span>
+<span class="n">intel_rapl</span><span class="w">             </span><span class="mi">18783</span><span class="w">  </span><span class="mi">0</span>
+<span class="n">iwldvm</span><span class="w">                </span><span class="mi">236430</span><span class="w">  </span><span class="mi">0</span>
+<span class="n">x86_pkg_temp_thermal</span><span class="w">    </span><span class="mi">14205</span><span class="w">  </span><span class="mi">0</span>
+<span class="n">intel_powerclamp</span><span class="w">       </span><span class="mi">18786</span><span class="w">  </span><span class="mi">0</span>
+<span class="n">btusb</span><span class="w">                  </span><span class="mi">32448</span><span class="w">  </span><span class="mi">0</span>
+<span class="n">videobuf2_memops</span><span class="w">       </span><span class="mi">13362</span><span class="w">  </span><span class="mi">1</span><span class="w"> </span><span class="n">videobuf2_vmalloc</span>
+<span class="n">videobuf2_core</span><span class="w">         </span><span class="mi">59104</span><span class="w">  </span><span class="mi">1</span><span class="w"> </span><span class="n">uvcvideo</span>
+<span class="n">v4l2_common</span><span class="w">            </span><span class="mi">15682</span><span class="w">  </span><span class="mi">1</span><span class="w"> </span><span class="n">videobuf2_core</span>
+<span class="n">mac80211</span><span class="w">              </span><span class="mi">660592</span><span class="w">  </span><span class="mi">1</span><span class="w"> </span><span class="n">iwldvm</span>
+<span class="n">coretemp</span><span class="w">               </span><span class="mi">13441</span><span class="w">  </span><span class="mi">0</span>
+<span class="n">videodev</span><span class="w">              </span><span class="mi">149725</span><span class="w">  </span><span class="mi">3</span><span class="w"> </span><span class="n">uvcvideo</span><span class="p">,</span><span class="n">v4l2_common</span><span class="p">,</span><span class="n">videobuf2_core</span>
+<span class="n">media</span><span class="w">                  </span><span class="mi">21963</span><span class="w">  </span><span class="mi">2</span><span class="w"> </span><span class="n">uvcvideo</span><span class="p">,</span><span class="n">videodev</span>
+<span class="n">bluetooth</span><span class="w">             </span><span class="mi">446190</span><span class="w">  </span><span class="mi">22</span><span class="w"> </span><span class="n">bnep</span><span class="p">,</span><span class="n">btusb</span><span class="p">,</span><span class="n">rfcomm</span>
+<span class="n">kvm_intel</span><span class="w">             </span><span class="mi">143592</span><span class="w">  </span><span class="mi">0</span>
+<span class="n">kvm</span><span class="w">                   </span><span class="mi">459835</span><span class="w">  </span><span class="mi">1</span><span class="w"> </span><span class="n">kvm_intel</span>
+<span class="n">snd_hda_codec_hdmi</span><span class="w">     </span><span class="mi">47547</span><span class="w">  </span><span class="mi">1</span>
+<span class="n">crct10dif_pclmul</span><span class="w">       </span><span class="mi">14307</span><span class="w">  </span><span class="mi">0</span>
+<span class="mi">6l</span><span class="n">owpan_iphc</span><span class="w">           </span><span class="mi">18702</span><span class="w">  </span><span class="mi">1</span><span class="w"> </span><span class="n">bluetooth</span>
+<span class="n">crc32_pclmul</span><span class="w">           </span><span class="mi">13133</span><span class="w">  </span><span class="mi">0</span>
+<span class="n">snd_hda_codec_conexant</span><span class="w">    </span><span class="mi">23064</span><span class="w">  </span><span class="mi">1</span>
+<span class="n">ghash_clmulni_intel</span><span class="w">    </span><span class="mi">13230</span><span class="w">  </span><span class="mi">0</span>
+<span class="n">snd_hda_codec_generic</span><span class="w">    </span><span class="mi">68914</span><span class="w">  </span><span class="mi">1</span><span class="w"> </span><span class="n">snd_hda_codec_conexant</span>
+<span class="n">aesni_intel</span><span class="w">           </span><span class="mi">152552</span><span class="w">  </span><span class="mi">10</span>
+<span class="n">snd_seq_midi</span><span class="w">           </span><span class="mi">13564</span><span class="w">  </span><span class="mi">0</span>
+<span class="n">snd_seq_midi_event</span><span class="w">     </span><span class="mi">14899</span><span class="w">  </span><span class="mi">1</span><span class="w"> </span><span class="n">snd_seq_midi</span>
+<span class="n">aes_x86_64</span><span class="w">             </span><span class="mi">17131</span><span class="w">  </span><span class="mi">1</span><span class="w"> </span><span class="n">aesni_intel</span>
+<span class="n">mei_me</span><span class="w">                 </span><span class="mi">19742</span><span class="w">  </span><span class="mi">0</span>
+<span class="n">lrw</span><span class="w">                    </span><span class="mi">13287</span><span class="w">  </span><span class="mi">1</span><span class="w"> </span><span class="n">aesni_intel</span>
+<span class="n">iwlwifi</span><span class="w">               </span><span class="mi">183038</span><span class="w">  </span><span class="mi">1</span><span class="w"> </span><span class="n">iwldvm</span>
+</code></pre></div>
+
+<p>These are the kernel modules that are loaded. Use <code>modinfo</code> to get more info about a module; If you want.</p>
+<p>If you need to add a module to your kernel (say a new driver for hardware) or remove it (uninstall a driver) you can use <code>rmmod</code> and <code>modprobe</code>.</p>
+<div class="highlight"><pre><span></span><code># rmmod iwlwifi
+</code></pre></div>
+
+<p>And this is for installing the modules:</p>
+<div class="highlight"><pre><span></span><code><span class="p">#</span><span class="w"> </span><span class="n">insmod</span><span class="w"> </span><span class="n">kernel</span><span class="o">/</span><span class="n">drivers</span><span class="o">/</span><span class="n">net</span><span class="o">/</span><span class="n">wireless</span><span class="o">/</span><span class="n">iwlwifi</span><span class="p">.</span><span class="n">ko</span>
+</code></pre></div>
+
+<p>But nobody uses <code>insmod</code> because it does not understand dependencies and you need to give it the whole path to the module file. Instead, use the <code>modprobe</code> command:</p>
+<div class="highlight"><pre><span></span><code># modprobe iwlwifi
+</code></pre></div>
+
+<blockquote>
+<p>you can use <code>-f</code> switch to FORCE <code>rmmod</code> to remove the module even if it is in use</p>
+</blockquote>
+<p>If you need to load some modules every time your system boots do one of the following:</p>
+<ol>
+<li>Add their name to this file <code>/etc/modules</code></li>
+<li>Add their config files to the <code>/etc/modprobe.d/</code></li>
+</ol>
+
+
+             
+ 
+            
+            
+            
+
+
+
+
+
+
+
+            <hr/>
+
+            <!-- show next and previous links -->
+            <table style="background: white; border: 0; font-size: 0.8em;"><tr>
+                
+                
+                
+                <td style="background: white; border: 0;">
+                            <a href="./prepare-your-lab.html">← Prepare your Lab</a>
+                </td>
+                <td style="background: white; border: 0;"><center ><a href="/archives.html">Chapter List</a></center></td>
+                <td style="background: white; border: 0; text-align: right;">
+                            <a href="./1012-boot-the-system.html">101.2 Boot the System →</a>
+                </td>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+            </tr></table>
+            
+            <hr />
+
+
+	<div class=comment>
+
+<div id="disqus_thread"></div>
+<script>
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://linux1st.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+	</div>
+        </div>
+        <section id="article-sidebar" class="span2">
+            <h4>Category</h4>
+            <a class="category-link" href="./categories.html#lpic1-ref">LPIC1</a>
+<h4>Contact</h4>
+<div id="sidebar-social-link">
+</div>
+            
+
+
+
+
+
+            
+
+
+
+
+
+        </section>
+</div>
+</article>
+<!-- Root element of PhotoSwipe. Must have class pswp. -->
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    <!-- Background of PhotoSwipe.
+         It's a separate element as animating opacity is faster than rgba(). -->
+    <div class="pswp__bg"></div>
+
+    <!-- Slides wrapper with overflow:hidden. -->
+    <div class="pswp__scroll-wrap">
+
+        <!-- Container that holds slides.
+            PhotoSwipe keeps only 3 of them in the DOM to save memory.
+            Don't modify these 3 pswp__item elements, data is added later on. -->
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <!-- Default (PhotoSwipeUI_Default) interface on top of sliding area. Can be changed. -->
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                <!--  Controls are self-explanatory. Order can be changed. -->
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <!-- Preloader demo https://codepen.io/dimsemenov/pen/yyBWoR -->
+                <!-- element will get class pswp__preloader--active when preloader is running -->
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                      <div class="pswp__preloader__cut">
+                        <div class="pswp__preloader__donut"></div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>                    </div>
+                    <div class="span1"></div>
+                </div>
+            </div>
+        </div>
+<footer>
+
+
+
+
+    <div id="fpowered">
+        Powered by: <a href="http://getpelican.com/" title="Pelican Home Page" target="_blank" rel="nofollow noopener noreferrer">Pelican</a>
+        Theme: <a href="https://elegant.oncrashreboot.com/" title="Theme Elegant Home Page" target="_blank" rel="nofollow noopener noreferrer">Elegant</a>
+    </div>
+</footer>            <script src="//code.jquery.com/jquery.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/twitter-bootstrap/2.3.2/js/bootstrap.min.js"></script>
+        <script src="./theme/js/elegant.prod.9e9d5ce754.js"></script>
+        <script>
+            function validateForm(query)
+            {
+                return (query.length > 0);
+            }
+        </script>
+
+    <script>
+    (function () {
+        if (window.location.hash.match(/^#comment-\d+$/)) {
+            $('#comment_thread').collapse('show');
+        }
+    })();
+    window.onhashchange=function(){
+        if (window.location.hash.match(/^#comment-\d+$/))
+            window.location.reload(true);
+    }
+    $('#comment_thread').on('shown', function () {
+        var link = document.getElementById('comment-accordion-toggle');
+        var old_innerHTML = link.innerHTML;
+        $(link).fadeOut(200, function() {
+            $(this).text('Click here to hide comments').fadeIn(200);
+        });
+        $('#comment_thread').on('hidden', function () {
+            $(link).fadeOut(200, function() {
+                $(this).text(old_innerHTML).fadeIn(200);
+            });
+        })
+    })
+</script>
+
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2093e14b119f43298282ffc988e3effd","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+    <!-- Theme: Elegant built for Pelican
+        License : MIT -->
+</html>

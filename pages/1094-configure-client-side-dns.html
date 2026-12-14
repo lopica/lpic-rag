@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="./theme/css/elegant.prod.9e9d5ce754.css" media="screen">
+        <link rel="stylesheet" type="text/css" href="./theme/css/custom.css" media="screen">
+
+        <link rel="dns-prefetch" href="//fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+
+        <meta name="author" content="Jadi" />
+
+        <meta property="og:type" content="article" />
+        <meta name="twitter:card" content="summary">
+
+<meta name="keywords" content="LPIC1, 102, LPIC1-102-500, LPIC1, " />
+
+<meta property="og:title" content="109.4 Configure client side DNS "/>
+<meta property="og:url" content="./1094-configure-client-side-dns.html" />
+<meta property="og:description" content="" />
+<meta property="og:site_name" content="lpic1book" />
+<meta property="og:article:author" content="Jadi" />
+<meta property="og:article:published_time" content="2010-12-03T10:20:00+01:00" />
+<meta name="twitter:title" content="109.4 Configure client side DNS ">
+<meta name="twitter:description" content="">
+
+        <title>109.4 Configure client side DNS  · lpic1book
+</title>
+
+
+
+        
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-4CZV14VZXW"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-4CZV14VZXW');
+        </script>
+        
+    </head>
+    <body>
+        <div id="content">
+            <div class="navbar navbar-static-top">
+                <div class="navbar-inner">
+                    <div class="container-fluid">
+                        <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </a>
+                        <a class="brand" href="./"><span class=site-name>lpic1book</span></a>
+                        <div class="nav-collapse collapse">
+                            <ul class="nav pull-right top-menu">
+                                <li >
+                                </li>
+                                <li ><a href="./">LPIC1 Book</a></li>
+                                <li ><a href="./">Home</a></li>
+                                <li ><a href="./support">Support/Donate</a></li>
+                                <li ><a href="./archives.html">Chapters</a></li>
+                                <li ><a href="./tags.html">Tags</a></li>
+                                <li><form action="https://www.google.com/search" method="get" target="_blank" class="navbar-search"> <input type="hidden" name="sitesearch" value="https://linux1st.com/"/><input type="text" class="search-query" placeholder="Search" name="q" id="tipue_search_input"></form></li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container-fluid">
+                <div class="row-fluid">
+                    <div class="span1"></div>
+                    <div class="span10">
+<article itemscope>
+<div class="row-fluid">
+    <header class="page-header span10 offset2">
+        <h1>
+            <a href="./1094-configure-client-side-dns.html">
+                109.4 Configure client side DNS
+            </a>
+        </h1>
+    </header>
+</div>
+
+<div class="row-fluid">
+        <div class="span8 offset2 article-content">
+            
+            <p><em>Weight: 2</em></p>
+<p>Candidates should be able to configure DNS on a client host.</p>
+<h3>Key Knowledge Areas</h3>
+<ul>
+<li>Query remote DNS servers.</li>
+<li>Configure local name resolution and use remote DNS servers.</li>
+<li>Modify the order in which name resolution is done.</li>
+<li>Debug errors related to name resolution</li>
+<li>Awareness of systemd-resolved</li>
+</ul>
+<h3>Terms and Utilities</h3>
+<ul>
+<li><code>/etc/hosts</code></li>
+<li><code>/etc/resolv.conf</code></li>
+<li><code>/etc/nsswitch.conf</code></li>
+<li><code>host</code></li>
+<li><code>dig</code></li>
+<li><code>getent</code></li>
+</ul>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/wUDhmSpr3lg?si=O1LCyXq_L4LmLn39" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+<h3>DNS</h3>
+<p>We already know a lot about Domain Name System; A service which translates domain names (say yahoo.com) to IP addresses (say 206.190.36.45). A DNS server is used when you ping a server using its domain name. You have seen the config files for DNS and should know that the actual DNS server which is being used by the computer can be checked / changed (temporarily) from <code>/etc/resolv.conf</code>:</p>
+<div class="highlight"><pre><span></span><code>$ cat /etc/resolv.conf
+# Generated by NetworkManager
+nameserver 192.168.1.1
+nameserver 4.2.2.4
+
+$ ping x.org
+PING x.org (131.252.210.176) 56(84) bytes of data.
+64 bytes from annarchy.freedesktop.org (131.252.210.176): icmp_seq=1 ttl=45 time=338 ms
+64 bytes from  annarchy.freedesktop.org (131.252.210.176): icmp_seq=2 ttl=45 time=333 ms
+^C
+--- x.org ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1000ms
+rtt min/avg/max/mdev = 333.088/335.612/338.136/2.524 ms
+</code></pre></div>
+
+<h3><code>host</code></h3>
+<p>This is a simple program to lookup DNS queries. This is a sample with no arguments:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>host<span class="w"> </span>kernel.org
+kernel.org<span class="w"> </span>has<span class="w"> </span>address<span class="w"> </span><span class="m">139</span>.178.84.217
+kernel.org<span class="w"> </span>has<span class="w"> </span>IPv6<span class="w"> </span>address<span class="w"> </span><span class="m">2604</span>:1380:4641:c500::1
+kernel.org<span class="w"> </span>mail<span class="w"> </span>is<span class="w"> </span>handled<span class="w"> </span>by<span class="w"> </span><span class="m">10</span><span class="w"> </span>smtp1.kernel.org.
+kernel.org<span class="w"> </span>mail<span class="w"> </span>is<span class="w"> </span>handled<span class="w"> </span>by<span class="w"> </span><span class="m">10</span><span class="w"> </span>smtp2.kernel.org.
+kernel.org<span class="w"> </span>mail<span class="w"> </span>is<span class="w"> </span>handled<span class="w"> </span>by<span class="w"> </span><span class="m">10</span><span class="w"> </span>smtp3.kernel.org.
+</code></pre></div>
+
+<p>As you can see, the <code>host</code> command returns all the records it can find for a specific domain. In this case it returns IPv4 (A), IPv6 (AAAA) and two Mail (MX) records.</p>
+<blockquote>
+<p>if you want to check only a specific record, you can provide it via <code>-t</code> swtich. So the <code>-t A</code> will only return back the IPv4 records.</p>
+</blockquote>
+<h3>dig</h3>
+<p>The <code>dig</code> tool is specifically build to query DNS servers. If you want to find out where x.org points to, you can do:</p>
+<div class="highlight"><pre><span></span><code>$ dig x.org
+
+; &lt;&lt;&gt;&gt; DiG 9.10.3-P4-RedHat-9.10.3-12.P4.fc23 &lt;&lt;&gt;&gt; x.org
+;; global options: +cmd
+;; Got answer:
+;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NOERROR, id: 7483
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 512
+;; QUESTION SECTION:
+;x.org.                IN    A
+
+;; ANSWER SECTION:
+x.org.            1625    IN    A    131.252.210.176
+
+;; Query time: 35 msec
+;; SERVER: 192.168.1.1#53(192.168.1.1)
+;; WHEN: Sun Apr 17 12:45:02 IRDT 2016
+;; MSG SIZE  rcvd: 50
+</code></pre></div>
+
+<p>As you can see, <code>dig</code> did an <strong>ip lookup</strong> for <code>x.org</code> and told me that its IP is 131.252.210.176. The <code>1625</code> is called the <strong>TTL</strong> or <em>Time To Live</em> and show how many seconds this answer will be considered valid in cache. This command also tells us which server is used to query the answer (last 4 lines) and when and how long it took.</p>
+<p>There is also a way to tell <code>dig</code> command what server it should use as the DNS vi <code>@&lt;DNS-SERVER&gt;</code>:</p>
+<div class="highlight"><pre><span></span><code>$ dig @8.8.8.8 google.com
+
+; &lt;&lt;&gt;&gt; DiG 9.10.3-P4-RedHat-9.10.3-12.P4.fc23 &lt;&lt;&gt;&gt; @8.8.8.8 google.com
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NOERROR, id: 24313
+;; flags: qr rd ra; QUERY: 1, ANSWER: 11, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 512
+;; QUESTION SECTION:
+;google.com.            IN    A
+
+;; ANSWER SECTION:
+google.com.        112    IN    A    173.194.32.133
+google.com.        112    IN    A    173.194.32.136
+google.com.        112    IN    A    173.194.32.132
+google.com.        112    IN    A    173.194.32.129
+google.com.        112    IN    A    173.194.32.137
+google.com.        112    IN    A    173.194.32.130
+google.com.        112    IN    A    173.194.32.134
+google.com.        112    IN    A    173.194.32.135
+google.com.        112    IN    A    173.194.32.128
+google.com.        112    IN    A    173.194.32.131
+google.com.        112    IN    A    173.194.32.142
+
+;; Query time: 238 msec
+;; SERVER: 8.8.8.8#53(8.8.8.8)
+;; WHEN: Sun Apr 17 13:03:38 IRDT 2016
+;; MSG SIZE  rcvd: 215
+</code></pre></div>
+
+<p>Here I have asked dig to use <code>8.8.8.8</code> as its DNS and query <code>google.com</code>. You can see that I've got more than one answer (actually much more than one answer). My computer can randomly contact any of those IPs to reach the <code>google.com</code>. In other words, google.com is using more than one server/IP and <code>8.8.8.8</code> provides all of them when queried for that domain.</p>
+<h3><code>/etc/hosts</code></h3>
+<p>This file contains IP addresses and their correspondive names. This is kind of an static name resolution on your computer. Let's have a look:</p>
+<div class="highlight"><pre><span></span><code>$ head /etc/hosts
+127.0.0.1    funlife localhost.localdomain    localhost clickadu.com
+::1    funlife localhost6.localdomain6    localhost6
+
+10.159.32.155 nsproxy
+172.16.12.134 linuxclass wonderland
+193.40.12.135 salma
+
+87.106.233.90 gratis.vps
+
+192.168.59.231 mass1
+</code></pre></div>
+
+<p>This file can be changed by root and will map some domain names (localhost, mass1, gratis.vps, ...) to some IP addresses. If I ping <em>mass1</em> on this computer.. lets see:</p>
+<div class="highlight"><pre><span></span><code>$ dig mass1
+
+; &lt;&lt;&gt;&gt; DiG 9.10.3-P4-RedHat-9.10.3-12.P4.fc23 &lt;&lt;&gt;&gt; mass1
+;; global options: +cmd
+;; Got answer:
+;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NXDOMAIN, id: 39464
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 512
+;; QUESTION SECTION:
+;mass1.                IN    A
+
+;; AUTHORITY SECTION:
+.            600    IN    SOA    a.root-servers.net. nstld.verisign-grs.com. 2016041700 1800 900 604800 86400
+
+;; Query time: 516 msec
+;; SERVER: 192.168.1.1#53(192.168.1.1)
+;; WHEN: Sun Apr 17 13:15:07 IRDT 2016
+;; MSG SIZE  rcvd: 109
+
+$ ping mass1
+PING mass1 (192.168.59.231) 56(84) bytes of data.
+From 85-15-16-103.shatel.ir (85.15.16.103) icmp_seq=1 Packet filtered
+From 85-15-16-103.shatel.ir (85.15.16.103) icmp_seq=2 Packet filtered
+</code></pre></div>
+
+<p>My computer pings 192.168.59.231 when I go for mass1 even when the DNS can not find this name because that is defined in <code>/etc/hosts</code>.</p>
+<h3>nsswitch</h3>
+<p>The <code>/etc/nsswitch.conf</code> file tells the system about the priority of lookups, password checks, .... Lets have a look to make it clear:</p>
+<div class="highlight"><pre><span></span><code>$ cat /etc/nsswitch.conf
+#
+# /etc/nsswitch.conf
+#
+# An example Name Service Switch config file. This file should be
+# sorted with the most-used services at the beginning.
+#
+# The entry &#39;[NOTFOUND=return]&#39; means that the search for an
+# entry should stop if the search in the previous entry turned
+# up nothing. Note that if the search failed due to some other reason
+# (like no NIS server responding) then the search continues with the
+# next entry.
+#
+# Valid entries include:
+#
+#    nisplus            Use NIS+ (NIS version 3)
+#    nis            Use NIS (NIS version 2), also called YP
+#    dns            Use DNS (Domain Name Service)
+#    files            Use the local files
+#    db            Use the local database (.db) files
+#    compat            Use NIS on compat mode
+#    hesiod            Use Hesiod for user lookups
+#    [NOTFOUND=return]    Stop searching if not found so far
+#
+
+# To use db, put the &quot;db&quot; in front of &quot;files&quot; for entries you want to be
+# looked up first in the databases
+#
+# Example:
+#passwd:    db files nisplus nis
+#shadow:    db files nisplus nis
+#group:     db files nisplus nis
+
+passwd:     files sss
+shadow:     files sss
+group:      files sss
+
+#hosts:     db files nisplus nis dns
+hosts:      files mdns4_minimal [NOTFOUND=return] dns myhostname mymachines
+
+# Example - obey only what nisplus tells us...
+#services:   nisplus [NOTFOUND=return] files
+#networks:   nisplus [NOTFOUND=return] files
+#protocols:  nisplus [NOTFOUND=return] files
+#rpc:        nisplus [NOTFOUND=return] files
+#ethers:     nisplus [NOTFOUND=return] files
+#netmasks:   nisplus [NOTFOUND=return] files
+
+bootparams: nisplus [NOTFOUND=return] files
+
+ethers:     files
+netmasks:   files
+networks:   files
+protocols:  files
+rpc:        files
+services:   files sss
+
+netgroup:   files sss
+
+publickey:  nisplus
+
+automount:  files sss
+aliases:    files nisplus
+</code></pre></div>
+
+<p>On the DNS line I have <code>hosts: files mdns4_minimal [NOTFOUND=return] dns myhostname mymachines</code>. This means when the system wants to find the IP address of a name, it first go for the <code>files</code> (/etc/hosts) and then for m<strong>dns</strong>4_minimal and then <strong>dns</strong> and so on. In this case if I add the <code>facebook.com</code> to my <code>/etc/hosts</code> like this:</p>
+<div class="highlight"><pre><span></span><code>127.0.0.1 facebook.com
+</code></pre></div>
+
+<p>And then point my browser to facebook.com, my computer will try to connect to the webserver on 127.0.0.1 instead of the real IP of Facebook.</p>
+<h3>getent</h3>
+<p>The <code>getent</code> command is a utility to get entries from Name Service Switch libraries (read /etc/nsswitch.conf). If you want to check what is the config of your hosts, you can do as follow.</p>
+<div class="highlight"><pre><span></span><code>$ getent hosts
+127.0.0.1       funlife localhost.localdomain localhost clickadu.com
+127.0.0.1       funlife localhost6.localdomain6 localhost6
+10.159.32.155   nsnproxy
+172.16.12.134   linuxclass wonderland
+193.40.12.135   salma
+87.106.233.90   gratisvps
+192.168.59.231  mass1
+192.168.59.232  mass2
+192.168.59.233  mass3
+192.168.59.234  mass4
+192.168.59.235  mass5
+192.168.59.236  mass6
+192.168.59.237  mass7
+192.168.59.238  mass8
+192.168.59.239  mass9
+127.0.0.1       frctlstartupfailure localtodoer localdeliv
+127.0.0.1       frctlmeth
+</code></pre></div>
+
+<h3><code>systemd-resolved</code></h3>
+<p>It should be noted that the <code>systemd</code> provides a DNS called <code>systemd-resolved</code>. It listens for DNS requests on <code>127.0.0.53</code> and answers back after consulgint the <code>/etc/systemd/resolv.conf</code> or <code>/etc/resolv.conf</code>.</p>
+<p>Read more <a href="https://wiki.archlinux.org/title/Systemd-resolved">Here</a> about <code>systemd-resolved</code>.</p>
+
+
+             
+ 
+            
+            
+            
+
+
+
+
+
+
+
+            <hr/>
+
+            <!-- show next and previous links -->
+            <table style="background: white; border: 0; font-size: 0.8em;"><tr>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <td style="background: white; border: 0;">
+                            <a href="./1093-basic-network-troubleshooting.html">← 109.3 Basic network troubleshooting</a>
+                </td>
+                <td style="background: white; border: 0;"><center ><a href="/archives.html">Chapter List</a></center></td>
+                <td style="background: white; border: 0; text-align: right;">
+                            <a href="./1101-perform-security-administration-tasks.html">110.1 Perform security administration tasks →</a>
+                </td>
+                
+                
+                
+            </tr></table>
+            
+            <hr />
+
+
+	<div class=comment>
+
+<div id="disqus_thread"></div>
+<script>
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://linux1st.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+	</div>
+        </div>
+        <section id="article-sidebar" class="span2">
+            <h4>Category</h4>
+            <a class="category-link" href="./categories.html#lpic1-ref">LPIC1</a>
+            <h4>Tags</h4>
+            <ul class="list-of-tags tags-in-article">
+                <li><a href="./tags.html#102-ref">102
+                    <span class="superscript">20</span>
+</a></li>
+                <li><a href="./tags.html#lpic1-ref">LPIC1
+                    <span class="superscript">42</span>
+</a></li>
+                <li><a href="./tags.html#lpic1-102-500-ref">LPIC1-102-500
+                    <span class="superscript">20</span>
+</a></li>
+            </ul>
+<h4>Contact</h4>
+<div id="sidebar-social-link">
+</div>
+            
+
+
+
+
+
+            
+
+
+
+
+
+        </section>
+</div>
+</article>
+<!-- Root element of PhotoSwipe. Must have class pswp. -->
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    <!-- Background of PhotoSwipe.
+         It's a separate element as animating opacity is faster than rgba(). -->
+    <div class="pswp__bg"></div>
+
+    <!-- Slides wrapper with overflow:hidden. -->
+    <div class="pswp__scroll-wrap">
+
+        <!-- Container that holds slides.
+            PhotoSwipe keeps only 3 of them in the DOM to save memory.
+            Don't modify these 3 pswp__item elements, data is added later on. -->
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <!-- Default (PhotoSwipeUI_Default) interface on top of sliding area. Can be changed. -->
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                <!--  Controls are self-explanatory. Order can be changed. -->
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <!-- Preloader demo https://codepen.io/dimsemenov/pen/yyBWoR -->
+                <!-- element will get class pswp__preloader--active when preloader is running -->
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                      <div class="pswp__preloader__cut">
+                        <div class="pswp__preloader__donut"></div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>                    </div>
+                    <div class="span1"></div>
+                </div>
+            </div>
+        </div>
+<footer>
+
+
+
+
+    <div id="fpowered">
+        Powered by: <a href="http://getpelican.com/" title="Pelican Home Page" target="_blank" rel="nofollow noopener noreferrer">Pelican</a>
+        Theme: <a href="https://elegant.oncrashreboot.com/" title="Theme Elegant Home Page" target="_blank" rel="nofollow noopener noreferrer">Elegant</a>
+    </div>
+</footer>            <script src="//code.jquery.com/jquery.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/twitter-bootstrap/2.3.2/js/bootstrap.min.js"></script>
+        <script src="./theme/js/elegant.prod.9e9d5ce754.js"></script>
+        <script>
+            function validateForm(query)
+            {
+                return (query.length > 0);
+            }
+        </script>
+
+    <script>
+    (function () {
+        if (window.location.hash.match(/^#comment-\d+$/)) {
+            $('#comment_thread').collapse('show');
+        }
+    })();
+    window.onhashchange=function(){
+        if (window.location.hash.match(/^#comment-\d+$/))
+            window.location.reload(true);
+    }
+    $('#comment_thread').on('shown', function () {
+        var link = document.getElementById('comment-accordion-toggle');
+        var old_innerHTML = link.innerHTML;
+        $(link).fadeOut(200, function() {
+            $(this).text('Click here to hide comments').fadeIn(200);
+        });
+        $('#comment_thread').on('hidden', function () {
+            $(link).fadeOut(200, function() {
+                $(this).text(old_innerHTML).fadeIn(200);
+            });
+        })
+    })
+</script>
+
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2093e14b119f43298282ffc988e3effd","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+    <!-- Theme: Elegant built for Pelican
+        License : MIT -->
+</html>

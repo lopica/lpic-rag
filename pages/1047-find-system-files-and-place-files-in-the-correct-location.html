@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="./theme/css/elegant.prod.9e9d5ce754.css" media="screen">
+        <link rel="stylesheet" type="text/css" href="./theme/css/custom.css" media="screen">
+
+        <link rel="dns-prefetch" href="//fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+
+        <meta name="author" content="Jadi" />
+
+        <meta property="og:type" content="article" />
+        <meta name="twitter:card" content="summary">
+
+<meta name="keywords" content="LPIC1, 101, LPIC1-101-500, LPIC1, " />
+
+<meta property="og:title" content="104.7 Find system files and place files in the correct location "/>
+<meta property="og:url" content="./1047-find-system-files-and-place-files-in-the-correct-location.html" />
+<meta property="og:description" content="" />
+<meta property="og:site_name" content="lpic1book" />
+<meta property="og:article:author" content="Jadi" />
+<meta property="og:article:published_time" content="2010-12-03T10:20:00+01:00" />
+<meta name="twitter:title" content="104.7 Find system files and place files in the correct location ">
+<meta name="twitter:description" content="">
+
+        <title>104.7 Find system files and place files in the correct location  · lpic1book
+</title>
+
+
+
+        
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-4CZV14VZXW"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-4CZV14VZXW');
+        </script>
+        
+    </head>
+    <body>
+        <div id="content">
+            <div class="navbar navbar-static-top">
+                <div class="navbar-inner">
+                    <div class="container-fluid">
+                        <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </a>
+                        <a class="brand" href="./"><span class=site-name>lpic1book</span></a>
+                        <div class="nav-collapse collapse">
+                            <ul class="nav pull-right top-menu">
+                                <li >
+                                </li>
+                                <li ><a href="./">LPIC1 Book</a></li>
+                                <li ><a href="./">Home</a></li>
+                                <li ><a href="./support">Support/Donate</a></li>
+                                <li ><a href="./archives.html">Chapters</a></li>
+                                <li ><a href="./tags.html">Tags</a></li>
+                                <li><form action="https://www.google.com/search" method="get" target="_blank" class="navbar-search"> <input type="hidden" name="sitesearch" value="https://linux1st.com/"/><input type="text" class="search-query" placeholder="Search" name="q" id="tipue_search_input"></form></li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container-fluid">
+                <div class="row-fluid">
+                    <div class="span1"></div>
+                    <div class="span10">
+<article itemscope>
+<div class="row-fluid">
+    <header class="page-header span10 offset2">
+        <h1>
+            <a href="./1047-find-system-files-and-place-files-in-the-correct-location.html">
+                104.7 Find system files and place files in the correct location
+            </a>
+        </h1>
+    </header>
+</div>
+
+<div class="row-fluid">
+        <div class="span8 offset2 article-content">
+            
+            <p><em>Weight: 2</em></p>
+<p>Candidates should be thoroughly familiar with the <strong>Filesystem Hierarchy Standard (FHS)</strong>, including typical file locations and directory classifications.</p>
+<h3>Key Knowledge Areas</h3>
+<ul>
+<li>Understand the correct locations of files under the FHS.</li>
+<li>Find files and commands on a Linux system.</li>
+<li>
+<p>Know the location and purpose of important file and directories as defined in the FHS.</p>
+</li>
+<li>
+<p><code>find</code></p>
+</li>
+<li><code>locate</code></li>
+<li><code>updatedb</code></li>
+<li><code>whereis</code></li>
+<li><code>which</code></li>
+<li><code>type</code></li>
+<li><code>/etc/updatedb.conf</code></li>
+</ul>
+<h2>FHS</h2>
+<p>Filesystem Hierarchy Standard (FHS) is a document describing the Linux/Unix file hierarchy. It is very useful to know these because it lets you easily find what you are looking for as a system admin.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">directory</th>
+<th style="text-align: left;">usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">/</td>
+<td style="text-align: left;">Primary hierarchy root and root directory of the entire file system hierarchy</td>
+</tr>
+<tr>
+<td style="text-align: center;">/bin</td>
+<td style="text-align: left;">Essential command binaries</td>
+</tr>
+<tr>
+<td style="text-align: center;">/boot</td>
+<td style="text-align: left;">Static files of the boot loader</td>
+</tr>
+<tr>
+<td style="text-align: center;">/dev</td>
+<td style="text-align: left;">Device files</td>
+</tr>
+<tr>
+<td style="text-align: center;">/etc</td>
+<td style="text-align: left;">Host-specific system configuration</td>
+</tr>
+<tr>
+<td style="text-align: center;">/lib</td>
+<td style="text-align: left;">Essential shared libraries and kernel modules</td>
+</tr>
+<tr>
+<td style="text-align: center;">/media</td>
+<td style="text-align: left;">Mount point for removable media</td>
+</tr>
+<tr>
+<td style="text-align: center;">/mnt</td>
+<td style="text-align: left;">Mount point for mounting a filesystem temporarily</td>
+</tr>
+<tr>
+<td style="text-align: center;">/opt</td>
+<td style="text-align: left;">Add-on application software packages</td>
+</tr>
+<tr>
+<td style="text-align: center;">/sbin</td>
+<td style="text-align: left;">Essential system binaries</td>
+</tr>
+<tr>
+<td style="text-align: center;">/srv</td>
+<td style="text-align: left;">Data for services provided by this system</td>
+</tr>
+<tr>
+<td style="text-align: center;">/tmp</td>
+<td style="text-align: left;">Temporary files</td>
+</tr>
+<tr>
+<td style="text-align: center;">/usr</td>
+<td style="text-align: left;">Secondary hierarchy</td>
+</tr>
+<tr>
+<td style="text-align: center;">/var</td>
+<td style="text-align: left;">Variable data</td>
+</tr>
+<tr>
+<td style="text-align: center;">/home</td>
+<td style="text-align: left;">User home directories (optional)</td>
+</tr>
+<tr>
+<td style="text-align: center;">/lib</td>
+<td style="text-align: left;">Alternate format essential shared libraries (optional)</td>
+</tr>
+<tr>
+<td style="text-align: center;">/root</td>
+<td style="text-align: left;">Home directory for the root user (optional)</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<p>The <code>/usr</code> is the second level of the hierarchy. It containins shareable, read-only data. It can be shared between systems, although present practice does not often do this.</p>
+<p>The <code>/var</code> filesystem contains variable data files, including spool directories and files, administrative and logging data, and transient and temporary files. Some portions of /var are not shareable between different systems, but others, such as /var/mail, /var/cache/man, /var/cache/fonts, and /var/spool/news, may be shared.</p>
+<h2>Path</h2>
+<p>A general linux install has a lot of files; 741341 files in my case. So how the shell finds and runs a command? This is done by a variable called PATH:</p>
+<div class="highlight"><pre><span></span><code>$ echo $PATH
+/home/jadi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games;/home/jadi/bin/
+</code></pre></div>
+
+<p>And for the root user:</p>
+<div class="highlight"><pre><span></span><code># echo $PATH
+/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+</code></pre></div>
+
+<p>As you can see, this is the list of directories separated with colon. Obviously you can change your path with <code>export PATH=$PATH:/usr/new/dir</code> or put this in <code>.bashrc</code> to make it permanent.</p>
+<h2>Locating files</h2>
+<h3><code>which</code>, <code>type</code> and <code>whereis</code></h3>
+<p>The <code>which</code> command shows the first appearance of the command given in the path. In other words the  <code>which mkfs</code> will tell you what will be run if you issue this <code>mkfs</code> command.</p>
+<div class="highlight"><pre><span></span><code>$ which mkfs
+/usr/bin/mkfs
+jadi@ubuntuserver:~$ which ping
+/usr/bin/ping
+jadi@ubuntuserver:~$ which -a ping
+/usr/bin/ping
+/bin/ping
+</code></pre></div>
+
+<blockquote>
+<p>use the <code>-a</code> switch to show all appearance in the path and not only the first one.</p>
+</blockquote>
+<p>But where is the <code>cd</code> command?</p>
+<div class="highlight"><pre><span></span><code><span class="nx">jadi</span><span class="err">@</span><span class="nx">ubuntuserver</span><span class="p">:</span><span class="o">~</span><span class="err">$</span><span class="w"> </span><span class="nx">which</span><span class="w"> </span><span class="nx">cd</span>
+<span class="nx">jadi</span><span class="err">@</span><span class="nx">ubuntuserver</span><span class="p">:</span><span class="o">~</span><span class="err">$</span><span class="w"> </span><span class="k">type</span><span class="w"> </span><span class="nx">cd</span>
+<span class="nx">cd</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="nx">shell</span><span class="w"> </span><span class="nx">builtin</span>
+</code></pre></div>
+
+<p>As you can see, <code>which</code> did not find anything for <code>cd</code>, so we tried it with <code>type</code> to see what the h**l it is.</p>
+<div class="highlight"><pre><span></span><code>$ type type
+type is a shell builtin
+$ type for
+for is a shell keyword
+$ type mkfs
+mkfs is /sbin/mkfs
+$ type chert
+bash: type: chert: not found
+</code></pre></div>
+
+<p>The <code>type</code> command is more general than <code>which</code> and also understand and shows the <em>bash keywords</em>.</p>
+<p>Another useful command in this category is <code>whereis</code>. Unlike <code>which</code>, <code>whereis</code> shows man pages and source codes of programs alongside their binary location.</p>
+<div class="highlight"><pre><span></span><code>$ whereis mkfs
+mkfs: /usr/sbin/mkfs /usr/share/man/man8/mkfs.8.gz
+</code></pre></div>
+
+<blockquote>
+<p>tip: there is also a <code>whatis</code> command, try it.</p>
+</blockquote>
+<h3>find</h3>
+<p>We have already seen this command in <a href="/1037-search-text-files-using-regular-expressions.html">chapter 103.7</a> but let's see a couple of new switches.</p>
+<ul>
+<li>The <code>-user</code> and <code>-group</code> specifies a specific user &amp; group</li>
+<li>The <code>-maxdepth</code> tells the find how deep it should go into the directories.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>$ find /tmp/ -maxdepth 1 -user jadi | head
+/tmp/1
+/tmp/2
+</code></pre></div>
+
+<p>Or even find the files not belonging to any user/group with <code>-nouser</code> and <code>-nogroup</code>.</p>
+<blockquote>
+<p>Like other <em>tests</em>, you can add a <code>!</code> just before any phrase to negate it. So this will find files <strong>not belonging</strong> to jadi: <code>find . ! -user jadi</code></p>
+</blockquote>
+<p>It is also very common to use for files with specific strings in their names:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>find<span class="w"> </span>/etc<span class="w"> </span>-iname<span class="w"> </span><span class="s2">&quot;*vmware*&quot;</span>
+/etc/vmware-tools
+/etc/vmware-tools/scripts/vmware
+</code></pre></div>
+
+<h3>locate &amp; updatedb</h3>
+<p>You tries <code>find</code> and loved it but there is an issue with it: it does a live active search! This can slow down your system or push too much pressure on your hard or on larger file systems take too long. To solve this, there is a faster command:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>locate<span class="w"> </span>networking
+/etc/cloud/cloud.cfg.d/subiquity-disable-cloudinit-networking.cfg
+/snap/core20/1408/usr/lib/python3/dist-packages/cloudinit/distros/networking.py
+/snap/core20/1408/usr/lib/python3/dist-packages/cloudinit/distros/__pycache__/networking.cpython-38.pyc
+/snap/core20/1826/usr/lib/python3/dist-packages/cloudinit/distros/networking.py
+/snap/core20/1826/usr/lib/python3/dist-packages/cloudinit/distros/__pycache__/networking.cpython-38.pyc
+/usr/lib/python3/dist-packages/cloudinit/distros/networking.py
+/usr/lib/python3/dist-packages/cloudinit/distros/__pycache__/networking.cpython-310.pyc
+/usr/lib/python3/dist-packages/sos/report/plugins/networking.py
+/usr/lib/python3/dist-packages/sos/report/plugins/__pycache__/networking.cpython-310.pyc
+</code></pre></div>
+
+<p>And it is fast:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span><span class="nb">time</span><span class="w"> </span>locate<span class="w"> </span>kernel<span class="w"> </span>/<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+<span class="m">16989</span>
+
+real<span class="w">    </span>0m0.091s
+user<span class="w">    </span>0m0.094s
+sys<span class="w"> </span>0m0.034s
+</code></pre></div>
+
+<p>This is fast because its data comes from a database created with <code>updatedb</code> (its package is called <code>plocate</code> on debian). Usually this command runs automatically (with a cronjob) on a daily basis. Its configuration file is <code>/etc/updatedb.conf</code> or <code>/etc/sysconfig/locate</code>:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>cat<span class="w"> </span>/etc/updatedb.conf
+<span class="nv">PRUNE_BIND_MOUNTS</span><span class="o">=</span><span class="s2">&quot;yes&quot;</span>
+<span class="c1"># PRUNENAMES=&quot;.git .bzr .hg .svn&quot;</span>
+<span class="nv">PRUNEPATHS</span><span class="o">=</span><span class="s2">&quot;/tmp /var/spool /media /home/.ecryptfs&quot;</span>
+<span class="nv">PRUNEFS</span><span class="o">=</span><span class="s2">&quot;NFS nfs nfs4 rpc_pipefs afs binfmt_misc proc smbfs autofs iso9660 ncpfs coda devpts ftpfs devfs mfs shfs sysfs cifs lustre tmpfs usbfs udf fuse.glusterfs fuse.sshfs curlftpfs ecryptfs fusesmb devtmpfs&quot;</span>
+</code></pre></div>
+
+<p>You can update the  db by running <code>updatedb</code> as root. </p>
+
+
+             
+ 
+            
+            
+            
+
+
+
+
+
+
+
+            <hr/>
+
+            <!-- show next and previous links -->
+            <table style="background: white; border: 0; font-size: 0.8em;"><tr>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <td style="background: white; border: 0;">
+                            <a href="./1046-create-and-change-hard-and-symbolic-links.html">← 104.6 Create and change hard and symbolic links</a>
+                </td>
+                <td style="background: white; border: 0;"><center ><a href="/archives.html">Chapter List</a></center></td>
+                <td style="background: white; border: 0; text-align: right;">
+                            <a href="./1051-customize-and-use-the-shell-environment.html">105.1 Customize and use the shell environment →</a>
+                </td>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+            </tr></table>
+            
+            <hr />
+
+
+	<div class=comment>
+
+<div id="disqus_thread"></div>
+<script>
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://linux1st.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+	</div>
+        </div>
+        <section id="article-sidebar" class="span2">
+            <h4>Category</h4>
+            <a class="category-link" href="./categories.html#lpic1-ref">LPIC1</a>
+            <h4>Tags</h4>
+            <ul class="list-of-tags tags-in-article">
+                <li><a href="./tags.html#101-ref">101
+                    <span class="superscript">19</span>
+</a></li>
+                <li><a href="./tags.html#lpic1-ref">LPIC1
+                    <span class="superscript">42</span>
+</a></li>
+                <li><a href="./tags.html#lpic1-101-500-ref">LPIC1-101-500
+                    <span class="superscript">22</span>
+</a></li>
+            </ul>
+<h4>Contact</h4>
+<div id="sidebar-social-link">
+</div>
+            
+
+
+
+
+
+            
+
+
+
+
+
+        </section>
+</div>
+</article>
+<!-- Root element of PhotoSwipe. Must have class pswp. -->
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    <!-- Background of PhotoSwipe.
+         It's a separate element as animating opacity is faster than rgba(). -->
+    <div class="pswp__bg"></div>
+
+    <!-- Slides wrapper with overflow:hidden. -->
+    <div class="pswp__scroll-wrap">
+
+        <!-- Container that holds slides.
+            PhotoSwipe keeps only 3 of them in the DOM to save memory.
+            Don't modify these 3 pswp__item elements, data is added later on. -->
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <!-- Default (PhotoSwipeUI_Default) interface on top of sliding area. Can be changed. -->
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                <!--  Controls are self-explanatory. Order can be changed. -->
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <!-- Preloader demo https://codepen.io/dimsemenov/pen/yyBWoR -->
+                <!-- element will get class pswp__preloader--active when preloader is running -->
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                      <div class="pswp__preloader__cut">
+                        <div class="pswp__preloader__donut"></div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>                    </div>
+                    <div class="span1"></div>
+                </div>
+            </div>
+        </div>
+<footer>
+
+
+
+
+    <div id="fpowered">
+        Powered by: <a href="http://getpelican.com/" title="Pelican Home Page" target="_blank" rel="nofollow noopener noreferrer">Pelican</a>
+        Theme: <a href="https://elegant.oncrashreboot.com/" title="Theme Elegant Home Page" target="_blank" rel="nofollow noopener noreferrer">Elegant</a>
+    </div>
+</footer>            <script src="//code.jquery.com/jquery.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/twitter-bootstrap/2.3.2/js/bootstrap.min.js"></script>
+        <script src="./theme/js/elegant.prod.9e9d5ce754.js"></script>
+        <script>
+            function validateForm(query)
+            {
+                return (query.length > 0);
+            }
+        </script>
+
+    <script>
+    (function () {
+        if (window.location.hash.match(/^#comment-\d+$/)) {
+            $('#comment_thread').collapse('show');
+        }
+    })();
+    window.onhashchange=function(){
+        if (window.location.hash.match(/^#comment-\d+$/))
+            window.location.reload(true);
+    }
+    $('#comment_thread').on('shown', function () {
+        var link = document.getElementById('comment-accordion-toggle');
+        var old_innerHTML = link.innerHTML;
+        $(link).fadeOut(200, function() {
+            $(this).text('Click here to hide comments').fadeIn(200);
+        });
+        $('#comment_thread').on('hidden', function () {
+            $(link).fadeOut(200, function() {
+                $(this).text(old_innerHTML).fadeIn(200);
+            });
+        })
+    })
+</script>
+
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2093e14b119f43298282ffc988e3effd","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+    <!-- Theme: Elegant built for Pelican
+        License : MIT -->
+</html>

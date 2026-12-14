@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="./theme/css/elegant.prod.9e9d5ce754.css" media="screen">
+        <link rel="stylesheet" type="text/css" href="./theme/css/custom.css" media="screen">
+
+        <link rel="dns-prefetch" href="//fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+
+        <meta name="author" content="Jadi" />
+
+        <meta property="og:type" content="article" />
+        <meta name="twitter:card" content="summary">
+
+<meta name="keywords" content="LPIC1, 101, LPIC1-101-500, LPIC1, " />
+
+<meta property="og:title" content="103.8 Basic file editing "/>
+<meta property="og:url" content="./1038-basic-file-editing.html" />
+<meta property="og:description" content="" />
+<meta property="og:site_name" content="lpic1book" />
+<meta property="og:article:author" content="Jadi" />
+<meta property="og:article:published_time" content="2010-12-03T10:20:00+01:00" />
+<meta name="twitter:title" content="103.8 Basic file editing ">
+<meta name="twitter:description" content="">
+
+        <title>103.8 Basic file editing  · lpic1book
+</title>
+
+
+
+        
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-4CZV14VZXW"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-4CZV14VZXW');
+        </script>
+        
+    </head>
+    <body>
+        <div id="content">
+            <div class="navbar navbar-static-top">
+                <div class="navbar-inner">
+                    <div class="container-fluid">
+                        <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </a>
+                        <a class="brand" href="./"><span class=site-name>lpic1book</span></a>
+                        <div class="nav-collapse collapse">
+                            <ul class="nav pull-right top-menu">
+                                <li >
+                                </li>
+                                <li ><a href="./">LPIC1 Book</a></li>
+                                <li ><a href="./">Home</a></li>
+                                <li ><a href="./support">Support/Donate</a></li>
+                                <li ><a href="./archives.html">Chapters</a></li>
+                                <li ><a href="./tags.html">Tags</a></li>
+                                <li><form action="https://www.google.com/search" method="get" target="_blank" class="navbar-search"> <input type="hidden" name="sitesearch" value="https://linux1st.com/"/><input type="text" class="search-query" placeholder="Search" name="q" id="tipue_search_input"></form></li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container-fluid">
+                <div class="row-fluid">
+                    <div class="span1"></div>
+                    <div class="span10">
+<article itemscope>
+<div class="row-fluid">
+    <header class="page-header span10 offset2">
+        <h1>
+            <a href="./1038-basic-file-editing.html">
+                103.8 Basic file editing
+            </a>
+        </h1>
+    </header>
+</div>
+
+<div class="row-fluid">
+        <div class="span8 offset2 article-content">
+            
+            <p><em>Weight: 3</em></p>
+<p>Candidates should be able to edit text files using vi. This objective includes vi navigation, vi modes, inserting, editing, deleting, copying and finding text. It also includes awareness of other common editors and setting the default editor.</p>
+<h3>Objectives</h3>
+<ul>
+<li>Navigate a document using vi.</li>
+<li>Understand and use vi modes.</li>
+<li>Insert, edit, delete, copy and find text in vi.</li>
+<li>Awareness of Emacs, nano and vim.</li>
+<li>
+<p>Configure the standard editor.</p>
+</li>
+<li>
+<p>vi</p>
+</li>
+<li>/, ?</li>
+<li>h,j,k,l</li>
+<li>i, o, a</li>
+<li>d, p, y, dd, yy</li>
+<li>ZZ, :w!, :q!</li>
+<li>EDITOR</li>
+</ul>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/7S5RaX1OsTE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+<h3>Introduction</h3>
+<p>As any other tool, we have a wide range of selection when it comes to text editors. One of the most common and super powerful choices is the <code>vi</code> editor. It is pre-installed on all major Linux distributions and you can be sure that knowing it, will let you edit your files on all environments, let it be a remote server over SSH or a coding environment on your desktop machine or a CyberDeck machine with a minimal keyboard. Its only <em>drawback</em> might be its kind of slow learning curve but I'm sure after a 1 hour session with it, you will manage to find your way in <code>vi</code>.</p>
+<p>There is an <em>Improved</em> version of <code>vi</code> which is called <em>VIMproved</em> or <code>vim</code>. Sometimes thats what you will find on your system and sometimes the <code>vi</code> command is aliased or linked to <code>vim</code>. Lets check this on our system (Ubuntu 22.04):</p>
+<div class="highlight"><pre><span></span><code><span class="n">jadi</span><span class="err">@</span><span class="n">funlife</span><span class="p">:</span><span class="o">~$</span><span class="w"> </span><span class="n">whatis</span><span class="w"> </span><span class="n">vi</span>
+<span class="n">vi</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w">               </span><span class="o">-</span><span class="w"> </span><span class="n">Vi</span><span class="w"> </span><span class="n">IMproved</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">programmer</span><span class="s1">&#39;s text editor</span>
+<span class="n">jadi</span><span class="err">@</span><span class="n">funlife</span><span class="p">:</span><span class="o">~$</span><span class="w"> </span><span class="n">whereis</span><span class="w"> </span><span class="n">vi</span>
+<span class="n">vi</span><span class="p">:</span><span class="w"> </span><span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">bin</span><span class="o">/</span><span class="n">vi</span><span class="w"> </span><span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">share</span><span class="o">/</span><span class="n">man</span><span class="o">/</span><span class="n">man1</span><span class="o">/</span><span class="n">vi</span><span class="o">.</span><span class="mf">1.</span><span class="n">gz</span>
+<span class="n">jadi</span><span class="err">@</span><span class="n">funlife</span><span class="p">:</span><span class="o">~$</span><span class="w"> </span><span class="n">whatis</span><span class="w"> </span><span class="n">vim</span>
+<span class="n">vim</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w">              </span><span class="o">-</span><span class="w"> </span><span class="n">Vi</span><span class="w"> </span><span class="n">IMproved</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">programmer</span><span class="s1">&#39;s text editor</span>
+<span class="n">jadi</span><span class="err">@</span><span class="n">funlife</span><span class="p">:</span><span class="o">~$</span><span class="w"> </span><span class="n">whereis</span><span class="w"> </span><span class="n">vim</span>
+<span class="n">vim</span><span class="p">:</span><span class="w"> </span><span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">bin</span><span class="o">/</span><span class="n">vim</span><span class="w"> </span><span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">vim</span><span class="w"> </span><span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">share</span><span class="o">/</span><span class="n">vim</span><span class="w"> </span><span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">share</span><span class="o">/</span><span class="n">man</span><span class="o">/</span><span class="n">man1</span><span class="o">/</span><span class="n">vim</span><span class="o">.</span><span class="mf">1.</span><span class="n">gz</span>
+<span class="n">jadi</span><span class="err">@</span><span class="n">funlife</span><span class="p">:</span><span class="o">~$</span><span class="w"> </span><span class="n">vi</span><span class="w"> </span><span class="o">--</span><span class="n">version</span>
+<span class="n">VIM</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Vi</span><span class="w"> </span><span class="n">IMproved</span><span class="w"> </span><span class="mf">9.0</span><span class="w"> </span><span class="p">(</span><span class="mi">2022</span><span class="w"> </span><span class="n">Jun</span><span class="w"> </span><span class="mi">28</span><span class="p">,</span><span class="w"> </span><span class="n">compiled</span><span class="w"> </span><span class="n">Aug</span><span class="w"> </span><span class="mi">23</span><span class="w"> </span><span class="mi">2022</span><span class="w"> </span><span class="mi">20</span><span class="p">:</span><span class="mi">18</span><span class="p">:</span><span class="mi">58</span><span class="p">)</span>
+<span class="n">Included</span><span class="w"> </span><span class="n">patches</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="o">-</span><span class="mi">242</span>
+<span class="n">Modified</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="n">team</span><span class="o">+</span><span class="n">vim</span><span class="err">@</span><span class="n">tracker</span><span class="o">.</span><span class="n">debian</span><span class="o">.</span><span class="n">org</span>
+<span class="n">Compiled</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="n">team</span><span class="o">+</span><span class="n">vim</span><span class="err">@</span><span class="n">tracker</span><span class="o">.</span><span class="n">debian</span><span class="o">.</span><span class="n">org</span>
+<span class="n">Huge</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="n">without</span><span class="w"> </span><span class="n">GUI</span><span class="o">.</span><span class="w">  </span><span class="n">Features</span><span class="w"> </span><span class="n">included</span><span class="w"> </span><span class="p">(</span><span class="o">+</span><span class="p">)</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="p">):</span>
+<span class="o">+</span><span class="n">acl</span><span class="w">               </span><span class="o">+</span><span class="n">file_in_path</span><span class="w">      </span><span class="o">+</span><span class="n">mouse_urxvt</span><span class="w">       </span><span class="o">-</span><span class="n">tag_any_white</span>
+<span class="o">+</span><span class="n">arabic</span><span class="w">            </span><span class="o">+</span><span class="n">find_in_path</span><span class="w">      </span><span class="o">+</span><span class="n">mouse_xterm</span><span class="w">       </span><span class="o">-</span><span class="n">tcl</span>
+<span class="o">+</span><span class="n">autocmd</span><span class="w">           </span><span class="o">+</span><span class="nb nb-Type">float</span><span class="w">             </span><span class="o">+</span><span class="n">multi_byte</span><span class="w">        </span><span class="o">+</span><span class="n">termguicolors</span>
+<span class="o">+</span><span class="n">autochdir</span><span class="w">         </span><span class="o">+</span><span class="n">folding</span><span class="w">           </span><span class="o">+</span><span class="n">multi_lang</span><span class="w">        </span><span class="o">+</span><span class="n">terminal</span>
+<span class="o">-</span><span class="n">autoservername</span><span class="w">    </span><span class="o">-</span><span class="n">footer</span><span class="w">            </span><span class="o">-</span><span class="n">mzscheme</span><span class="w">          </span><span class="o">+</span><span class="n">terminfo</span>
+<span class="o">-</span><span class="n">balloon_eval</span><span class="w">      </span><span class="o">+</span><span class="n">fork</span><span class="p">()</span><span class="w">            </span><span class="o">+</span><span class="n">netbeans_intg</span><span class="w">     </span><span class="o">+</span><span class="n">termresponse</span>
+<span class="o">+</span><span class="n">balloon_eval_term</span><span class="w"> </span><span class="o">+</span><span class="n">gettext</span><span class="w">           </span><span class="o">+</span><span class="n">num64</span><span class="w">             </span><span class="o">+</span><span class="n">textobjects</span>
+<span class="o">-</span><span class="n">browse</span><span class="w">            </span><span class="o">-</span><span class="n">hangul_input</span><span class="w">      </span><span class="o">+</span><span class="n">packages</span><span class="w">          </span><span class="o">+</span><span class="n">textprop</span>
+<span class="o">++</span><span class="n">builtin_terms</span><span class="w">    </span><span class="o">+</span><span class="n">iconv</span><span class="w">             </span><span class="o">+</span><span class="n">path_extra</span><span class="w">        </span><span class="o">+</span><span class="n">timers</span>
+<span class="o">+</span><span class="n">byte_offset</span><span class="w">       </span><span class="o">+</span><span class="n">insert_expand</span><span class="w">     </span><span class="o">-</span><span class="n">perl</span><span class="w">              </span><span class="o">+</span><span class="n">title</span>
+<span class="o">+</span><span class="n">channel</span><span class="w">           </span><span class="o">+</span><span class="n">ipv6</span><span class="w">              </span><span class="o">+</span><span class="n">persistent_undo</span><span class="w">   </span><span class="o">-</span><span class="n">toolbar</span>
+<span class="o">+</span><span class="n">cindent</span><span class="w">           </span><span class="o">+</span><span class="n">job</span><span class="w">               </span><span class="o">+</span><span class="n">popupwin</span><span class="w">          </span><span class="o">+</span><span class="n">user_commands</span>
+<span class="o">-</span><span class="n">clientserver</span><span class="w">      </span><span class="o">+</span><span class="n">jumplist</span><span class="w">          </span><span class="o">+</span><span class="n">postscript</span><span class="w">        </span><span class="o">+</span><span class="n">vartabs</span>
+<span class="o">-</span><span class="n">clipboard</span><span class="w">         </span><span class="o">+</span><span class="n">keymap</span><span class="w">            </span><span class="o">+</span><span class="n">printer</span><span class="w">           </span><span class="o">+</span><span class="n">vertsplit</span>
+<span class="o">+</span><span class="n">cmdline_compl</span><span class="w">     </span><span class="o">+</span><span class="n">lambda</span><span class="w">            </span><span class="o">+</span><span class="n">profile</span><span class="w">           </span><span class="o">+</span><span class="n">vim9script</span>
+<span class="o">+</span><span class="n">cmdline_hist</span><span class="w">      </span><span class="o">+</span><span class="n">langmap</span><span class="w">           </span><span class="o">-</span><span class="n">python</span><span class="w">            </span><span class="o">+</span><span class="n">viminfo</span>
+<span class="o">+</span><span class="n">cmdline_info</span><span class="w">      </span><span class="o">+</span><span class="n">libcall</span><span class="w">           </span><span class="o">+</span><span class="n">python3</span><span class="w">           </span><span class="o">+</span><span class="n">virtualedit</span>
+<span class="o">+</span><span class="n">comments</span><span class="w">          </span><span class="o">+</span><span class="n">linebreak</span><span class="w">         </span><span class="o">+</span><span class="n">quickfix</span><span class="w">          </span><span class="o">+</span><span class="n">visual</span>
+<span class="o">+</span><span class="n">conceal</span><span class="w">           </span><span class="o">+</span><span class="n">lispindent</span><span class="w">        </span><span class="o">+</span><span class="n">reltime</span><span class="w">           </span><span class="o">+</span><span class="n">visualextra</span>
+<span class="o">+</span><span class="n">cryptv</span><span class="w">            </span><span class="o">+</span><span class="n">listcmds</span><span class="w">          </span><span class="o">+</span><span class="n">rightleft</span><span class="w">         </span><span class="o">+</span><span class="n">vreplace</span>
+<span class="o">+</span><span class="n">cscope</span><span class="w">            </span><span class="o">+</span><span class="n">localmap</span><span class="w">          </span><span class="o">-</span><span class="n">ruby</span><span class="w">              </span><span class="o">+</span><span class="n">wildignore</span>
+<span class="o">+</span><span class="n">cursorbind</span><span class="w">        </span><span class="o">-</span><span class="n">lua</span><span class="w">               </span><span class="o">+</span><span class="n">scrollbind</span><span class="w">        </span><span class="o">+</span><span class="n">wildmenu</span>
+<span class="o">+</span><span class="n">cursorshape</span><span class="w">       </span><span class="o">+</span><span class="n">menu</span><span class="w">              </span><span class="o">+</span><span class="n">signs</span><span class="w">             </span><span class="o">+</span><span class="n">windows</span>
+<span class="o">+</span><span class="n">dialog_con</span><span class="w">        </span><span class="o">+</span><span class="n">mksession</span><span class="w">         </span><span class="o">+</span><span class="n">smartindent</span><span class="w">       </span><span class="o">+</span><span class="n">writebackup</span>
+<span class="o">+</span><span class="n">diff</span><span class="w">              </span><span class="o">+</span><span class="n">modify_fname</span><span class="w">      </span><span class="o">+</span><span class="n">sodium</span><span class="w">            </span><span class="o">-</span><span class="n">X11</span>
+<span class="o">+</span><span class="n">digraphs</span><span class="w">          </span><span class="o">+</span><span class="n">mouse</span><span class="w">             </span><span class="o">-</span><span class="n">sound</span><span class="w">             </span><span class="o">-</span><span class="n">xfontset</span>
+<span class="o">-</span><span class="n">dnd</span><span class="w">               </span><span class="o">-</span><span class="n">mouseshape</span><span class="w">        </span><span class="o">+</span><span class="n">spell</span><span class="w">             </span><span class="o">-</span><span class="n">xim</span>
+<span class="o">-</span><span class="n">ebcdic</span><span class="w">            </span><span class="o">+</span><span class="n">mouse_dec</span><span class="w">         </span><span class="o">+</span><span class="n">startuptime</span><span class="w">       </span><span class="o">-</span><span class="n">xpm</span>
+<span class="o">+</span><span class="n">emacs_tags</span><span class="w">        </span><span class="o">+</span><span class="n">mouse_gpm</span><span class="w">         </span><span class="o">+</span><span class="n">statusline</span><span class="w">        </span><span class="o">-</span><span class="n">xsmp</span>
+<span class="o">+</span><span class="n">eval</span><span class="w">              </span><span class="o">-</span><span class="n">mouse_jsbterm</span><span class="w">     </span><span class="o">-</span><span class="n">sun_workshop</span><span class="w">      </span><span class="o">-</span><span class="n">xterm_clipboard</span>
+<span class="o">+</span><span class="n">ex_extra</span><span class="w">          </span><span class="o">+</span><span class="n">mouse_netterm</span><span class="w">     </span><span class="o">+</span><span class="n">syntax</span><span class="w">            </span><span class="o">-</span><span class="n">xterm_save</span>
+<span class="o">+</span><span class="n">extra_search</span><span class="w">      </span><span class="o">+</span><span class="n">mouse_sgr</span><span class="w">         </span><span class="o">+</span><span class="n">tag_binary</span><span class="w">        </span>
+<span class="o">-</span><span class="n">farsi</span><span class="w">             </span><span class="o">-</span><span class="n">mouse_sysmouse</span><span class="w">    </span><span class="o">-</span><span class="n">tag_old_static</span><span class="w">    </span>
+<span class="w">   </span><span class="n">system</span><span class="w"> </span><span class="n">vimrc</span><span class="w"> </span><span class="n">file</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/etc/vim/vimrc&quot;</span>
+<span class="w">     </span><span class="n">user</span><span class="w"> </span><span class="n">vimrc</span><span class="w"> </span><span class="n">file</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;$HOME/.vimrc&quot;</span>
+<span class="w"> </span><span class="mi">2</span><span class="n">nd</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="n">vimrc</span><span class="w"> </span><span class="n">file</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;~/.vim/vimrc&quot;</span>
+<span class="w">      </span><span class="n">user</span><span class="w"> </span><span class="n">exrc</span><span class="w"> </span><span class="n">file</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;$HOME/.exrc&quot;</span>
+<span class="w">       </span><span class="n">defaults</span><span class="w"> </span><span class="n">file</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;$VIMRUNTIME/defaults.vim&quot;</span>
+<span class="w">  </span><span class="n">fall</span><span class="o">-</span><span class="n">back</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="o">$</span><span class="n">VIM</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/usr/share/vim&quot;</span>
+<span class="n">Compilation</span><span class="p">:</span><span class="w"> </span><span class="n">gcc</span><span class="w"> </span><span class="o">-</span><span class="n">c</span><span class="w"> </span><span class="o">-</span><span class="n">I</span><span class="o">.</span><span class="w"> </span><span class="o">-</span><span class="n">Iproto</span><span class="w"> </span><span class="o">-</span><span class="n">DHAVE_CONFIG_H</span><span class="w"> </span><span class="o">-</span><span class="n">Wdate</span><span class="o">-</span><span class="n">time</span><span class="w"> </span><span class="o">-</span><span class="n">g</span><span class="w"> </span><span class="o">-</span><span class="n">O2</span><span class="w"> </span><span class="o">-</span><span class="n">ffile</span><span class="o">-</span><span class="n">prefix</span><span class="o">-</span><span class="n">map</span><span class="o">=/</span><span class="n">build</span><span class="o">/</span><span class="n">vim</span><span class="o">-</span><span class="n">Oy69Mt</span><span class="o">/</span><span class="n">vim</span><span class="o">-</span><span class="mf">9.0</span><span class="o">.</span><span class="mi">0242</span><span class="o">=.</span><span class="w"> </span><span class="o">-</span><span class="n">flto</span><span class="o">=</span><span class="n">auto</span><span class="w"> </span><span class="o">-</span><span class="n">ffat</span><span class="o">-</span><span class="n">lto</span><span class="o">-</span><span class="n">objects</span><span class="w"> </span><span class="o">-</span><span class="n">flto</span><span class="o">=</span><span class="n">auto</span><span class="w"> </span><span class="o">-</span><span class="n">ffat</span><span class="o">-</span><span class="n">lto</span><span class="o">-</span><span class="n">objects</span><span class="w"> </span><span class="o">-</span><span class="n">fstack</span><span class="o">-</span><span class="n">protector</span><span class="o">-</span><span class="n">strong</span><span class="w"> </span><span class="o">-</span><span class="n">Wformat</span><span class="w"> </span><span class="o">-</span><span class="n">Werror</span><span class="o">=</span><span class="n">format</span><span class="o">-</span><span class="n">security</span><span class="w"> </span><span class="o">-</span><span class="n">DSYS_VIMRC_FILE</span><span class="o">=</span>\<span class="s2">&quot;/etc/vim/vimrc</span><span class="se">\&quot;</span><span class="s2"> -DSYS_GVIMRC_FILE=</span><span class="se">\&quot;</span><span class="s2">/etc/vim/gvimrc</span><span class="se">\&quot;</span><span class="s2"> -D_REENTRANT -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1 </span>
+<span class="n">Linking</span><span class="p">:</span><span class="w"> </span><span class="n">gcc</span><span class="w"> </span><span class="o">-</span><span class="n">Wl</span><span class="p">,</span><span class="o">-</span><span class="n">Bsymbolic</span><span class="o">-</span><span class="n">functions</span><span class="w"> </span><span class="o">-</span><span class="n">flto</span><span class="o">=</span><span class="n">auto</span><span class="w"> </span><span class="o">-</span><span class="n">ffat</span><span class="o">-</span><span class="n">lto</span><span class="o">-</span><span class="n">objects</span><span class="w"> </span><span class="o">-</span><span class="n">flto</span><span class="o">=</span><span class="n">auto</span><span class="w"> </span><span class="o">-</span><span class="n">Wl</span><span class="p">,</span><span class="o">-</span><span class="n">z</span><span class="p">,</span><span class="n">relro</span><span class="w"> </span><span class="o">-</span><span class="n">Wl</span><span class="p">,</span><span class="o">-</span><span class="n">z</span><span class="p">,</span><span class="n">now</span><span class="w"> </span><span class="o">-</span><span class="n">Wl</span><span class="p">,</span><span class="o">--</span><span class="k">as</span><span class="o">-</span><span class="n">needed</span><span class="w"> </span><span class="o">-</span><span class="n">o</span><span class="w"> </span><span class="n">vim</span><span class="w"> </span><span class="o">-</span><span class="n">lm</span><span class="w"> </span><span class="o">-</span><span class="n">ltinfo</span><span class="w"> </span><span class="o">-</span><span class="n">lselinux</span><span class="w"> </span><span class="o">-</span><span class="n">lsodium</span><span class="w"> </span><span class="o">-</span><span class="n">lacl</span><span class="w"> </span><span class="o">-</span><span class="n">lattr</span><span class="w"> </span><span class="o">-</span><span class="n">lgpm</span><span class="w"> </span><span class="o">-</span><span class="n">L</span><span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">python3</span><span class="o">.</span><span class="mi">10</span><span class="o">/</span><span class="n">config</span><span class="o">-</span><span class="mf">3.10</span><span class="o">-</span><span class="n">x86_64</span><span class="o">-</span><span class="n">linux</span><span class="o">-</span><span class="n">gnu</span><span class="w"> </span><span class="o">-</span><span class="n">lpython3</span><span class="o">.</span><span class="mi">10</span><span class="w"> </span><span class="o">-</span><span class="n">lcrypt</span><span class="w"> </span><span class="o">-</span><span class="n">ldl</span><span class="w"> </span><span class="o">-</span><span class="n">lm</span><span class="w"> </span><span class="o">-</span><span class="n">lm</span><span class="w"> </span>
+</code></pre></div>
+
+<p>To edit a file with vi, just give the file name to it:</p>
+<div class="highlight"><pre><span></span><code>$ vi file.txt
+</code></pre></div>
+
+<h3>vi modes</h3>
+<p><code>vi</code> works in two modes:</p>
+<ol>
+<li><strong>Command mode</strong> is where you go around the file, search, delete text, copy paste, replace, ... and give other commands to the vi. Some commands start with a <code>:</code> and some are only a keypress.</li>
+<li><strong>Insert mode</strong> is where what you type, goes into the file at the cursors position.</li>
+</ol>
+<blockquote>
+<p>To switch to the Command mode, press the ESC key. To go back to the Insert mode, you can use several commands but one common one is pressing the <code>i</code> key.</p>
+</blockquote>
+<h3>Moving the cursor</h3>
+<p>To move around a text file, use these keys in Command mode:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">key</th>
+<th style="text-align: left;">function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">h</td>
+<td style="text-align: left;">One character to the left (only current line)</td>
+</tr>
+<tr>
+<td style="text-align: center;">j</td>
+<td style="text-align: left;">One line down</td>
+</tr>
+<tr>
+<td style="text-align: center;">k</td>
+<td style="text-align: left;">One line up</td>
+</tr>
+<tr>
+<td style="text-align: center;">l</td>
+<td style="text-align: left;">One character to the right (only current line)</td>
+</tr>
+<tr>
+<td style="text-align: center;">w</td>
+<td style="text-align: left;">Next word on the current line</td>
+</tr>
+<tr>
+<td style="text-align: center;">e</td>
+<td style="text-align: left;">Next end of word on the current line</td>
+</tr>
+<tr>
+<td style="text-align: center;">b</td>
+<td style="text-align: left;">Previous beginning of the word on the current line</td>
+</tr>
+<tr>
+<td style="text-align: center;">Ctrl-f</td>
+<td style="text-align: left;">Scroll forward one page</td>
+</tr>
+<tr>
+<td style="text-align: center;">Ctrl-b</td>
+<td style="text-align: left;">Scroll backward one page</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Typing a number before most commands will repeat the command that many times (i.e. <code>6h</code> will go 6 characters to the left)</p>
+</blockquote>
+<h4>Jumping around</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">key</th>
+<th style="text-align: left;">function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">G</td>
+<td style="text-align: left;">With no number, will jump to the end &amp; 10G will jump to line 10</td>
+</tr>
+<tr>
+<td style="text-align: center;">H</td>
+<td style="text-align: left;">5H will go to the 5th line from the top of the screen</td>
+</tr>
+<tr>
+<td style="text-align: center;">L</td>
+<td style="text-align: left;">3L will move the cursor to the 3rd line to the last line of the screen</td>
+</tr>
+</tbody>
+</table>
+<h3>Editing text</h3>
+<p>These command during the <em>command mode</em> will help you enter, edit, replace and text:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">key</th>
+<th style="text-align: left;">function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">i</td>
+<td style="text-align: left;">Enter the insert mode</td>
+</tr>
+<tr>
+<td style="text-align: center;">a</td>
+<td style="text-align: left;">Enter the insert mode after the current position of the cursor</td>
+</tr>
+<tr>
+<td style="text-align: center;">r</td>
+<td style="text-align: left;">replace only one character</td>
+</tr>
+<tr>
+<td style="text-align: center;">o</td>
+<td style="text-align: left;">open a new line below the cursor and go to the insert mode</td>
+</tr>
+<tr>
+<td style="text-align: center;">O</td>
+<td style="text-align: left;">open a new line above the cursor and go to the insert mode</td>
+</tr>
+<tr>
+<td style="text-align: center;">c</td>
+<td style="text-align: left;">clear to a location and go to the insert mode the replace till there and then normal insert (<code>cw</code> will overwrite the current word)</td>
+</tr>
+<tr>
+<td style="text-align: center;">d</td>
+<td style="text-align: left;">delete. you can mix with w (<code>dw</code>) to delete a word. Same as cw but dw does not go to the insert mode</td>
+</tr>
+<tr>
+<td style="text-align: center;">dd</td>
+<td style="text-align: left;">Delete the current line</td>
+</tr>
+<tr>
+<td style="text-align: center;">x</td>
+<td style="text-align: left;">Delete character at the position of the cursor</td>
+</tr>
+<tr>
+<td style="text-align: center;">p</td>
+<td style="text-align: left;">Paste the last deleted text after the cursor</td>
+</tr>
+<tr>
+<td style="text-align: center;">P</td>
+<td style="text-align: left;">Paste the last deleted text before the cursor</td>
+</tr>
+<tr>
+<td style="text-align: center;">xp</td>
+<td style="text-align: left;">swaps the character at the cursor position with the one on its right</td>
+</tr>
+</tbody>
+</table>
+<h3>Searching</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">key</th>
+<th style="text-align: left;">function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">/</td>
+<td style="text-align: left;">Search forward (<code>/happiness</code> will find the next happiness)</td>
+</tr>
+<tr>
+<td style="text-align: center;">?</td>
+<td style="text-align: left;">Search backward</td>
+</tr>
+<tr>
+<td style="text-align: center;">n</td>
+<td style="text-align: left;">repeat previous search. You can also use <code>/</code> and <code>?</code> without any parameters)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Search wraps around to the top once the bottom of file is reached</p>
+</blockquote>
+<h3>Exiting</h3>
+<p>It is always funny when you see someone entering to the vi and not knowing how to exit! Learn these and prevent the laughter:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">key</th>
+<th style="text-align: left;">function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">:q!</td>
+<td style="text-align: left;">Quit editing without saving = runaway after any mistake</td>
+</tr>
+<tr>
+<td style="text-align: center;">:w!</td>
+<td style="text-align: left;">Write the file (whether modified or not). Attempt to overwrite existing files or read-only or other unwritable files</td>
+</tr>
+<tr>
+<td style="text-align: center;">:w myfile.txt</td>
+<td style="text-align: left;">Write to a new name</td>
+</tr>
+<tr>
+<td style="text-align: center;">ZZ</td>
+<td style="text-align: left;">Exit and save the file if modified</td>
+</tr>
+<tr>
+<td style="text-align: center;">:e!</td>
+<td style="text-align: left;">Reload the file from disk</td>
+</tr>
+<tr>
+<td style="text-align: center;">:!</td>
+<td style="text-align: left;">Run a shell command</td>
+</tr>
+</tbody>
+</table>
+<p>Entering colon (<code>:</code>) during <em>command mode</em> will move the cursor to the bottom of the screen and vi will wait for your commands. Press ESC to return back to the normal command mode.</p>
+<blockquote>
+<p>The exclamation mark in most commands will say "I know what I'm doing" and will write on read-only files if you have access and will exit without asking</p>
+<p>it is possible to combine commands. For example you can combine <code>:w</code> and <code>:q</code> and just say <code>:wq</code> (write and exit).</p>
+</blockquote>
+<h3>help</h3>
+<p>You can always ask for help with <code>:help</code> or <code>:help subject</code>. This way vi will open a help text which you can use / search just like any other text. Close it with <code>:q</code> command.</p>
+<h2>Other editors</h2>
+<p>You can also use other editors if you want. One easy to use and common option is <code>nano</code> and some other choices are <code>micro</code>, <code>emacs</code> (full featured) and <code>neovim</code> (an update to vim).</p>
+<h2>Default editor</h2>
+<p>The default editor in <code>bash</code> is set using the <code>EDITOR</code> environment variable. You can change it with:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">EDITOR</span><span class="o">=</span><span class="s1">&#39;vim&#39;</span>
+</code></pre></div>
+
+<p>or by adding the above line to the <code>.bashrc</code> file. We will see these in more details in next chapters.</p>
+
+
+             
+ 
+            
+            
+            
+
+
+
+
+
+
+
+            <hr/>
+
+            <!-- show next and previous links -->
+            <table style="background: white; border: 0; font-size: 0.8em;"><tr>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <td style="background: white; border: 0;">
+                            <a href="./1037-search-text-files-using-regular-expressions.html">← 103.7 Search text files using regular expressions</a>
+                </td>
+                <td style="background: white; border: 0;"><center ><a href="/archives.html">Chapter List</a></center></td>
+                <td style="background: white; border: 0; text-align: right;">
+                            <a href="./1041-create-partitions-and-filesystems.html">104.1 Create partitions and filesystems →</a>
+                </td>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+            </tr></table>
+            
+            <hr />
+
+
+	<div class=comment>
+
+<div id="disqus_thread"></div>
+<script>
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://linux1st.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+	</div>
+        </div>
+        <section id="article-sidebar" class="span2">
+            <h4>Category</h4>
+            <a class="category-link" href="./categories.html#lpic1-ref">LPIC1</a>
+            <h4>Tags</h4>
+            <ul class="list-of-tags tags-in-article">
+                <li><a href="./tags.html#101-ref">101
+                    <span class="superscript">19</span>
+</a></li>
+                <li><a href="./tags.html#lpic1-ref">LPIC1
+                    <span class="superscript">42</span>
+</a></li>
+                <li><a href="./tags.html#lpic1-101-500-ref">LPIC1-101-500
+                    <span class="superscript">22</span>
+</a></li>
+            </ul>
+<h4>Contact</h4>
+<div id="sidebar-social-link">
+</div>
+            
+
+
+
+
+
+            
+
+
+
+
+
+        </section>
+</div>
+</article>
+<!-- Root element of PhotoSwipe. Must have class pswp. -->
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    <!-- Background of PhotoSwipe.
+         It's a separate element as animating opacity is faster than rgba(). -->
+    <div class="pswp__bg"></div>
+
+    <!-- Slides wrapper with overflow:hidden. -->
+    <div class="pswp__scroll-wrap">
+
+        <!-- Container that holds slides.
+            PhotoSwipe keeps only 3 of them in the DOM to save memory.
+            Don't modify these 3 pswp__item elements, data is added later on. -->
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <!-- Default (PhotoSwipeUI_Default) interface on top of sliding area. Can be changed. -->
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                <!--  Controls are self-explanatory. Order can be changed. -->
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <!-- Preloader demo https://codepen.io/dimsemenov/pen/yyBWoR -->
+                <!-- element will get class pswp__preloader--active when preloader is running -->
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                      <div class="pswp__preloader__cut">
+                        <div class="pswp__preloader__donut"></div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>                    </div>
+                    <div class="span1"></div>
+                </div>
+            </div>
+        </div>
+<footer>
+
+
+
+
+    <div id="fpowered">
+        Powered by: <a href="http://getpelican.com/" title="Pelican Home Page" target="_blank" rel="nofollow noopener noreferrer">Pelican</a>
+        Theme: <a href="https://elegant.oncrashreboot.com/" title="Theme Elegant Home Page" target="_blank" rel="nofollow noopener noreferrer">Elegant</a>
+    </div>
+</footer>            <script src="//code.jquery.com/jquery.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/twitter-bootstrap/2.3.2/js/bootstrap.min.js"></script>
+        <script src="./theme/js/elegant.prod.9e9d5ce754.js"></script>
+        <script>
+            function validateForm(query)
+            {
+                return (query.length > 0);
+            }
+        </script>
+
+    <script>
+    (function () {
+        if (window.location.hash.match(/^#comment-\d+$/)) {
+            $('#comment_thread').collapse('show');
+        }
+    })();
+    window.onhashchange=function(){
+        if (window.location.hash.match(/^#comment-\d+$/))
+            window.location.reload(true);
+    }
+    $('#comment_thread').on('shown', function () {
+        var link = document.getElementById('comment-accordion-toggle');
+        var old_innerHTML = link.innerHTML;
+        $(link).fadeOut(200, function() {
+            $(this).text('Click here to hide comments').fadeIn(200);
+        });
+        $('#comment_thread').on('hidden', function () {
+            $(link).fadeOut(200, function() {
+                $(this).text(old_innerHTML).fadeIn(200);
+            });
+        })
+    })
+</script>
+
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2093e14b119f43298282ffc988e3effd","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+    <!-- Theme: Elegant built for Pelican
+        License : MIT -->
+</html>

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="./theme/css/elegant.prod.9e9d5ce754.css" media="screen">
+        <link rel="stylesheet" type="text/css" href="./theme/css/custom.css" media="screen">
+
+        <link rel="dns-prefetch" href="//fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+
+        <meta name="author" content="Jadi" />
+
+        <meta property="og:type" content="article" />
+        <meta name="twitter:card" content="summary">
+
+<meta name="keywords" content="LPIC1, 102, LPIC1-102-500, LPIC1, " />
+
+<meta property="og:title" content="105.2 Customize or write simple scripts "/>
+<meta property="og:url" content="./1052-customize-or-write-simple-scripts.html" />
+<meta property="og:description" content="" />
+<meta property="og:site_name" content="lpic1book" />
+<meta property="og:article:author" content="Jadi" />
+<meta property="og:article:published_time" content="2010-12-03T10:20:00+01:00" />
+<meta name="twitter:title" content="105.2 Customize or write simple scripts ">
+<meta name="twitter:description" content="">
+
+        <title>105.2 Customize or write simple scripts  · lpic1book
+</title>
+
+
+
+        
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-4CZV14VZXW"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-4CZV14VZXW');
+        </script>
+        
+    </head>
+    <body>
+        <div id="content">
+            <div class="navbar navbar-static-top">
+                <div class="navbar-inner">
+                    <div class="container-fluid">
+                        <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </a>
+                        <a class="brand" href="./"><span class=site-name>lpic1book</span></a>
+                        <div class="nav-collapse collapse">
+                            <ul class="nav pull-right top-menu">
+                                <li >
+                                </li>
+                                <li ><a href="./">LPIC1 Book</a></li>
+                                <li ><a href="./">Home</a></li>
+                                <li ><a href="./support">Support/Donate</a></li>
+                                <li ><a href="./archives.html">Chapters</a></li>
+                                <li ><a href="./tags.html">Tags</a></li>
+                                <li><form action="https://www.google.com/search" method="get" target="_blank" class="navbar-search"> <input type="hidden" name="sitesearch" value="https://linux1st.com/"/><input type="text" class="search-query" placeholder="Search" name="q" id="tipue_search_input"></form></li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container-fluid">
+                <div class="row-fluid">
+                    <div class="span1"></div>
+                    <div class="span10">
+<article itemscope>
+<div class="row-fluid">
+    <header class="page-header span10 offset2">
+        <h1>
+            <a href="./1052-customize-or-write-simple-scripts.html">
+                105.2 Customize or write simple scripts
+            </a>
+        </h1>
+    </header>
+</div>
+
+<div class="row-fluid">
+        <div class="span8 offset2 article-content">
+            
+            <p><em>Weight: 4</em></p>
+<h4>Description</h4>
+<p>Candidates should be able to customize existing scripts, or write simple new Bash scripts.</p>
+<h4>Key Knowledge Areas:</h4>
+<ul>
+<li>Use standard sh syntax (loops, tests).</li>
+<li>Use command substitution.</li>
+<li>Test return values for success or failure or other information provided by a command.</li>
+<li>Execute chained commands.</li>
+<li>Perform conditional mailing to the superuser.</li>
+<li>Correctly select the script interpreter through the shebang (<code>#!</code>) line.</li>
+<li>Manage the location, ownership, execution and suid-rights of scripts.</li>
+</ul>
+<h4>Terms and Utilities</h4>
+<ul>
+<li><code>for</code></li>
+<li><code>while</code></li>
+<li><code>test</code></li>
+<li><code>if</code></li>
+<li><code>read</code></li>
+<li><code>seq</code></li>
+<li><code>exec</code></li>
+<li><code>||</code></li>
+<li><code>&amp;&amp;</code></li>
+</ul>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/0BYkWRf4Yvk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+<h2>combining commands</h2>
+<p>If you want to run more than one command in oneline, separate them by a <code>;</code>. So the <code>cd /tmp; ls</code> will run the <code>cd /tmp</code> and then <code>ls</code>. But there are more advanced usages too.</p>
+<p>You can use <code>&amp;&amp;</code> (as logical And) and <code>||</code> (as logical OR) chaining. In case of And, the execution will stop as soon as the first one fails to execute. In case of Or, the next command will only run if the first one fails. Just like in logic gates.</p>
+<p>Confusing? Let me explain again. The system will always try to <em>evaluate</em> the outcome of your chain. So if you have <code>A &amp;&amp; B</code> then A fails, the system does not need to test B (because the overall result will be False anyway). Same logic works for <code>A || B || C</code>. If A works fine, the overall evaluation will be True so no need for testing B or C. But if A fails, system will try B and if B fails, we have to try C. </p>
+<p>We use chaining to create logical flows. For example:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>cp<span class="w"> </span>backup.gzip<span class="w"> </span>/backups/<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>backup.gzip
+</code></pre></div>
+
+<p>works like this: copy the backup to this location and delete the file ONLY IF the previous copy was successful. </p>
+<h3>Shell Scripts</h3>
+<p>We can combine shell commands or programs and or some logic or loops to write large or small scripts. Shell scripts are useful when you want to <em>automate</em> some tasks in one larger command. Say a shell script called "do_backup.sh" may compress some files into a file, rename this file based on the current date and time and then save it on a remote site and at last delete the ones older than 1 month. </p>
+<h3>Shebang</h3>
+<p>There is a line at the beginning of scripts which starts with <code>#!</code> and continues with an executable who needs to run this script. It is called shebang and as mentioned, tells the shell which <em>interpreter</em> must be used to run this script.</p>
+<blockquote>
+<p>Note: In many programming languages (including Bash &amp; Python), a <code>#</code> at the beginning of a line in script indicates <em>comments</em>. Do not confuse it with the <em>Shebang</em> (<code>#!</code>)</p>
+</blockquote>
+<p>Commonly we run shell scripts using <code>#!/bin/bash</code> or <code>#!/bin/sh</code></p>
+<p>The rest of a shell script can use most of the commands you already know in addition with some more "programming" specific commands like loops, tests and such. Here is a primitive sample:</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+
+<span class="nb">echo</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;We are learning! Wowww...&quot;</span>
+<span class="nb">echo</span>
+</code></pre></div>
+
+<blockquote>
+<p>The <code>sh</code> is a more basic shell but it is compatible with most of the things we talk about. There are also other options like <code>zsh</code> and <code>csh</code> but the LPIC is based on <code>bash</code>.</p>
+</blockquote>
+<h3>Variables</h3>
+<p>Already seen in the previous section. You can define variables like this <code>VARNAME=VALUE</code>. Here is a sample:</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+
+<span class="nv">NAME</span><span class="o">=</span>Jadi
+
+<span class="nb">echo</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$NAME</span><span class="s2"> is learning! Wowww...&quot;</span>
+<span class="nb">echo</span>
+</code></pre></div>
+
+<blockquote>
+<p>Note: you can also do NAME="Jadi the geeking guy" if you need to have spaces in your values</p>
+</blockquote>
+<p>If you want to access the command line arguments in your shell script, use <code>$1</code>, <code>$2</code>, .... You can find the number of command line arguments via <code>$#</code> variable.</p>
+<h3>Command substitution</h3>
+<p>Sometimes you need to save the output of a command in a variable or use it in some way. To do so you can use <code>$(command)</code> or simply `command` (Backtick). Look at these two samples:</p>
+<div class="highlight"><pre><span></span><code>➜<span class="w">  </span><span class="nv">FILES</span><span class="o">=</span><span class="k">$(</span>ls<span class="w"> </span>-1<span class="k">)</span><span class="w"> </span><span class="c1"># the $FILES variable contains the list of all files</span>
+
+➜<span class="w">  </span>~<span class="w"> </span>date<span class="w"> </span>+<span class="s1">&#39;%Y%m%d-%H%m&#39;</span>
+<span class="m">20230408</span>-1604
+➜<span class="w">  </span>~<span class="w"> </span>touch<span class="w"> </span>backup_<span class="sb">`</span>date<span class="w"> </span>+<span class="s1">&#39;%Y%m%d-%H%m&#39;</span><span class="sb">`</span>.tar
+➜<span class="w">  </span>~<span class="w"> </span>ls
+backup_20230408-1604.tar
+</code></pre></div>
+
+<h3>executing scripts</h3>
+<p>In the Unix/Linux world, file should be executable to be executable! :D To do so use the <code>chmod</code> command with <code>+x</code>. After this step you can run your script by giving its path to shell. Please note that Linux by default does not looks into the current directory so if you are going to run a script at the current directory, you have to run <code>./script_name.sh</code>.</p>
+<p>Another way to run a script is running <code>sh</code> or <code>bash</code> with the shell scripts name as its argument. That is <code>sh my_script.sh</code>.</p>
+<p>In both above methods, the scripts runs inside a child bash process and <em>returns</em> back afterwards to the same shell. If you want to override this and <em>replace</em> your current shell with the program you are going to run, use the <code>exec</code> build-in command. The <code>-c</code> switch will run the command in a clean environment.</p>
+<h3>Conditions</h3>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/_4ISOx9Kxpk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+<p>Up to now, we were just running commands one by one. That is not very <em>programmatic</em>. If we are going to have some <em>logic</em> in our programs, we need <em>conditions</em> and <em>loops</em>. First we will cover conditions, using the <code>if</code> command. Its usage is like this:</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="o">[</span>condition<span class="o">]</span>
+<span class="k">then</span>
+<span class="w">   </span><span class="k">do</span><span class="w"> </span>something
+<span class="w">   </span><span class="k">do</span><span class="w"> </span>another<span class="w"> </span>thing
+<span class="k">else</span>
+<span class="w">   </span><span class="k">do</span><span class="w"> </span>new<span class="w"> </span>things
+<span class="w">   </span>even<span class="w"> </span>funnier<span class="w"> </span>things
+<span class="k">fi</span>
+</code></pre></div>
+
+<blockquote>
+<p>Note: else part is optional, <code>if</code>, <code>then</code>, <code>fi</code> is enough.</p>
+</blockquote>
+<p>Conditions can be TRUE or FALSE. A very simple conditions is <code>if [ "Linux" = "Linux" ]</code>. Silly? I know but wait; we are learning the syntax only. Please give special attention to the <em>spaces</em> and <em><code>=</code></em> for checking if two strings are equal.</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+
+<span class="nv">kernel</span><span class="o">=</span><span class="k">$(</span>uname<span class="w"> </span>-s<span class="k">)</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$kernel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Linux&quot;</span><span class="w"> </span><span class="o">]</span>
+<span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span>YES.<span class="w"> </span>You<span class="w"> </span>are<span class="w"> </span>using<span class="w"> </span>a<span class="w"> </span>Linux
+<span class="k">else</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Not a linux :(&quot;</span>
+<span class="k">fi</span>
+</code></pre></div>
+
+<p>The command to check conditions is the <code>test</code> command but since it is used a lot, we have a shortcut for it. Instead of <code>test condition</code> you can write <code>[ condition ]</code>. </p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">conditions</th>
+<th style="text-align: left;">what is means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">"a" = "b"</td>
+<td style="text-align: left;">if two strings are equal (here it will return False)</td>
+</tr>
+<tr>
+<td style="text-align: center;">"a" != "b"</td>
+<td style="text-align: left;">string a <em>is not equal</em> to string b</td>
+</tr>
+<tr>
+<td style="text-align: center;">4 -lt 40</td>
+<td style="text-align: left;">if 4 is <em>lower   than</em> 40 (True)</td>
+</tr>
+<tr>
+<td style="text-align: center;">5 -gt 15</td>
+<td style="text-align: left;">if 5 is <em>greater than</em> 15 (False)</td>
+</tr>
+<tr>
+<td style="text-align: center;">5 -ge 5</td>
+<td style="text-align: left;">if 5 is <em>greater or equal</em> 5</td>
+</tr>
+<tr>
+<td style="text-align: center;">5 -le 3</td>
+<td style="text-align: left;">if 5 is <em>lower or equal</em> to 3</td>
+</tr>
+<tr>
+<td style="text-align: center;">9 -ne 2</td>
+<td style="text-align: left;">9 is <em>not equal</em> with 2 (True)</td>
+</tr>
+<tr>
+<td style="text-align: center;">-f FILENAME</td>
+<td style="text-align: left;">if file FILENAME exists</td>
+</tr>
+<tr>
+<td style="text-align: center;">-s FILENAME</td>
+<td style="text-align: left;">if file exists and its size is more than 0 (Zero)</td>
+</tr>
+<tr>
+<td style="text-align: center;">-x FILENAME</td>
+<td style="text-align: left;">if file exists and is executable</td>
+</tr>
+</tbody>
+</table>
+<h3>read</h3>
+<p>Using <code>read</code> we can read the user input. Look at this:</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/sh</span>
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;what is your name?&quot;</span>
+<span class="nb">read</span><span class="w"> </span>NAME
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Hello </span><span class="nv">$NAME</span><span class="s2">&quot;</span>
+
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$NAME</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Jadi&quot;</span><span class="w"> </span><span class="o">]</span>
+<span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Oh I know you!&quot;</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;I wish I knew you&quot;</span>
+<span class="k">fi</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Bye&quot;</span>
+</code></pre></div>
+
+<p>You can timeout the waiting using the <code>-t</code> and show a prompt using <code>-p</code>. </p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-t<span class="w"> </span><span class="m">10</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">&quot;Server address?&quot;</span><span class="w"> </span>SERVER
+<span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Connecting to the </span><span class="nv">$SERVER</span><span class="s2"> ...&quot;</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="nb">echo</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Too late!&quot;</span>
+<span class="k">fi</span>
+</code></pre></div>
+
+<h3>loops</h3>
+<p>In programming loops are used to repeat part of the programs. We have 2 different loops in Bash; <code>for</code> and <code>while</code>. The for loops lets us run part of a program for a specific number of iterations. The <code>while</code> loop is used when we want to repeat part of a program <em>while</em> a specific condition became true. </p>
+<h4>for</h4>
+<p>The syntax is like this:</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>VAR<span class="w"> </span><span class="k">in</span><span class="w"> </span>SOME_LIST<span class="p">;</span>
+<span class="k">do</span>
+<span class="w">  </span>some<span class="w"> </span>stuff<span class="w"> </span>with<span class="w"> </span><span class="nv">$VAR</span>
+<span class="w">  </span>some<span class="w"> </span>other<span class="w"> </span>stuff
+<span class="k">done</span>
+</code></pre></div>
+
+<blockquote>
+<p>Note:  the <code>in</code>, <code>;</code>, <code>do</code> and <code>done</code>.</p>
+</blockquote>
+<p>On each iteration, the VAR will be equal to one of the SOME_LIST elements. SOME_LIST can be numbers, name of files, words, ...</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>NUM<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="m">6</span><span class="p">;</span>
+<span class="k">do</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$NUM</span>
+<span class="k">done</span>
+</code></pre></div>
+
+<p>But what if you needed to run from 1 to 42? We have the <code>seq</code> command for that. The <code>seq 1 42</code> or its shorthand <code>{1..42}</code> will let us run a loop 42 times.</p>
+<p>We can also use non-numeric variables here. This is a common use case:</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>FILE<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>ls<span class="k">)</span><span class="p">;</span>
+<span class="k">do</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$FILE</span>
+<span class="w">    </span>wc<span class="w"> </span>-l<span class="w"> </span><span class="nv">$FILE</span>
+<span class="k">done</span>
+</code></pre></div>
+
+<h4>while</h4>
+<p>This is the syntax:</p>
+<div class="highlight"><pre><span></span><code><span class="k">while</span><span class="w"> </span><span class="o">[</span>condition<span class="o">]</span>
+<span class="k">do</span>
+<span class="w">    </span><span class="k">do</span><span class="w"> </span>something
+<span class="w">    </span><span class="k">do</span><span class="w"> </span>anohter<span class="w"> </span>thing
+<span class="k">done</span>
+</code></pre></div>
+
+<blockquote>
+<p>If your condition stays true all the time, the <code>while</code> loop will run <em>forever</em>. This is called an <em>infinite loop</em> and should be stopped by a <code>Ctrl+C</code>.</p>
+</blockquote>
+<p>This is sample:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">VAR</span><span class="o">=</span><span class="m">52</span>
+
+<span class="k">while</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$VAR</span><span class="w"> </span>-gt<span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="o">]</span>
+<span class="k">do</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span>VAR<span class="w"> </span>is<span class="w"> </span><span class="nv">$VAR</span><span class="w"> </span>and<span class="w"> </span>it<span class="w"> </span>is<span class="w"> </span>still<span class="w"> </span>greater<span class="w"> </span>than<span class="w"> </span><span class="m">42</span>
+<span class="w">    </span><span class="nb">let</span><span class="w"> </span><span class="nv">VAR</span><span class="o">=</span>VAR-1
+<span class="k">done</span>
+</code></pre></div>
+
+<blockquote>
+<p>Note the <code>let</code> usage! If you just say <code>VAR=1</code> and then <code>VAR=$VAR+1</code>, then VAR will be equal to <code>1+1</code> as an string!.</p>
+</blockquote>
+<h3>mailing the root user</h3>
+<p>For sending mail, you need to install <code>mailutils</code>. Then the <code>mail</code> command will send emails. You can send the mail to the root user by issuing this command:</p>
+<div class="highlight"><pre><span></span><code>jadi@funlife:~$<span class="w"> </span>mail<span class="w"> </span>root
+Cc:
+Subject:<span class="w"> </span>Hi<span class="w"> </span>there<span class="w"> </span>root
+hello<span class="w"> </span>there.<span class="w"> </span>This<span class="w"> </span>is<span class="w"> </span>my<span class="w"> </span>mail
+</code></pre></div>
+
+<p>And root will get this email. She can read it using <code>mail</code> command.</p>
+<p>If you need to send emails in a script, just do:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Body!&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>mail<span class="w"> </span>-s<span class="w"> </span><span class="s2">&quot;Subject&quot;</span><span class="w"> </span>root
+</code></pre></div>
+
+<h2>returned values</h2>
+<p>In the Unix world, the programs return values when they are finished. If you have programmed C, this is the <code>return 0</code> at the end. Commonly a 0 means successful execution. This return value can be read / examined using <code>$?</code> variable. </p>
+<div class="highlight"><pre><span></span><code>jadi@ubuntuserver:/etc/skel$<span class="w"> </span>touch<span class="w"> </span>/chert
+touch:<span class="w"> </span>cannot<span class="w"> </span>touch<span class="w"> </span><span class="s1">&#39;/chert&#39;</span>:<span class="w"> </span>Permission<span class="w"> </span>denied
+$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+<span class="m">1</span>
+$<span class="w"> </span>touch<span class="w"> </span>/tmp/11
+$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+<span class="m">0</span>
+$<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-e<span class="w"> </span>/
+$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+<span class="m">0</span>
+$<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-e<span class="w"> </span>/nonexist
+$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+<span class="m">1</span>
+$<span class="w"> </span>dummycommand
+dummycommand:<span class="w"> </span><span class="nb">command</span><span class="w"> </span>not<span class="w"> </span>found
+$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+<span class="m">127</span>
+</code></pre></div>
+
+<p>To return values from your shell scripts, use the <code>exit</code> command; say <code>exit 0</code> for a successful exit.</p>
+<h2>Bonus</h2>
+<p>Just found my old <code>general_backup.sh</code> script and <a href="https://github.com/jadijadi/general_scripts/blob/main/backup_general_jadi.sh">uploaded it to github for you</a>. Nothing fancy but shows you how a general bash script can help you on your daily tasks.</p>
+
+
+             
+ 
+            
+            
+            
+
+
+
+
+
+
+
+            <hr/>
+
+            <!-- show next and previous links -->
+            <table style="background: white; border: 0; font-size: 0.8em;"><tr>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <td style="background: white; border: 0;">
+                            <a href="./1051-customize-and-use-the-shell-environment.html">← 105.1 Customize and use the shell environment</a>
+                </td>
+                <td style="background: white; border: 0;"><center ><a href="/archives.html">Chapter List</a></center></td>
+                <td style="background: white; border: 0; text-align: right;">
+                            <a href="./1053-removed.html">105.3 Removed! →</a>
+                </td>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+            </tr></table>
+            
+            <hr />
+
+
+	<div class=comment>
+
+<div id="disqus_thread"></div>
+<script>
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://linux1st.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+	</div>
+        </div>
+        <section id="article-sidebar" class="span2">
+            <h4>Category</h4>
+            <a class="category-link" href="./categories.html#lpic1-ref">LPIC1</a>
+            <h4>Tags</h4>
+            <ul class="list-of-tags tags-in-article">
+                <li><a href="./tags.html#102-ref">102
+                    <span class="superscript">20</span>
+</a></li>
+                <li><a href="./tags.html#lpic1-ref">LPIC1
+                    <span class="superscript">42</span>
+</a></li>
+                <li><a href="./tags.html#lpic1-102-500-ref">LPIC1-102-500
+                    <span class="superscript">20</span>
+</a></li>
+            </ul>
+<h4>Contact</h4>
+<div id="sidebar-social-link">
+</div>
+            
+
+
+
+
+
+            
+
+
+
+
+
+        </section>
+</div>
+</article>
+<!-- Root element of PhotoSwipe. Must have class pswp. -->
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    <!-- Background of PhotoSwipe.
+         It's a separate element as animating opacity is faster than rgba(). -->
+    <div class="pswp__bg"></div>
+
+    <!-- Slides wrapper with overflow:hidden. -->
+    <div class="pswp__scroll-wrap">
+
+        <!-- Container that holds slides.
+            PhotoSwipe keeps only 3 of them in the DOM to save memory.
+            Don't modify these 3 pswp__item elements, data is added later on. -->
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <!-- Default (PhotoSwipeUI_Default) interface on top of sliding area. Can be changed. -->
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                <!--  Controls are self-explanatory. Order can be changed. -->
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <!-- Preloader demo https://codepen.io/dimsemenov/pen/yyBWoR -->
+                <!-- element will get class pswp__preloader--active when preloader is running -->
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                      <div class="pswp__preloader__cut">
+                        <div class="pswp__preloader__donut"></div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>                    </div>
+                    <div class="span1"></div>
+                </div>
+            </div>
+        </div>
+<footer>
+
+
+
+
+    <div id="fpowered">
+        Powered by: <a href="http://getpelican.com/" title="Pelican Home Page" target="_blank" rel="nofollow noopener noreferrer">Pelican</a>
+        Theme: <a href="https://elegant.oncrashreboot.com/" title="Theme Elegant Home Page" target="_blank" rel="nofollow noopener noreferrer">Elegant</a>
+    </div>
+</footer>            <script src="//code.jquery.com/jquery.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/twitter-bootstrap/2.3.2/js/bootstrap.min.js"></script>
+        <script src="./theme/js/elegant.prod.9e9d5ce754.js"></script>
+        <script>
+            function validateForm(query)
+            {
+                return (query.length > 0);
+            }
+        </script>
+
+    <script>
+    (function () {
+        if (window.location.hash.match(/^#comment-\d+$/)) {
+            $('#comment_thread').collapse('show');
+        }
+    })();
+    window.onhashchange=function(){
+        if (window.location.hash.match(/^#comment-\d+$/))
+            window.location.reload(true);
+    }
+    $('#comment_thread').on('shown', function () {
+        var link = document.getElementById('comment-accordion-toggle');
+        var old_innerHTML = link.innerHTML;
+        $(link).fadeOut(200, function() {
+            $(this).text('Click here to hide comments').fadeIn(200);
+        });
+        $('#comment_thread').on('hidden', function () {
+            $(link).fadeOut(200, function() {
+                $(this).text(old_innerHTML).fadeIn(200);
+            });
+        })
+    })
+</script>
+
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2093e14b119f43298282ffc988e3effd","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+    <!-- Theme: Elegant built for Pelican
+        License : MIT -->
+</html>

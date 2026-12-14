@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="./theme/css/elegant.prod.9e9d5ce754.css" media="screen">
+        <link rel="stylesheet" type="text/css" href="./theme/css/custom.css" media="screen">
+
+        <link rel="dns-prefetch" href="//fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+
+        <meta name="author" content="Jadi" />
+
+        <meta property="og:type" content="article" />
+        <meta name="twitter:card" content="summary">
+
+<meta name="keywords" content="LPIC1, 101, LPIC1-101-500, LPIC1, " />
+
+<meta property="og:title" content="103.1 Work on the command line "/>
+<meta property="og:url" content="./1031-work-on-the-command-line.html" />
+<meta property="og:description" content="Candidates should be able to interact with shells and commands using the command line. The objective assumes the Bash shell." />
+<meta property="og:site_name" content="lpic1book" />
+<meta property="og:article:author" content="Jadi" />
+<meta property="og:article:published_time" content="2010-12-03T10:20:00+01:00" />
+<meta name="twitter:title" content="103.1 Work on the command line ">
+<meta name="twitter:description" content="Candidates should be able to interact with shells and commands using the command line. The objective assumes the Bash shell.">
+
+        <title>103.1 Work on the command line  · lpic1book
+</title>
+
+
+
+        
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-4CZV14VZXW"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-4CZV14VZXW');
+        </script>
+        
+    </head>
+    <body>
+        <div id="content">
+            <div class="navbar navbar-static-top">
+                <div class="navbar-inner">
+                    <div class="container-fluid">
+                        <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </a>
+                        <a class="brand" href="./"><span class=site-name>lpic1book</span></a>
+                        <div class="nav-collapse collapse">
+                            <ul class="nav pull-right top-menu">
+                                <li >
+                                </li>
+                                <li ><a href="./">LPIC1 Book</a></li>
+                                <li ><a href="./">Home</a></li>
+                                <li ><a href="./support">Support/Donate</a></li>
+                                <li ><a href="./archives.html">Chapters</a></li>
+                                <li ><a href="./tags.html">Tags</a></li>
+                                <li><form action="https://www.google.com/search" method="get" target="_blank" class="navbar-search"> <input type="hidden" name="sitesearch" value="https://linux1st.com/"/><input type="text" class="search-query" placeholder="Search" name="q" id="tipue_search_input"></form></li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container-fluid">
+                <div class="row-fluid">
+                    <div class="span1"></div>
+                    <div class="span10">
+<article itemscope>
+<div class="row-fluid">
+    <header class="page-header span10 offset2">
+        <h1>
+            <a href="./1031-work-on-the-command-line.html">
+                103.1 Work on the command line
+            </a>
+        </h1>
+    </header>
+</div>
+
+<div class="row-fluid">
+        <div class="span8 offset2 article-content">
+            
+            <p><em>Weight: 4</em></p>
+<p>Description: Candidates should be able to interact with shells and commands using the command line. The objective assumes the Bash shell.</p>
+<h2>Objectives</h2>
+<ul>
+<li>Use single shell commands and one-line command sequences to perform basic tasks on the command line.</li>
+<li>Use and modify the shell environment including defining, referencing, and exporting environment variables.</li>
+<li>Use and edit command history.</li>
+<li>Invoke commands inside and outside the defined path.</li>
+</ul>
+<h2>Terms</h2>
+<ul>
+<li>bash</li>
+<li>echo</li>
+<li>env</li>
+<li>export</li>
+<li>pwd</li>
+<li>set</li>
+<li>unset</li>
+<li>type</li>
+<li>which</li>
+<li>man</li>
+<li>uname</li>
+<li>history</li>
+<li><code>.bash_history</code></li>
+<li>Quoting</li>
+</ul>
+<h3>Shells and Bash</h3>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/X-zq9-FhjOA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+<p>You issue your commands in a shell; it's your command line interface and you have various options for it. To reach your shell you should login into the system in the text mode or run one of the various <em>Terminal Emulators</em> in your GUI. Some samples are <code>gnome-terminal</code>, <code>konsole</code>, <code>xterm</code>, etc.</p>
+<p>After running the Terminal Emulator or logging into the text mode, you are in the shell and you can issue commands. Although <code>bash</code> (GNU Bourne Again shell) is the most common one, you might use <code>zsh</code>, <code>dash</code>, <code>ksh</code>, <code>csh</code>, and others.</p>
+<p>You can check where your general <code>sh</code> command links to via</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>readlink<span class="w"> </span>/bin/sh
+</code></pre></div>
+
+<p>Or check your <code>$SHELL</code> variable using:</p>
+<div class="highlight"><pre><span></span><code>echo $SHELL
+</code></pre></div>
+
+<p>Your bash has some <em>internal</em> commands that it understands without any external dependency (say <code>cd</code>, <code>break</code>, <code>exec</code>, ...) but if it does not understand something internally, it will try to run it as an external executable.</p>
+<p>You can use the <code>type</code> command to determine this:</p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span><span class="nx">jadi</span><span class="err">@</span><span class="nx">fedora</span><span class="w"> </span><span class="o">~</span><span class="p">]</span><span class="err">$</span><span class="w"> </span><span class="k">type</span><span class="w"> </span><span class="nx">cd</span>
+<span class="nx">cd</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="nx">shell</span><span class="w"> </span><span class="nx">builtin</span>
+<span class="p">[</span><span class="nx">jadi</span><span class="err">@</span><span class="nx">fedora</span><span class="w"> </span><span class="o">~</span><span class="p">]</span><span class="err">$</span><span class="w"> </span><span class="k">type</span><span class="w"> </span><span class="nx">ls</span>
+<span class="nx">ls</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="nx">aliased</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="err">`</span><span class="nx">ls</span><span class="w"> </span><span class="o">--</span><span class="nx">color</span><span class="p">=</span><span class="kt">auto</span><span class="err">&#39;</span>
+<span class="p">[</span><span class="nx">jadi</span><span class="err">@</span><span class="nx">fedora</span><span class="w"> </span><span class="o">~</span><span class="p">]</span><span class="err">$</span><span class="w"> </span><span class="k">type</span><span class="w"> </span><span class="nx">ping</span>
+<span class="nx">ping</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="o">/</span><span class="nx">usr</span><span class="o">/</span><span class="nx">bin</span><span class="o">/</span><span class="nx">ping</span>
+</code></pre></div>
+
+<h2>cd, pwd &amp; uname</h2>
+<h3>cd</h3>
+<p>You've already seen lots of <code>cd</code> commands :) it <em>changes directory</em>, including <code>.</code> (current directory) and <code>..</code> (parent directory). </p>
+<p>You can point to directories in two ways:</p>
+<ol>
+<li><strong>Absolute Paths</strong>: Like <code>/home/jadi/lpic1/lesson3.1</code></li>
+<li><strong>Relative Paths</strong>: Like <code>lpic1/lesson3.1</code>. In this case, we are not adding the <code>/</code> in the beginning so the bash will try to find <code>lpic1</code> directory where we are (local / relative)</li>
+</ol>
+<blockquote>
+<p>The <code>~</code> characters means <em>home directory of the user issuing the command</em></p>
+</blockquote>
+<p>It is also possible to issue the <code>cd</code> without any parameters. It will move you to your home directory. So these 3 commands are all equal:</p>
+<div class="highlight"><pre><span></span><code>cd
+cd ~
+cd $HOME
+</code></pre></div>
+
+<h3>pwd</h3>
+<p>Will show you your current directory:</p>
+<div class="highlight"><pre><span></span><code><span class="o">[</span><span class="n">jadi@fedora lesson3.1</span><span class="o">]</span><span class="err">$</span><span class="w"> </span><span class="n">pwd</span>
+<span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">jadi</span><span class="o">/</span><span class="n">lpic1</span><span class="o">/</span><span class="n">lesson3</span><span class="mf">.1</span>
+</code></pre></div>
+
+<h3>uname</h3>
+<p>Gives you data about the system. Common switches are:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">-s</td>
+<td style="text-align: left;">Print the kernel name. This is the default if no option is specified.</td>
+</tr>
+<tr>
+<td style="text-align: left;">-n</td>
+<td style="text-align: left;">Print the nodename or hostname.</td>
+</tr>
+<tr>
+<td style="text-align: left;">-r</td>
+<td style="text-align: left;">Print the release of the kernel. This option is often used with module-handling commands.</td>
+</tr>
+<tr>
+<td style="text-align: left;">-v</td>
+<td style="text-align: left;">Print the version of the kernel.</td>
+</tr>
+<tr>
+<td style="text-align: left;">-m</td>
+<td style="text-align: left;">Print the machine's hardware (CPU) name.</td>
+</tr>
+<tr>
+<td style="text-align: left;">-o</td>
+<td style="text-align: left;">Print the operating system name.</td>
+</tr>
+<tr>
+<td style="text-align: left;">-a</td>
+<td style="text-align: left;">Print all of the above information.</td>
+</tr>
+</tbody>
+</table>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>[jadi@fedora lesson3.1]$ uname -a
+Linux fedora 5.14.0-60.fc35.aarch64 #1 SMP Mon Aug 30 16:30:42 UTC 2021 aarch64 aarch64 aarch64 GNU/Linux
+</code></pre></div>
+
+<h2>Getting Help</h2>
+<p>Most of the commands we use do have a cool and complete manual, accessible via the <code>man</code> command. It uses the <code>less</code> pager by default and contains the documentation, switches, parameters, ... of commands, and utilities. </p>
+<p>Make yourself familiar with the man by reading the manual of the <code>yes</code> command:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>man<span class="w"> </span>yes
+</code></pre></div>
+
+<p>Please note that man pages are categorized in different sections (books). You can check these by reading the man's manual:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>man<span class="w"> </span>man
+$<span class="w"> </span>man<span class="w"> </span><span class="m">5</span><span class="w"> </span>passwd
+</code></pre></div>
+
+<p>`</p>
+<h2>Special characters and Quoting/Escaping</h2>
+<p>In the computer world, some characters do have special meanings. For example in bash, the <code>*</code> character will expand to all files. In these cases, if you want to use this character without this expansion, you have to <em>Quote</em> it or <em>Escape</em> it. In many cases this is done via adding a <code>\</code> character before it:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\*</span><span class="w"> </span><span class="nv">3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6</span>
+<span class="m">2</span><span class="w"> </span>*<span class="w"> </span><span class="nv">3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6</span>
+</code></pre></div>
+
+<p>These are the character with special meanings that you need to quote if you are using them in your commands:</p>
+<p><code>* ?[]'"\$;&amp;()|^&lt;&gt;</code></p>
+<p>Please note that there is a space character in the character list above.</p>
+<blockquote>
+<p>As you can see, the <code>\</code> has a specific meaning so if you want to use the back-slash itself (without its escaping usage), you have to <em>quote</em> your back-slash with another back-slash <code>\\</code>.</p>
+</blockquote>
+<p>In addition to escaping, you can use <code>\</code> to create some special characters. For example, as you can not type a <em>return</em> character, you create it via <code>\n</code> (new line):</p>
+<div class="highlight"><pre><span></span><code>jadi@funlife:~$ echo -e &quot;hello\nthere&quot;
+hello
+there
+</code></pre></div>
+
+<p>Some other cases are:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Escape sequence    Function</th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">\a</td>
+<td style="text-align: left;">Alert (bell)</td>
+</tr>
+<tr>
+<td style="text-align: left;">\b</td>
+<td style="text-align: left;">Backspace</td>
+</tr>
+<tr>
+<td style="text-align: left;">\c</td>
+<td style="text-align: left;">Suppress trailing newline (same function as -n option)</td>
+</tr>
+<tr>
+<td style="text-align: left;">\f</td>
+<td style="text-align: left;">Form feed (clear the screen on a video display)</td>
+</tr>
+<tr>
+<td style="text-align: left;">\n</td>
+<td style="text-align: left;">New line</td>
+</tr>
+<tr>
+<td style="text-align: left;">\r</td>
+<td style="text-align: left;">Carriage return</td>
+</tr>
+<tr>
+<td style="text-align: left;">\t</td>
+<td style="text-align: left;">Horizontal tab</td>
+</tr>
+</tbody>
+</table>
+<p>On bash you can use <code>\</code> to break a command into more lines:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>You<span class="w"> </span>know<span class="w"> </span>slashes!<span class="w"> </span>But<span class="w"> </span>this<span class="w"> </span><span class="se">\</span>
+is<span class="w"> </span>another<span class="w"> </span><span class="se">\</span>
+usage
+You<span class="w"> </span>know<span class="w"> </span>slashes!<span class="w"> </span>But<span class="w"> </span>this<span class="w"> </span>is<span class="w"> </span>another<span class="w"> </span>usage
+</code></pre></div>
+
+<h2>Shell environment variables</h2>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/KMvc1SyPgjw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+<p><em>Environment Variables</em> contain some configs and information about the shell. For example, your default editor is set in the <code>EDITOR</code> variable. You can query the value of a shell variable like this:</p>
+<div class="highlight"><pre><span></span><code><span class="o">[</span><span class="n">jadi@fedora ~</span><span class="o">]</span><span class="err">$</span><span class="w"> </span><span class="n">echo</span><span class="w"> </span><span class="err">$</span><span class="n">EDITOR</span>
+<span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">bin</span><span class="o">/</span><span class="n">nano</span>
+</code></pre></div>
+
+<p>It is possible to check all the env variables using the <code>set</code> or <code>env</code> command. </p>
+<p>These are some of the most used bash environment variables:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">USER</td>
+<td style="text-align: left;">The name of the logged-in user</td>
+</tr>
+<tr>
+<td style="text-align: left;">PATH</td>
+<td style="text-align: left;">List of directories to search for commands, colon separated</td>
+</tr>
+<tr>
+<td style="text-align: left;">EDITOR</td>
+<td style="text-align: left;">Default editor</td>
+</tr>
+<tr>
+<td style="text-align: left;">HISTFILE</td>
+<td style="text-align: left;">Where bash should save its history (normally <code>.bash_history</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">HOSTNAME</td>
+<td style="text-align: left;">System hostname</td>
+</tr>
+<tr>
+<td style="text-align: left;">PS1</td>
+<td style="text-align: left;">The Prompt! Play with it</td>
+</tr>
+<tr>
+<td style="text-align: left;">UID</td>
+<td style="text-align: left;">The numeric user id of the logged-in user</td>
+</tr>
+<tr>
+<td style="text-align: left;">HOME</td>
+<td style="text-align: left;">The user's home directory</td>
+</tr>
+<tr>
+<td style="text-align: left;">PWD</td>
+<td style="text-align: left;">The current working directory</td>
+</tr>
+<tr>
+<td style="text-align: left;">SHELL</td>
+<td style="text-align: left;">The name of the shell</td>
+</tr>
+<tr>
+<td style="text-align: left;">$</td>
+<td style="text-align: left;">The process id (or PID of the running bash shell (or other) process</td>
+</tr>
+<tr>
+<td style="text-align: left;">PPID</td>
+<td style="text-align: left;">The process id of the process that started this process (that is, the id of the parent process)</td>
+</tr>
+<tr>
+<td style="text-align: left;">?</td>
+<td style="text-align: left;">The exit code of the last command</td>
+</tr>
+</tbody>
+</table>
+<p>When trying to access the value, you should add a <code>$</code> to the beginning of the variable name.</p>
+<div class="highlight"><pre><span></span><code>$ echo $USER $UID
+jadi 1000
+$ echo $SHELL $HOME $PWD
+/bin/bash /home/jadi /home/jadi/lpic
+</code></pre></div>
+
+<p>To define a new EV (Environment Variable) or change or delete one, we can do:</p>
+<div class="highlight"><pre><span></span><code>$ MYMOOD=happy
+$ echo I am $MYMOOD
+I am happy
+$ MYMOOD=&quot;Even Happier&quot; # space has a specific meaning
+$ unset MM
+</code></pre></div>
+
+<p>If you want new programs starting from this shell to have access to the variable you defined, you have to set them with <code>export</code> or export them later.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span><span class="nb">export</span><span class="w"> </span>MYMOOD
+$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">YOURMOOD</span><span class="o">=</span><span class="s2">&quot;Not Confused&quot;</span>
+</code></pre></div>
+
+<blockquote>
+<p>Global bash configs are stored at <code>/etc/profile</code> and each user has her config at <code>~/.profile</code> &amp; <code>~/.bash\_profile</code> &amp; <code>~/.bash\_logout</code>. If you need a permanent change, add your configs to these.</p>
+</blockquote>
+<h2>Path</h2>
+<p>When you issue a command, bash will run if it's an internal bash command. Otherwise, bash will go and check the <code>PATH</code> variables one by one and will try to find them there. If not, it will give you an error. If you want to run something on a specific path, you have to exclusively describe the location:</p>
+<div class="highlight"><pre><span></span><code>$ echo $PATH
+/home/jadi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+</code></pre></div>
+
+<p>But what happens if I try to run <code>tar</code>? Let's check with <code>which</code>, <code>type</code>, and <code>whereis</code> commands:</p>
+<div class="highlight"><pre><span></span><code><span class="nx">jadi</span><span class="err">@</span><span class="nx">funlife</span><span class="p">:</span><span class="o">~</span><span class="err">$</span><span class="w"> </span><span class="nx">which</span><span class="w"> </span><span class="nx">tar</span>
+<span class="o">/</span><span class="nx">bin</span><span class="o">/</span><span class="nx">tar</span>
+<span class="nx">jadi</span><span class="err">@</span><span class="nx">funlife</span><span class="p">:</span><span class="o">~</span><span class="err">$</span><span class="w"> </span><span class="k">type</span><span class="w"> </span><span class="nx">tar</span>
+<span class="nx">tar</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="o">/</span><span class="nx">bin</span><span class="o">/</span><span class="nx">tar</span>
+<span class="nx">jadi</span><span class="err">@</span><span class="nx">funlife</span><span class="p">:</span><span class="o">~</span><span class="err">$</span><span class="w"> </span><span class="nx">whereis</span><span class="w"> </span><span class="nx">tar</span>
+<span class="nx">tar</span><span class="p">:</span><span class="w"> </span><span class="o">/</span><span class="nx">usr</span><span class="o">/</span><span class="nx">lib</span><span class="o">/</span><span class="nx">tar</span><span class="w"> </span><span class="o">/</span><span class="nx">bin</span><span class="o">/</span><span class="nx">tar</span><span class="w"> </span><span class="o">/</span><span class="nx">usr</span><span class="o">/</span><span class="nx">include</span><span class="o">/</span><span class="nx">tar</span><span class="p">.</span><span class="nx">h</span><span class="w"> </span><span class="o">/</span><span class="nx">usr</span><span class="o">/</span><span class="nx">share</span><span class="o">/</span><span class="nx">man</span><span class="o">/</span><span class="nx">man1</span><span class="o">/</span><span class="nx">tar</span><span class="m m-Double">.1</span><span class="p">.</span><span class="nx">gz</span>
+</code></pre></div>
+
+<p>A cooler example is <code>ping</code> on Fedora:</p>
+<div class="highlight"><pre><span></span><code><span class="o">[</span><span class="n">jadi@fedora ~</span><span class="o">]</span><span class="err">$</span><span class="w"> </span><span class="n">whereis</span><span class="w"> </span><span class="n">ping</span>
+<span class="nl">ping</span><span class="p">:</span><span class="w"> </span><span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">bin</span><span class="o">/</span><span class="n">ping</span><span class="w"> </span><span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">sbin</span><span class="o">/</span><span class="n">ping</span><span class="w"> </span><span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">share</span><span class="o">/</span><span class="n">man</span><span class="o">/</span><span class="n">man8</span><span class="o">/</span><span class="n">ping</span><span class="mf">.8</span><span class="p">.</span><span class="n">gz</span>
+<span class="o">[</span><span class="n">jadi@fedora ~</span><span class="o">]</span><span class="err">$</span><span class="w"> </span><span class="n">which</span><span class="w"> </span><span class="n">ping</span>
+<span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">bin</span><span class="o">/</span><span class="n">ping</span>
+<span class="o">[</span><span class="n">jadi@fedora ~</span><span class="o">]</span><span class="err">$</span><span class="w"> </span><span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">sbin</span><span class="o">/</span><span class="n">ping</span><span class="w"> </span><span class="mf">4.2.2.4</span>
+<span class="n">PING</span><span class="w"> </span><span class="mf">4.2.2.4</span><span class="w"> </span><span class="p">(</span><span class="mf">4.2.2.4</span><span class="p">)</span><span class="w"> </span><span class="mi">56</span><span class="p">(</span><span class="mi">84</span><span class="p">)</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="k">data</span><span class="p">.</span>
+<span class="mi">64</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="mf">4.2.2.4</span><span class="err">:</span><span class="w"> </span><span class="n">icmp_seq</span><span class="o">=</span><span class="mi">1</span><span class="w"> </span><span class="n">ttl</span><span class="o">=</span><span class="mi">50</span><span class="w"> </span><span class="nc">time</span><span class="o">=</span><span class="mi">160</span><span class="w"> </span><span class="n">ms</span>
+</code></pre></div>
+
+<blockquote>
+<p>That's why when you want to say "run this_program in this directory" you issue "./this_program". You are exclusively telling bash where the file is. In Linux, the current directory (.) is not part of the PATH by default.</p>
+</blockquote>
+<h2>Command history</h2>
+<p>Bash saves its history in <code>~/.bash_history</code>. You can <code>cat</code> it and see its contents or run the <code>history</code> command. You can also use the below keys (combinations) to access your previous commands:</p>
+<table>
+<thead>
+<tr>
+<th>Key (Combination)</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Up and Down Arrow</td>
+<td>Move in the history</td>
+</tr>
+<tr>
+<td>Ctrl+R</td>
+<td>Backward Search</td>
+</tr>
+<tr>
+<td>Ctrl+O</td>
+<td>Run the command you found with Ctrl+R</td>
+</tr>
+<tr>
+<td>!!</td>
+<td>Run the last command</td>
+</tr>
+<tr>
+<td>!10</td>
+<td>Run command number 10</td>
+</tr>
+<tr>
+<td>!text</td>
+<td>search backward for text, and run the first found command</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>If you want to clear your history, issue `HISTSIZE=0</p>
+</blockquote>
+<h2>Exiting the Shell</h2>
+<p>The <code>exit</code> command exits the shell. Same as CTRL+d.</p>
+<p>If you run a command inside parentheses that command will be run inside a sub-shell and <code>exec</code> will run a command and closes the current shell.</p>
+
+
+             
+ 
+            
+            
+            
+
+
+
+
+
+
+
+            <hr/>
+
+            <!-- show next and previous links -->
+            <table style="background: white; border: 0; font-size: 0.8em;"><tr>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <td style="background: white; border: 0;">
+                            <a href="./1026-linux-as-a-virtualization-guest.html">← 102.6 Linux as a virtualization guest</a>
+                </td>
+                <td style="background: white; border: 0;"><center ><a href="/archives.html">Chapter List</a></center></td>
+                <td style="background: white; border: 0; text-align: right;">
+                            <a href="./1032-process-text-streams-using-filters.html">103.2 Process text streams using filters →</a>
+                </td>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+            </tr></table>
+            
+            <hr />
+
+
+	<div class=comment>
+
+<div id="disqus_thread"></div>
+<script>
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://linux1st.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+	</div>
+        </div>
+        <section id="article-sidebar" class="span2">
+            <h4>Category</h4>
+            <a class="category-link" href="./categories.html#lpic1-ref">LPIC1</a>
+            <h4>Tags</h4>
+            <ul class="list-of-tags tags-in-article">
+                <li><a href="./tags.html#101-ref">101
+                    <span class="superscript">19</span>
+</a></li>
+                <li><a href="./tags.html#lpic1-ref">LPIC1
+                    <span class="superscript">42</span>
+</a></li>
+                <li><a href="./tags.html#lpic1-101-500-ref">LPIC1-101-500
+                    <span class="superscript">22</span>
+</a></li>
+            </ul>
+<h4>Contact</h4>
+<div id="sidebar-social-link">
+</div>
+            
+
+
+
+
+
+            
+
+
+
+
+
+        </section>
+</div>
+</article>
+<!-- Root element of PhotoSwipe. Must have class pswp. -->
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    <!-- Background of PhotoSwipe.
+         It's a separate element as animating opacity is faster than rgba(). -->
+    <div class="pswp__bg"></div>
+
+    <!-- Slides wrapper with overflow:hidden. -->
+    <div class="pswp__scroll-wrap">
+
+        <!-- Container that holds slides.
+            PhotoSwipe keeps only 3 of them in the DOM to save memory.
+            Don't modify these 3 pswp__item elements, data is added later on. -->
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <!-- Default (PhotoSwipeUI_Default) interface on top of sliding area. Can be changed. -->
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                <!--  Controls are self-explanatory. Order can be changed. -->
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <!-- Preloader demo https://codepen.io/dimsemenov/pen/yyBWoR -->
+                <!-- element will get class pswp__preloader--active when preloader is running -->
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                      <div class="pswp__preloader__cut">
+                        <div class="pswp__preloader__donut"></div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>                    </div>
+                    <div class="span1"></div>
+                </div>
+            </div>
+        </div>
+<footer>
+
+
+
+
+    <div id="fpowered">
+        Powered by: <a href="http://getpelican.com/" title="Pelican Home Page" target="_blank" rel="nofollow noopener noreferrer">Pelican</a>
+        Theme: <a href="https://elegant.oncrashreboot.com/" title="Theme Elegant Home Page" target="_blank" rel="nofollow noopener noreferrer">Elegant</a>
+    </div>
+</footer>            <script src="//code.jquery.com/jquery.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/twitter-bootstrap/2.3.2/js/bootstrap.min.js"></script>
+        <script src="./theme/js/elegant.prod.9e9d5ce754.js"></script>
+        <script>
+            function validateForm(query)
+            {
+                return (query.length > 0);
+            }
+        </script>
+
+    <script>
+    (function () {
+        if (window.location.hash.match(/^#comment-\d+$/)) {
+            $('#comment_thread').collapse('show');
+        }
+    })();
+    window.onhashchange=function(){
+        if (window.location.hash.match(/^#comment-\d+$/))
+            window.location.reload(true);
+    }
+    $('#comment_thread').on('shown', function () {
+        var link = document.getElementById('comment-accordion-toggle');
+        var old_innerHTML = link.innerHTML;
+        $(link).fadeOut(200, function() {
+            $(this).text('Click here to hide comments').fadeIn(200);
+        });
+        $('#comment_thread').on('hidden', function () {
+            $(link).fadeOut(200, function() {
+                $(this).text(old_innerHTML).fadeIn(200);
+            });
+        })
+    })
+</script>
+
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2093e14b119f43298282ffc988e3effd","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+    <!-- Theme: Elegant built for Pelican
+        License : MIT -->
+</html>
